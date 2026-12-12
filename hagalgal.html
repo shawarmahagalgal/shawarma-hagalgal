@@ -1221,7 +1221,7 @@
             SPECIAL EDITION 🥩
         </div>
 
-        <h1>🔥 גלגל אנטריקוט 🔥</h1>
+        <h1 style="white-space: nowrap;">🔥 גלגל אנטריקוט 🔥</h1>
 
         <div class="entrecote-subtitle">
             חם ועסיסי · נחתך במקום
@@ -1307,44 +1307,26 @@ document.addEventListener("DOMContentLoaded", function () {
     // Start celebration
 
 function launchConfetti() {
-
     if (typeof confetti !== "function") return;
 
     const colors = ["#f5c76a", "#ffffff", "#d62828", "#c99736"];
 
-    // מטר קונפטי ראשוני
-    confetti({
-        particleCount: 100,
-        angle: 270,
-        spread: 100,
-        startVelocity: 3,
-        gravity: 0.3,
-        ticks: 550,
-        origin: { x: 0.5, y: 0 },
-        colors: colors,
-        zIndex: 100002
-    });
-
-    // המשך נפילת הקונפטי
-    confettiInterval = setInterval(() => {
-
+    // פיזור אחיד של קונפטי מכל רוחב המסך, בבת אחת
+    for (let x = 0.05; x <= 0.95; x += 0.1) {
         confetti({
-            particleCount: 12,
+            particleCount: 13,
             angle: 270,
-            spread: 80,
-            startVelocity: 2.5,
-            gravity: 0.3,
-            ticks: 550,
-            drift: Math.random() * 2 - 1,
-            origin: {
-                x: Math.random(),
-                y: 0
-            },
+            spread: 12,
+            startVelocity: 8,
+            gravity: 0.9,
+            ticks: 250,
+            origin: { x: x, y: 0.02 },
             colors: colors,
+            shapes: ["square", "circle"],
+            flat: true,
             zIndex: 100002
         });
-
-    }, 250);
+    }
 }
 
     
