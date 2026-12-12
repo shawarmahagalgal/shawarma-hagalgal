@@ -1311,22 +1311,35 @@ function launchConfetti() {
 
     const colors = ["#f5c76a", "#ffffff", "#d62828", "#c99736"];
 
-    // פיזור אחיד של קונפטי מכל רוחב המסך, בבת אחת
-    for (let x = 0.05; x <= 0.95; x += 0.1) {
+    // התפרצות ראשונית
+    confetti({
+        particleCount: 120,
+        spread: 100,
+        origin: { y: 0.6 },
+        colors: colors,
+        zIndex: 100002
+    });
+
+    // קונפטי מתמשך משני צדי המסך
+    confettiInterval = setInterval(() => {
         confetti({
-            particleCount: 13,
-            angle: 270,
-            spread: 12,
-            startVelocity: 8,
-            gravity: 0.9,
-            ticks: 250,
-            origin: { x: x, y: 0.02 },
+            particleCount: 5,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
             colors: colors,
-            shapes: ["square", "circle"],
-            flat: true,
             zIndex: 100002
         });
-    }
+
+        confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+            colors: colors,
+            zIndex: 100002
+        });
+    }, 350);
 }
 
     
