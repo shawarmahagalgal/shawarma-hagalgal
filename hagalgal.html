@@ -712,7 +712,225 @@
          .multi-color-radio-btn input[value="חמגשית"]:checked + span {
             color: blue;
         }
-        
+
+        /* =====================================
+   SHAWARMA HAGALGAL - 2ND ANNIVERSARY
+===================================== */
+
+.celebration-screen,
+.entrecote-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    direction: rtl;
+    box-sizing: border-box;
+    padding: 25px;
+    overflow-y: auto;
+    font-family: Arial, sans-serif;
+}
+
+.celebration-screen {
+    background:
+        radial-gradient(ellipse at center, #461313 0%, #210909 50%, #080808 100%);
+    color: white;
+    animation: anniversaryEnter 1s ease-out;
+}
+
+.celebration-content,
+.entrecote-content {
+    width: 100%;
+    max-width: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.anniversary-logo {
+    width: clamp(105px, 25vw, 165px);
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 22px;
+    box-shadow: 0 0 35px rgba(255, 190, 70, 0.25);
+}
+
+.anniversary-badge {
+    color: #17100a;
+    background: linear-gradient(135deg, #ffe6a0, #c99736);
+    padding: 9px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.celebration-screen h1 {
+    color: #f5c76a;
+    font-size: clamp(36px, 8vw, 65px);
+    font-weight: 900;
+    margin: 5px 0 15px;
+    text-shadow: 0 0 25px rgba(255, 190, 70, 0.3);
+}
+
+.celebration-screen h2 {
+    color: white;
+    font-size: clamp(18px, 4vw, 25px);
+    margin: 0 0 15px;
+}
+
+.celebration-description {
+    color: #e8d8c4;
+    font-size: clamp(15px, 3vw, 19px);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.anniversary-button,
+.entrecote-button {
+    border: none;
+    border-radius: 50px;
+    padding: 17px 38px;
+    font-size: clamp(17px, 4vw, 21px);
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: auto;
+    min-width: 210px;
+    margin-top: 10px;
+}
+
+.anniversary-button {
+    color: #1b1005;
+    background: linear-gradient(135deg, #ffe6a0, #c99736, #f5c76a);
+    box-shadow: 0 5px 30px rgba(255, 190, 70, 0.3);
+}
+
+.anniversary-button:hover,
+.entrecote-button:hover {
+    transform: scale(1.06);
+}
+
+/* =====================================
+   ENTRECO TE SCREEN
+===================================== */
+
+.entrecote-screen {
+    background:
+        radial-gradient(ellipse at center, #401010 0%, #190707 55%, #050505 100%);
+    color: white;
+    z-index: 100001;
+    transform: translateY(100%);
+    visibility: hidden;
+}
+
+.entrecote-screen.show {
+    visibility: visible;
+    animation: entrecoteEnter 0.85s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+.entrecote-screen.exit {
+    animation: entrecoteExit 0.75s ease-in forwards;
+    pointer-events: none;
+}
+
+.entrecote-logo {
+    width: clamp(110px, 25vw, 160px);
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.entrecote-badge {
+    background: linear-gradient(135deg, #c99736, #8b5e16);
+    color: white;
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.entrecote-screen h1 {
+    font-size: clamp(35px, 8vw, 60px);
+    color: #e6b65c;
+    font-weight: 900;
+    margin: 10px 0;
+}
+
+.entrecote-subtitle {
+    font-size: clamp(19px, 4vw, 26px);
+    margin: 10px 0 20px;
+}
+
+.entrecote-description {
+    color: #ddd;
+    font-size: clamp(16px, 3vw, 20px);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.entrecote-button {
+    color: white;
+    background: linear-gradient(135deg, #d5a447, #8b5e16);
+    box-shadow: 0 5px 25px rgba(201, 151, 54, 0.35);
+}
+
+@keyframes anniversaryEnter {
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes entrecoteEnter {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes entrecoteExit {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100%);
+    }
+}
+
+@media (max-width: 480px) {
+    .celebration-screen,
+    .entrecote-screen {
+        padding: 18px;
+    }
+
+    .celebration-description,
+    .entrecote-description {
+        line-height: 1.65;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .celebration-screen,
+    .entrecote-screen {
+        animation-duration: 0.01ms;
+    }
+}
     </style>
 </head>
 <body>
@@ -956,6 +1174,75 @@
       </div>
       </div> -->
 
+    <!-- ANNIVERSARY SCREEN -->
+
+<div id="anniversaryScreen" class="celebration-screen">
+
+    <div class="celebration-content">
+
+        <img src="logo.jpg"
+             class="anniversary-logo"
+             alt="שווארמה הגלגל">
+
+        <div class="anniversary-badge">
+            🎉 חוגגים ביחד 🎉
+        </div>
+
+        <h1>הגלגל חוגג שנתיים!</h1>
+
+        <h2>שנתיים של בשר איכותי ואהבה ❤️</h2>
+
+        <div class="celebration-description">
+            שנתיים של טעמים, חוויות ואנשים מדהימים.<br>
+            תודה שאתם חלק מהדרך שלנו!
+            <br><br>
+            ויש גם כמה הפתעות שמחכות לכם...
+        </div>
+
+        <button id="anniversaryEnter"
+                class="anniversary-button">
+            יאללה לחגיגה! 🎉
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ENTRECO TE SCREEN -->
+
+<div id="entrecoteScreen" class="entrecote-screen">
+
+    <div class="entrecote-content">
+
+        <img src="logo.jpg"
+             class="entrecote-logo"
+             alt="גלגל האנטריקוט">
+
+        <div class="entrecote-badge">
+            SPECIAL EDITION 🥩
+        </div>
+
+        <h1>🔥 גלגל אנטריקוט 🔥</h1>
+
+        <div class="entrecote-subtitle">
+            חם ועסיסי · נחתך במקום
+        </div>
+
+        <div class="entrecote-description">
+            אנטריקוט אמיתי<br>
+            כמות מוגבלת – אל תפספסו!
+        </div>
+
+        <button id="enterEntrecote"
+                class="entrecote-button">
+            יאללה לאנטריקוט 🥩
+        </button>
+
+    </div>
+
+</div>
+
 
 
       <div class="phone-widget" onclick="togglePhone()">
@@ -996,6 +1283,112 @@ function togglePhone() {
   document.querySelector('.phone-widget').classList.toggle('open');
 }
 </script>
+
+    <script>
+
+/* =====================================
+   ANNIVERSARY + ENTRECO TE CONTROLLER
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const anniversary = document.getElementById("anniversaryScreen");
+    const entrecote = document.getElementById("entrecoteScreen");
+
+    const anniversaryButton = document.getElementById("anniversaryEnter");
+    const entrecoteButton = document.getElementById("enterEntrecote");
+
+    if (!anniversary || !entrecote ||
+        !anniversaryButton || !entrecoteButton) {
+        console.error("Anniversary screens not found");
+        return;
+    }
+
+    let confettiInterval;
+
+    // Start celebration
+
+    function launchConfetti() {
+
+        if (typeof confetti !== "function") return;
+
+        const colors = ["#f5c76a", "#ffffff", "#d62828", "#c99736"];
+
+        confetti({
+            particleCount: 120,
+            spread: 100,
+            origin: { y: 0.6 },
+            colors: colors
+        });
+
+        confettiInterval = setInterval(() => {
+
+            confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0, y: 0.5 },
+                colors: colors
+            });
+
+            confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1, y: 0.5 },
+                colors: colors
+            });
+
+        }, 350);
+
+    }
+
+    function stopConfetti() {
+
+        if (confettiInterval) {
+            clearInterval(confettiInterval);
+        }
+
+    }
+
+    launchConfetti();
+
+
+    // Anniversary -> Entrecote
+
+    anniversaryButton.addEventListener("click", function () {
+
+        stopConfetti();
+
+        anniversary.style.display = "none";
+
+        entrecote.classList.add("show");
+
+    });
+
+
+    // Entrecote -> Main website
+
+    entrecoteButton.addEventListener("click", function () {
+
+        entrecote.classList.add("exit");
+
+        setTimeout(() => {
+
+            entrecote.remove();
+
+            anniversary.remove();
+
+        }, 800);
+
+    });
+
+});
+
+</script>
+
+
+    
 
 
 
