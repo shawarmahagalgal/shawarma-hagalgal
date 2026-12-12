@@ -834,7 +834,7 @@
 
 .entrecote-screen.show {
     visibility: visible;
-    animation: entrecoteEnter 0.85s cubic-bezier(.2,.8,.2,1) forwards;
+    animation: entrecoteEnter 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .entrecote-screen.exit {
@@ -886,11 +886,9 @@
 
 @keyframes anniversaryEnter {
     from {
-        opacity: 0;
         transform: scale(1.04);
     }
     to {
-        opacity: 1;
         transform: scale(1);
     }
 }
@@ -1308,38 +1306,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Start celebration
 
-    function launchConfetti() {
+function launchConfetti() {
 
-        if (typeof confetti !== "function") return;
+    if (typeof confetti !== "function") return;
 
-        const colors = ["#f5c76a", "#ffffff", "#d62828", "#c99736"];
+    const colors = ["#f5c76a", "#ffffff", "#d62828", "#c99736"];
+
+    confettiInterval = setInterval(() => {
 
         confetti({
-            particleCount: 120,
-            spread: 100,
-            origin: { y: 0.6 },
+            particleCount: 8,
+            angle: 270,
+            spread: 40,
+            startVelocity: 5,
+            gravity: 0.45,
+            ticks: 600,
+            drift: Math.random() * 2 - 1,
+            origin: {
+                x: Math.random(),
+                y: 0
+            },
             colors: colors
         });
 
-        confettiInterval = setInterval(() => {
-
-            confetti({
-                particleCount: 5,
-                angle: 60,
-                spread: 55,
-                origin: { x: 0, y: 0.5 },
-                colors: colors
-            });
-
-            confetti({
-                particleCount: 5,
-                angle: 120,
-                spread: 55,
-                origin: { x: 1, y: 0.5 },
-                colors: colors
-            });
-
-        }, 350);
+    }, 220);
+}
 
     }
 
