@@ -359,361 +359,894 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>הזמנת שווארמה</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        /* ===== Design tokens: night mode, colors from the logo (navy + gold) ===== */
+        :root {
+            color-scheme: dark;
+            --ink-0: #070912;
+            --ink-1: #0c1020;
+            --ink-2: #131830;
+            --glass: rgba(19, 24, 46, 0.74);
+            --line: rgba(255, 255, 255, 0.09);
+            --line-strong: rgba(255, 255, 255, 0.16);
+            --text: #eef0f7;
+            --muted: #9aa2ba;
+            --gold-1: #f7dc9f;
+            --gold: #dcaa5e;
+            --gold-2: #a8712f;
+            --grad-gold: linear-gradient(135deg, #f7dc9f 0%, #dcaa5e 48%, #a8712f 100%);
+            --green: #34d987;
+            --grad-green: linear-gradient(135deg, #4be59a 0%, #16a862 100%);
+            --red: #ff6170;
+            --shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        html {
+            background: var(--ink-0);
+        }
+
         body {
-            font-family: 'Arial', sans-serif;
-            margin: 20px;
+            font-family: 'Rubik', 'Heebo', Arial, sans-serif;
+            margin: 0;
+            padding: 96px 14px 48px;
+            min-height: 100vh;
+            box-sizing: border-box;
             direction: rtl;
+            color: var(--text);
+            background:
+                radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 22px 22px;
+            -webkit-font-smoothing: antialiased;
         }
+
+        /* Slowly drifting warm glow behind everything */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -30%;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(38% 30% at 50% 22%, rgba(220, 170, 94, 0.26), transparent 70%),
+                radial-gradient(30% 26% at 85% 70%, rgba(255, 120, 60, 0.12), transparent 70%),
+                radial-gradient(34% 30% at 12% 80%, rgba(86, 104, 230, 0.16), transparent 70%);
+            animation: drift 22s ease-in-out infinite alternate;
+        }
+
+        @keyframes drift {
+            from { transform: translate3d(0, 0, 0) rotate(0deg); }
+            to { transform: translate3d(-4%, 3%, 0) rotate(8deg); }
+        }
+
+        ::selection {
+            background: rgba(220, 170, 94, 0.35);
+        }
+
+        /* ===== Cards: order page and confirmation page ===== */
         .container {
-            max-width: 500px;
-            margin: auto;
-            padding: 20px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 0 22px 26px;
+            box-sizing: border-box;
+            background: var(--glass);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            backdrop-filter: blur(20px) saturate(140%);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
         }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* "The wheel": a gold ring that turns slowly around the logo */
+        #order-page::before,
+        #preview-page::before,
+        #closed-page::after {
+            content: "";
+            position: absolute;
+            top: -68px;
+            left: 50%;
+            width: 136px;
+            height: 136px;
+            margin-left: -68px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--gold-1), var(--gold-2), transparent 35%, var(--gold) 55%, var(--gold-1) 70%, transparent 88%, var(--gold-1));
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            filter: drop-shadow(0 0 10px rgba(220, 170, 94, 0.55));
+            animation: spin 9s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        #logo {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 116px;
+            height: 116px;
+            max-width: none;
+            margin: -58px auto 16px;
+            border-radius: 50%;
+            background: #fff;
+            object-fit: cover;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 40px rgba(220, 170, 94, 0.25);
+        }
+
+        #orderForm {
+            margin-top: 0;
+        }
+
+        .container h2 {
+            margin: 0 0 24px;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            text-align: center;
+            background: linear-gradient(180deg, #ffffff 25%, var(--gold-1) 120%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
         label {
             display: block;
             margin-bottom: 8px;
         }
-        .checkbox-group {
-            margin-bottom: 15px;
-        }
 
-        .send-button {
-            background-color: #2e65db;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 10px;
-        }
-        .send-button:hover {
-            background-color: #17469d;
-        }
-
-        button {
-            background-color: #249e40;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 10px;
-        }
-        button:hover {
-            background-color: #218838;
-        }
-        p {
-            font-size: 18px;
-            margin-top: 10px;
-        }
-        #closed-page {
-            text-align: center;
-        }
-        .order-review {
-            margin-top: 20px;
-            border: 1px solid #ddd;
-            padding: 15px;
-            background-color: #f9f9f9;
-            border-radius: 10px;
-        }
-        .order-review h3 {
-            margin-top: 0;
-        }
-        .order-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px 0;
-        }
-        .order-item span {
-            font-size: 16px;
-        }
-        .order-item button {
-            background-color: red;
-            padding: 5px 10px;
-            font-size: 14px;
-            border: none;
-            color: white;
-            border-radius: 5px;
-            cursor: pointer;
-            width: 100px; /* Fixed width */
-            text-align: center;
-        }
-        .order-item button:hover {
-            background-color: darkred;
-        }
-        input[readonly] {
-            background-color: #f0f0f0;
-        }
-
-        .order-container {
-            position: relative; /* Needed for the button's absolute positioning */
-            display: flex;
-            align-items: flex-start; /* Align items to the top of the container */
-            min-height: 100px; /* Sets a consistent height for all orders */
-        }
-
-        .order-content {
-            display: flex;
-            gap: 10px; /* Space between the text and button */
-            width: 100%;
-            align-items: flex-start; /* Align content to the top */
-            position: relative;
-        }
-
-        .order-text {
-            flex-grow: 1; /* Makes the text span fill available space */
-            max-width: calc(100% - 100px); /* Ensures text doesn’t overlap the button */
-            word-wrap: break-word; /* Ensures text breaks onto the next line if necessary */
-        }
-        .order-button {
-            position: absolute; /* Fixes the button's position */
-            left: 0; /* Aligns the button to the right edge */
-            top: 10px; /* Adjust this value to control the vertical placement */
-            width: 80px; /* Ensures uniform button width */
-            height: 40px; /* Ensures uniform button height */
-            text-align: center;
-            padding: 5px;
-            box-sizing: border-box; /* Ensures padding doesn’t affect size */
-            background-color: rgb(204, 29, 29); /* Sets the button color to red */
-            color: white; /* Ensures text is readable on a red background */
-        }
-        #order-page {
-            position: relative;
-            padding-top: 50px; /* Adds space at the top so the logo doesn’t overlap the text */
-        }
-
-        #preview-page {
-            position: relative;
-            padding-top: 50px; /* Adds space at the top so the logo doesn’t overlap the text */
-        }
-
-        #logo {
-            position: absolute;
-            top: 10px;  /* Adjust as necessary to place the logo vertically */
-            left: 10px; /* Adjust as necessary to place the logo horizontally */
-            width: 100px; /* Adjust the size of the logo */
-            height: auto;
-        }
-
-       /* Hide the default checkbox */
-        .checkbox-btn input[type="checkbox"] {
+        /* Empty labels are only spacers in the markup. */
+        label:empty {
             display: none;
         }
 
-        /* Style the labels to look like buttons */
-        .checkbox-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            margin: 5px;
-            background-color: #f0f0f0;
-            border-radius: 20px;
-            text-align: center;
-            cursor: pointer;
+        .container p {
+            margin: 10px 0;
             font-size: 16px;
-            font-weight: bold;
-            transition: background-color 0.3s, color 0.3s;
         }
 
-        /* Change background color of the entire label when the checkbox is checked */
-        .checkbox-btn input[type="checkbox"]:checked + span {
-            color: rgb(12, 182, 6);               /* White text */
-        }
-
-
-        /* Add a hover effect to the label */
-        .checkbox-btn:hover {
-            background-color: #ddd;
-        }
-
-         /* Hide the default checkbox */
-        .checkbox-btn2 input[type="checkbox"] {
-            display: none;
-        }
-        /* Style the labels to look like buttons */
-        .checkbox-btn2 {
-            display: block;
-            padding: 10px 20px;
-            margin: 5px;
-            background-color: #f0f0f0;
-            border-radius: 20px;
-            text-align: center;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* Change background color of the entire label when the checkbox is checked */
-        .checkbox-btn2 input[type="checkbox"]:checked + span {
-            color: rgb(8, 39, 216);               /* White text */
-        }
-
-       /* Hide the default radio button */
-        .radio-btn input[type="radio"] {
-            display: none;
-        }
-
-        /* Base style for labels */
-        .radio-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            margin: 5px;
-            background-color: #f0f0f0;
-            border-radius: 20px;
-            text-align: center;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* Change label style when the associated radio button is checked */
-        .radio-btn input[type="radio"]:checked + span {
-            color: rgb(8, 39, 216);                   /* White text */
-        }
-
-        /* Hover effect for the label */
-        .radio-btn:hover {
-            background-color: #ddd;
-        }
-
-          .background-container {
-            position: relative;
-            min-height: 100vh; /* Full viewport height */
+        /* Section titles: "how will you pay?", "what would you like?" */
+        #orderForm > p {
             display: flex;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-            color: rgb(0, 0, 0);
-            font-size: 2rem;
-            font-family: Arial, sans-serif;
-            overflow: hidden; /* Prevents pseudo-element overflow */
+            gap: 12px;
+            margin: 28px 0 12px;
+            font-size: 17px;
+            color: var(--gold-1);
         }
 
-        .background-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
+        #orderForm > p::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(270deg, var(--line-strong), transparent);
+        }
+
+        /* ===== Text fields ===== */
+        #order-page input[type="text"],
+        #order-page input[type="tel"] {
+            display: block;
             width: 100%;
-            height: 100%;
-            background-image: url('logo.jpg'); /* Replace with your image link */
-            background-size: contain; /* Ensure the image covers the screen */
-            background-position: center; /* Centers the image */
-            background-repeat: no-repeat; /* Prevents tiling */
-            opacity: 0.4; /* Transparency level */
-            z-index: -1; /* Ensures the background stays behind the text */
-        }
-        .background-container span {
-            z-index: 1;
-        }
-
-        /* Optional: Add more distinct hover style for checked state */
-        .checkbox-btn input[type="checkbox"]:checked:hover {
-            background-color: #45a049;  /* Slightly darker green on hover */
+            box-sizing: border-box;
+            margin: 0 0 12px;
+            padding: 15px 16px;
+            font-family: inherit;
+            font-size: 16px;
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--line-strong);
+            border-radius: 16px;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
         }
 
-        h2 {
-            font-size: 22px;
+        #order-page input[type="text"]:focus,
+        #order-page input[type="tel"]:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(220, 170, 94, 0.18);
+        }
+
+        #order-page input::placeholder {
+            color: var(--muted);
+        }
+
+        #order-page input[readonly] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Delivery: a switch and the address field */
+        label:has(#shipping) {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 0 8px;
+            padding: 14px 16px;
+            font-size: 16px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            cursor: pointer;
+        }
+
+        #shipping {
+            -webkit-appearance: none;
+            appearance: none;
+            position: relative;
+            flex: none;
+            width: 50px;
+            height: 30px;
             margin: 0;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            cursor: pointer;
+            transition: background-color 0.25s;
         }
 
-        #logo {
+        #shipping::before {
+            content: "";
             position: absolute;
-            top: 10px; /* Adjust spacing from the top */
-            left: 10px; /* Adjust spacing from the left */
-            max-width: 80px; /* Set a maximum width for the logo */
-            z-index: 10; /* Ensure it stays on top of other elements */
+            top: 3px;
+            right: 3px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+            transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
         }
 
-        /* Prevent overlap with other content */
-        #orderForm {
-            margin-top: 100px; /* Push content below the logo */
-            position: relative; /* Ensure it respects the logo's absolute position */
+        #shipping:checked {
+            background: var(--grad-gold);
         }
 
-        /* Additional styling for responsiveness */
-        @media (max-width: 600px) {
-            #logo {
-                max-width: 80px; /* Adjust logo size for smaller screens */
-            }
-            #orderForm {
-                margin-top: 100px; /* Adjust margin for smaller screens */
-            }
+        #shipping:checked::before {
+            transform: translateX(-20px);
         }
 
+        #shipping:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        #order-page #addressTextBox {
+            flex-basis: 100%;
+            margin: 2px 0 0;
+            font-weight: 400;
+        }
+
+        /* ===== Choices ===== */
+        .radio-btn input[type="radio"],
+        .checkbox-btn input[type="checkbox"],
+        .checkbox-btn2 input[type="checkbox"],
         .multi-color-radio-btn input[type="radio"] {
             display: none;
         }
 
-        /* Base style for labels */
+        .radio-btn,
+        .checkbox-btn,
         .multi-color-radio-btn {
             display: inline-block;
-            padding: 10px 20px;
-            margin: 5px;
-            background-color: #f0f0f0;
-            border-radius: 20px;
+            margin: 4px;
+            padding: 11px 16px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
             text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--line-strong);
+            border-radius: 999px;
             cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.12s, box-shadow 0.2s;
+        }
+
+        .radio-btn:hover,
+        .checkbox-btn:hover,
+        .multi-color-radio-btn:hover {
+            border-color: rgba(220, 170, 94, 0.55);
+        }
+
+        .radio-btn:active,
+        .checkbox-btn:active,
+        .multi-color-radio-btn:active,
+        .checkbox-btn2:active {
+            transform: scale(0.97);
+        }
+
+        /* Selected: browsers without :has() still get gold text. */
+        .radio-btn input:checked + span,
+        .checkbox-btn input:checked + span,
+        .multi-color-radio-btn input:checked + span,
+        .checkbox-btn2 input:checked + span {
+            color: var(--gold-1);
+        }
+
+        /* Payment: one segmented control */
+        #paymentMethod {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin: 0 0 6px;
+            padding: 6px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+        }
+
+        #paymentMethod .radio-btn {
+            margin: 0;
+            padding: 12px 6px;
             font-size: 16px;
-            font-weight: bold;
-            transition: background-color 0.3s, color 0.3s;
+            font-weight: 600;
+            background: transparent;
+            border-color: transparent;
+            border-radius: 13px;
+        }
+
+        #paymentMethod .radio-btn:has(input:checked) {
+            background: var(--grad-gold);
+            box-shadow: 0 6px 18px rgba(220, 170, 94, 0.35);
+        }
+
+        #paymentMethod .radio-btn:has(input:checked) > span {
+            color: #1a1206;
+        }
+
+        /* Category tiles: shawarma, sides, drinks */
+        .checkbox-btn2 {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: relative;
+            margin: 12px 0;
+            padding: 12px 14px 12px 60px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+            border: 1px solid var(--line-strong);
+            border-radius: 20px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s, transform 0.12s;
+        }
+
+        .checkbox-btn2::before {
+            content: "🍽️";
+            display: grid;
+            place-items: center;
+            flex: none;
+            width: 48px;
+            height: 48px;
+            font-size: 26px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 15px;
+        }
+
+        .checkbox-btn2:has(#ShawarmaCheckBox)::before { content: "🥙"; }
+        .checkbox-btn2:has(#sidesCheckBox)::before { content: "🍟"; }
+        .checkbox-btn2:has(#drinksCheckBox)::before { content: "🥤"; }
+
+        .checkbox-btn2::after {
+            content: "+";
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            width: 30px;
+            height: 30px;
+            margin-top: -15px;
+            line-height: 30px;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--gold-1);
+            border: 1px solid rgba(220, 170, 94, 0.5);
+            border-radius: 50%;
+            transition: background-color 0.2s, color 0.2s, transform 0.3s;
+        }
+
+        .checkbox-btn2:hover {
+            border-color: rgba(220, 170, 94, 0.55);
+        }
+
+        .checkbox-btn2:has(input:checked) {
+            border-color: var(--gold);
+            background: linear-gradient(160deg, rgba(220, 170, 94, 0.2), rgba(220, 170, 94, 0.05));
+            box-shadow: 0 0 0 1px rgba(220, 170, 94, 0.35), 0 10px 30px rgba(220, 170, 94, 0.16);
+        }
+
+        .checkbox-btn2:has(input:checked) > span {
+            color: var(--text);
+        }
+
+        .checkbox-btn2:has(input:checked)::after {
+            content: "✓";
+            font-size: 16px;
+            color: #1a1206;
+            background: var(--grad-gold);
+            border-color: transparent;
+            transform: rotate(360deg);
+        }
+
+        /* The choices that open under a category */
+        #wrappingOptions,
+        #orderOptions,
+        #sidesOptions,
+        #drinksOptions {
+            margin: -4px 0 14px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+        }
+
+        /* When the page opens a group, lay it out as a grid and let it slide in. */
+        #wrappingOptions[style*="block"],
+        #sidesOptions[style*="block"],
+        #drinksOptions[style*="block"] {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            animation: open 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        #orderOptions[style*="block"] {
+            animation: open 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes open {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        #wrappingOptions .multi-color-radio-btn,
+        #sidesOptions .multi-color-radio-btn,
+        #drinksOptions .multi-color-radio-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            min-height: 54px;
+            padding: 10px 10px;
+            line-height: 1.3;
+            border-radius: 15px;
         }
 
         .multi-color-radio-btn span {
-            color: black;
+            color: inherit;
         }
 
-        /* Specific colors for each radio button */
-        .multi-color-radio-btn input[value="קולה"]:checked + span {
-            color: red;
+        .multi-color-radio-btn:has(input:checked),
+        .checkbox-btn:has(input:checked) {
+            color: var(--gold-1);
+            background: rgba(220, 170, 94, 0.16);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 1px rgba(220, 170, 94, 0.3), 0 6px 20px rgba(220, 170, 94, 0.18);
         }
 
-        .multi-color-radio-btn input[value="זירו"]:checked + span {
-            color: red;
+        .multi-color-radio-btn:has(input:checked) > span,
+        .checkbox-btn:has(input:checked) > span {
+            color: var(--gold-1);
         }
 
-        .multi-color-radio-btn input[value="ספרייט"]:checked + span {
-            color: green;
+        .checkbox-btn:has(input:checked) > span::before {
+            content: "✓ ";
         }
 
-        .multi-color-radio-btn input[value="פיוזטי"]:checked + span {
-            color: orange;
-        }
-        .multi-color-radio-btn input[value="תות בננה"]:checked + span {
-            color: pink;
-        }
-
-        .multi-color-radio-btn input[value="מים"]:checked + span {
-            color: blue;
+        /* Out of stock (the page dims these itself) */
+        .multi-color-radio-btn:has(input:disabled) {
+            cursor: not-allowed;
+            border-style: dashed;
+            text-decoration: line-through;
         }
 
-        .multi-color-radio-btn input[value="ענבים"]:checked + span {
-            color: purple;
+        .radio-group,
+        .checkbox-group {
+            margin: 0 0 10px;
         }
-        .multi-color-radio-btn input[value="ציפס"]:checked + span {
-            color: green;
+
+        /* Dish price */
+        #orderForm > p:has(#price) {
+            justify-content: space-between;
+            margin: 22px 0 6px;
+            padding: 16px 20px;
+            font-size: 17px;
+            color: var(--muted);
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--line);
+            border-radius: 18px;
         }
-        .multi-color-radio-btn input[value="פוטטוס"]:checked + span {
-            color: green;
+
+        #orderForm > p:has(#price)::after {
+            display: none;
         }
-        .multi-color-radio-btn input[value="בפיתה"]:checked + span {
-            color: blue;
+
+        #orderForm > p:has(#price) strong {
+            font-weight: 500;
         }
-        .multi-color-radio-btn input[value="בלאפה"]:checked + span {
-            color: blue;
+
+        #price,
+        #overallPrice {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--grad-gold);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-         .multi-color-radio-btn input[value="חמגשית"]:checked + span {
-            color: blue;
+
+        #price::after,
+        #overallPrice::after,
+        #shippingFee::after {
+            content: " ₪";
+            font-size: 0.7em;
         }
-        .multi-color-radio-btn input[value="טורטיות"]:checked + span {
-            color: blue;
+
+        /* ===== Buttons ===== */
+        #order-page button,
+        #preview-page button {
+            position: relative;
+            display: block;
+            width: 100%;
+            margin-top: 14px;
+            padding: 17px 18px;
+            overflow: hidden;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1206;
+            background: var(--grad-gold);
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(220, 170, 94, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+        }
+
+        /* A light sweep across the big buttons */
+        #order-page button::after,
+        #preview-page button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -60%;
+            width: 40%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-20deg);
+            animation: sweep 3.6s ease-in-out infinite;
+        }
+
+        @keyframes sweep {
+            0%, 60% { left: -60%; }
+            100% { left: 130%; }
+        }
+
+        #order-page button:hover,
+        #preview-page button:hover {
+            filter: brightness(1.07);
+            box-shadow: 0 16px 36px rgba(220, 170, 94, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        }
+
+        #order-page button:active,
+        #preview-page button:active {
+            transform: scale(0.98);
+        }
+
+        #order-page .send-button {
+            color: #04140b;
+            background: var(--grad-green);
+            box-shadow: 0 12px 30px rgba(52, 217, 135, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        }
+
+        #order-page .send-button:hover {
+            box-shadow: 0 16px 36px rgba(52, 217, 135, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+        }
+
+        /* ===== Order summary ===== */
+        .order-review {
+            margin-top: 28px;
+            padding: 20px 16px 16px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--line-strong);
+            border-radius: 22px;
+            animation: open 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .order-review h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 14px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .order-review h3::before {
+            content: "🧾";
+            font-size: 20px;
+        }
+
+        .order-review > p {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            color: var(--muted);
+        }
+
+        .order-review > p strong {
+            font-weight: 500;
+        }
+
+        .order-review > p > span {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .order-review > p:last-of-type {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--line-strong);
+        }
+
+        /* One dish in the summary, with its remove button */
+        .order-content {
+            position: relative;
+            display: block;
+            padding: 14px 16px 14px 90px;
+            font-size: 15px;
+            line-height: 1.7;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+        }
+
+        .order-text {
+            display: block;
+            max-width: none;
+            word-wrap: break-word;
+        }
+
+        .order-text strong {
+            color: var(--gold-1);
+        }
+
+        #order-page .order-button {
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ff9aa3;
+            background: rgba(255, 97, 112, 0.12);
+            border: 1px solid rgba(255, 97, 112, 0.35);
+            border-radius: 11px;
+            box-shadow: none;
+        }
+
+        #order-page .order-button::after {
+            display: none;
+        }
+
+        #order-page .order-button:hover {
+            color: #fff;
+            background: var(--red);
+            box-shadow: none;
+        }
+
+        /* ===== Confirmation page ===== */
+        #preview-page h2 {
+            color: #fff;
+            background: none;
+        }
+
+        #preview-page h2::before {
+            content: "✓";
+            display: grid;
+            place-items: center;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            font-size: 34px;
+            font-weight: 800;
+            color: #04140b;
+            -webkit-text-fill-color: #04140b;
+            background: var(--grad-green);
+            border-radius: 50%;
+            box-shadow: 0 0 0 8px rgba(52, 217, 135, 0.14), 0 12px 30px rgba(52, 217, 135, 0.35);
+            animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.3); opacity: 0; }
+            to { transform: none; opacity: 1; }
+        }
+
+        #preview-page form > p {
+            margin: 0;
+            padding: 12px 2px;
+            line-height: 1.6;
+            border-bottom: 1px solid var(--line);
+        }
+
+        #preview-page form > p > strong {
+            margin-left: 6px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        /* The address row is empty for pickup orders. */
+        #preview-page form > p:has(#shippingAddressPreview:empty) {
+            display: none;
+        }
+
+        /* The page colors the payment note blue; gold reads better here. */
+        #paymentMethodPreview {
+            color: var(--gold-1) !important;
+        }
+
+        #previewOrders {
+            margin: 14px 0;
+        }
+
+        #previewOrders .order-text {
+            padding: 14px 16px;
+            font-size: 15px;
+            line-height: 1.7;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+        }
+
+        #preview-page form > p:last-of-type {
+            padding-top: 16px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--gold-1);
+            border-bottom: none;
+        }
+
+        /* ===== Closed page ===== */
+        .background-container {
+            position: relative;
+            max-width: 540px;
+            min-height: 0;
+            margin: 0 auto;
+            padding: 0 22px 34px;
+            box-sizing: border-box;
+            text-align: center;
+            color: var(--text);
+            background: var(--glass);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            overflow: visible;
+            animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .background-container::before {
+            content: "";
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 116px;
+            height: 116px;
+            margin: -58px auto 22px;
+            border-radius: 50%;
+            background: #fff url('logo.jpg') center / cover no-repeat;
+            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 40px rgba(220, 170, 94, 0.25);
+            opacity: 1;
+        }
+
+        #closed-page h2 {
+            margin: 0 0 16px;
+            font-size: 34px;
+            font-weight: 800;
+            background: linear-gradient(180deg, #ffffff 25%, var(--gold-1) 120%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        #closed-page h3 {
+            margin: 6px 0;
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        #closed-page h2 + h3 {
+            display: inline-block;
+            margin: 0 0 6px;
+            padding: 10px 18px;
+            color: var(--gold-1);
+            background: rgba(220, 170, 94, 0.12);
+            border: 1px solid rgba(220, 170, 94, 0.35);
+            border-radius: 999px;
+        }
+
+        /* ===== Phone button ===== */
+        .phone-widget {
+            top: 14px;
+            right: 14px;
+            padding: 10px 12px;
+            font-size: 15px;
+            color: var(--text);
+            background: rgba(19, 24, 46, 0.8);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(220, 170, 94, 0.4);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+        }
+
+        .phone-icon {
+            font-size: 18px;
+        }
+
+        .phone-widget a {
+            color: var(--gold-1);
+        }
+
+        @media (max-width: 420px) {
+            body {
+                padding: 92px 10px 40px;
+            }
+
+            .container,
+            .background-container {
+                padding-right: 16px;
+                padding-left: 16px;
+                border-radius: 26px;
+            }
+
+            .container h2 {
+                font-size: 26px;
+            }
+
+            .checkbox-btn2 {
+                font-size: 17px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body::before,
+            .container,
+            .background-container,
+            #order-page::before,
+            #preview-page::before,
+            #closed-page::after,
+            #order-page button::after,
+            #preview-page button::after,
+            #preview-page h2::before,
+            .order-review,
+            #wrappingOptions,
+            #orderOptions,
+            #sidesOptions,
+            #drinksOptions {
+                animation: none !important;
+            }
         }
 
         /* =====================================
