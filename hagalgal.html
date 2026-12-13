@@ -358,6 +358,8 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- The page has its own dark design. This tells phone browsers in dark mode (e.g. Samsung Internet) not to darken it again. -->
+    <meta name="color-scheme" content="light dark">
     <title>הזמנת שווארמה</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -382,6 +384,13 @@
             --grad-green: linear-gradient(135deg, #4be59a 0%, #16a862 100%);
             --red: #ff6170;
             --shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Same look when the phone is in dark mode (some browsers check for this rule before darkening a page). */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+            }
         }
 
         html {
