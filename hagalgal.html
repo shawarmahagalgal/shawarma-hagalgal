@@ -379,9 +379,13 @@
             --gold-1: #f7dc9f;
             --gold: #dcaa5e;
             --gold-2: #a8712f;
-            --grad-gold: linear-gradient(135deg, #f7dc9f 0%, #dcaa5e 48%, #a8712f 100%);
             --green: #34d987;
-            --grad-green: linear-gradient(135deg, #4be59a 0%, #16a862 100%);
+            /* Buttons use dark fills with light text and borders: phone dark modes darken light fills, so none are used. */
+            --btn-gold-bg: #2b2316;
+            --btn-gold-bg-hover: #3a2f1c;
+            --btn-green-bg: #0f2a1d;
+            --btn-green-bg-hover: #153a28;
+            --green-1: #86f2bd;
             --red: #ff6170;
             --shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
         }
@@ -466,9 +470,10 @@
             height: 136px;
             margin-left: -68px;
             border-radius: 50%;
-            background: conic-gradient(from 0deg, var(--gold-1), var(--gold-2), transparent 35%, var(--gold) 55%, var(--gold-1) 70%, transparent 88%, var(--gold-1));
-            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            box-sizing: border-box;
+            border: 3px solid rgba(247, 220, 159, 0.22);
+            border-top-color: var(--gold-1);
+            border-left-color: var(--gold-1);
             filter: drop-shadow(0 0 10px rgba(220, 170, 94, 0.55));
             animation: spin 9s linear infinite;
         }
@@ -501,10 +506,7 @@
             font-weight: 800;
             letter-spacing: -0.3px;
             text-align: center;
-            background: linear-gradient(180deg, #ffffff 25%, var(--gold-1) 120%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: #fff8ec;
         }
 
         label {
@@ -597,10 +599,12 @@
             width: 50px;
             height: 30px;
             margin: 0;
+            box-sizing: border-box;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
             cursor: pointer;
-            transition: background-color 0.25s;
+            transition: background-color 0.25s, border-color 0.25s;
         }
 
         #shipping::before {
@@ -608,19 +612,21 @@
             position: absolute;
             top: 3px;
             right: 3px;
-            width: 24px;
-            height: 24px;
+            width: 21px;
+            height: 21px;
+            box-sizing: border-box;
+            border: 10.5px solid #e4e7f0;
             border-radius: 50%;
-            background: #fff;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-            transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+            transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), border-color 0.25s;
         }
 
         #shipping:checked {
-            background: var(--grad-gold);
+            background: rgba(220, 170, 94, 0.18);
+            border-color: var(--gold-1);
         }
 
         #shipping:checked::before {
+            border-color: var(--gold-1);
             transform: translateX(-20px);
         }
 
@@ -706,12 +712,13 @@
         }
 
         #paymentMethod .radio-btn:has(input:checked) {
-            background: var(--grad-gold);
-            box-shadow: 0 6px 18px rgba(220, 170, 94, 0.35);
+            background: rgba(220, 170, 94, 0.16);
+            border-color: var(--gold-1);
+            box-shadow: 0 0 18px rgba(220, 170, 94, 0.2);
         }
 
         #paymentMethod .radio-btn:has(input:checked) > span {
-            color: #1a1206;
+            color: var(--gold-1);
         }
 
         /* Category tiles: shawarma, sides, drinks */
@@ -785,9 +792,9 @@
         .checkbox-btn2:has(input:checked)::after {
             content: "✓";
             font-size: 16px;
-            color: #1a1206;
-            background: var(--grad-gold);
-            border-color: transparent;
+            color: var(--gold-1);
+            background: rgba(220, 170, 94, 0.18);
+            border-color: var(--gold-1);
             transform: rotate(360deg);
         }
 
@@ -892,10 +899,7 @@
         #overallPrice {
             font-size: 28px;
             font-weight: 800;
-            background: var(--grad-gold);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: var(--gold-1);
         }
 
         #price::after,
@@ -917,14 +921,14 @@
             font-family: inherit;
             font-size: 18px;
             font-weight: 700;
-            color: #1a1206;
-            background: var(--grad-gold);
-            border: none;
+            color: var(--gold-1);
+            background: var(--btn-gold-bg);
+            border: 1.5px solid var(--gold-1);
             border-radius: 18px;
             cursor: pointer;
-            box-shadow: 0 12px 30px rgba(220, 170, 94, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(220, 170, 94, 0.18);
             -webkit-tap-highlight-color: transparent;
-            transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+            transition: transform 0.15s, box-shadow 0.2s, background-color 0.2s;
         }
 
         /* A light sweep across the big buttons */
@@ -936,7 +940,7 @@
             bottom: 0;
             left: -60%;
             width: 40%;
-            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            background: linear-gradient(100deg, transparent, rgba(247, 220, 159, 0.16), transparent);
             transform: skewX(-20deg);
             animation: sweep 3.6s ease-in-out infinite;
         }
@@ -948,8 +952,8 @@
 
         #order-page button:hover,
         #preview-page button:hover {
-            filter: brightness(1.07);
-            box-shadow: 0 16px 36px rgba(220, 170, 94, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            background-color: var(--btn-gold-bg-hover);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(220, 170, 94, 0.28);
         }
 
         #order-page button:active,
@@ -958,13 +962,15 @@
         }
 
         #order-page .send-button {
-            color: #04140b;
-            background: var(--grad-green);
-            box-shadow: 0 12px 30px rgba(52, 217, 135, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            color: var(--green-1);
+            background: var(--btn-green-bg);
+            border-color: var(--green-1);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(52, 217, 135, 0.18);
         }
 
         #order-page .send-button:hover {
-            box-shadow: 0 16px 36px rgba(52, 217, 135, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            background-color: var(--btn-green-bg-hover);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(52, 217, 135, 0.28);
         }
 
         /* ===== Order summary ===== */
@@ -1078,11 +1084,13 @@
             margin: 0 auto 14px;
             font-size: 34px;
             font-weight: 800;
-            color: #04140b;
-            -webkit-text-fill-color: #04140b;
-            background: var(--grad-green);
+            box-sizing: border-box;
+            color: var(--green-1);
+            -webkit-text-fill-color: var(--green-1);
+            background: var(--btn-green-bg);
+            border: 2px solid var(--green-1);
             border-radius: 50%;
-            box-shadow: 0 0 0 8px rgba(52, 217, 135, 0.14), 0 12px 30px rgba(52, 217, 135, 0.35);
+            box-shadow: 0 0 0 8px rgba(52, 217, 135, 0.1), 0 0 30px rgba(52, 217, 135, 0.25);
             animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
         }
 
@@ -1173,10 +1181,7 @@
             margin: 0 0 16px;
             font-size: 34px;
             font-weight: 800;
-            background: linear-gradient(180deg, #ffffff 25%, var(--gold-1) 120%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            color: #fff8ec;
         }
 
         #closed-page h3 {
