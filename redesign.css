@@ -2,22 +2,30 @@
    שווארמה הגלגל · Redesign 2026
    "פחם וזהב" – Maximum Visual Impact, Minimum Ordering Friction
    קובץ עיצוב בלבד. אין כאן שום לוגיקה של הזמנה.
+
+   כלל "בטוח למצב כהה" (כמו בתיקון של 13.12):
+   מצב כהה בטלפונים (במיוחד Samsung Internet) מכהה רקעים בהירים ומעלים
+   טקסט עם גרדיאנט. לכן: אין כפתורים עם רקע בהיר וטקסט כהה, ואין טקסט
+   גרדיאנט. כפתורים = רקע כהה/עמוק + טקסט בהיר + מסגרת.
    ========================================================= */
 
 :root {
-    --bg: #0d0a08;
-    --bg-2: #15100c;
+    --bg: #110d0a;
+    --bg-2: #1a140f;
     --surface: rgba(255, 236, 214, 0.045);
     --surface-2: rgba(255, 236, 214, 0.08);
     --line: rgba(255, 214, 160, 0.13);
     --line-strong: rgba(255, 214, 160, 0.28);
     --text: #f7eddf;
-    --muted: #b8a691;
+    --muted: #c9b7a2;
     --gold: #e6b866;
     --gold-2: #c38d3c;
     --ember: #ff6a2b;
     --ember-2: #ffa043;
     --ok: #63d69f;
+    --btn-fill: linear-gradient(135deg, #d8521b, #a5360c);
+    --btn-text: #fff6ea;
+    --gold-soft: rgba(230, 184, 102, .16);
     --radius: 20px;
     --radius-sm: 14px;
     --ease: cubic-bezier(.2, .8, .2, 1);
@@ -55,7 +63,7 @@ body {
 
 img, svg, canvas { max-width: 100%; display: block; }
 
-::selection { background: var(--ember); color: #1a0d05; }
+::selection { background: rgba(255, 106, 43, .45); color: #fff; }
 
 :focus-visible {
     outline: 2px solid var(--gold);
@@ -78,10 +86,10 @@ img, svg, canvas { max-width: 100%; display: block; }
    ========================================================= */
 .hero {
     position: relative;
-    min-height: min(86svh, 780px);
+    min-height: min(68svh, 620px);
     display: grid;
     place-items: center;
-    padding: 56px 20px 72px;
+    padding: 64px 20px 64px;
     overflow: hidden;
     isolation: isolate;
     text-align: center;
@@ -132,7 +140,7 @@ img, svg, canvas { max-width: 100%; display: block; }
 
 .hero-logo-wrap {
     position: relative;
-    width: clamp(168px, 44vw, 230px);
+    width: clamp(140px, 36vw, 190px);
     aspect-ratio: 1;
     margin-bottom: 18px;
     animation: rise .9s var(--ease) both;
@@ -190,30 +198,18 @@ img, svg, canvas { max-width: 100%; display: block; }
 }
 
 .hero-title {
-    margin: 4px 0 0;
+    margin: 2px 0 0;
     font-family: var(--display);
     font-weight: 700;
-    line-height: .86;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.ht-line {
-    font-size: clamp(2.6rem, 11vw, 4.6rem);
+    font-size: clamp(3rem, 13vw, 5.2rem);
+    line-height: .95;
     color: var(--text);
     animation: rise .9s .2s var(--ease) both;
 }
 
 .ht-accent {
-    font-size: clamp(4.4rem, 22vw, 9rem);
-    background: linear-gradient(180deg, #ffe2a6 0%, var(--gold) 38%, var(--ember-2) 70%, var(--ember) 100%);
-    -webkit-background-clip: text;
-            background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 8px 30px rgba(255, 106, 43, .35));
-    animation: rise 1s .3s var(--ease) both;
-    padding-bottom: .06em;
+    color: var(--gold); /* solid colour – survives phone dark modes */
+    text-shadow: 0 6px 30px rgba(255, 106, 43, .35);
 }
 
 .hero-sub {
@@ -238,10 +234,11 @@ img, svg, canvas { max-width: 100%; display: block; }
     border-radius: 999px;
     font-size: 1.15rem;
     font-weight: 700;
-    color: #1d0d03;
+    color: var(--btn-text);
     text-decoration: none;
-    background: linear-gradient(135deg, var(--ember-2), var(--ember));
-    box-shadow: 0 14px 40px -10px rgba(255, 106, 43, .8), inset 0 1px 0 rgba(255, 255, 255, .35);
+    background: var(--btn-fill);
+    border: 1px solid rgba(255, 170, 110, .55);
+    box-shadow: 0 14px 40px -12px rgba(255, 106, 43, .75), inset 0 1px 0 rgba(255, 255, 255, .18);
     position: relative;
     overflow: hidden;
     animation: rise .9s .52s var(--ease) both;
@@ -263,7 +260,7 @@ img, svg, canvas { max-width: 100%; display: block; }
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .22) 50%, transparent 65%);
     transform: translateX(120%);
     animation: shine 3.6s 1.4s ease-in-out infinite;
 }
@@ -364,9 +361,10 @@ img, svg, canvas { max-width: 100%; display: block; }
     border-radius: 50%;
     font-weight: 700;
     font-size: .9rem;
-    color: #1d0d03;
-    background: linear-gradient(135deg, var(--gold), var(--gold-2));
-    box-shadow: 0 0 0 4px rgba(230, 184, 102, .12);
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(230, 184, 102, .08);
 }
 
 .step-final { border-color: var(--line-strong); }
@@ -422,27 +420,28 @@ img, svg, canvas { max-width: 100%; display: block; }
     width: 50px;
     height: 30px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .12);
+    background: rgba(255, 255, 255, .07);
+    border: 1.5px solid rgba(255, 255, 255, .35);
     position: relative;
     cursor: pointer;
-    transition: background .25s;
+    transition: background .25s, border-color .25s;
 }
 
 #shipping::after {
     content: "";
     position: absolute;
-    top: 3px;
-    right: 3px;
+    top: 2px;
+    right: 2px;
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
-    transition: transform .3s var(--spring);
+    box-sizing: border-box;
+    border: 12px solid #ece3d6;
+    transition: transform .3s var(--spring), border-color .25s;
 }
 
-#shipping:checked { background: linear-gradient(135deg, var(--ember-2), var(--ember)); }
-#shipping:checked::after { transform: translateX(-20px); }
+#shipping:checked { background: rgba(255, 106, 43, .28); border-color: var(--ember-2); }
+#shipping:checked::after { transform: translateX(-20px); border-color: var(--ember-2); }
 
 #addressTextBox {
     grid-column: 1 / -1;
@@ -500,9 +499,9 @@ img, svg, canvas { max-width: 100%; display: block; }
 }
 
 .radio-btn:has(input:checked) {
-    color: #1d0d03;
-    background: linear-gradient(135deg, var(--gold), var(--gold-2));
-    box-shadow: 0 8px 20px -8px rgba(230, 184, 102, .7);
+    color: var(--gold);
+    background: var(--gold-soft);
+    box-shadow: 0 0 0 1.5px var(--gold) inset, 0 0 18px rgba(230, 184, 102, .18);
 }
 
 .radio-btn:active { transform: scale(.96); }
@@ -672,8 +671,9 @@ img, svg, canvas { max-width: 100%; display: block; }
     height: 22px;
     border-radius: 50%;
     background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d0d03' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat,
-        linear-gradient(135deg, var(--ember-2), var(--ember));
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff6ea' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat,
+        var(--btn-fill);
+    border: 1px solid rgba(255, 170, 110, .6);
     animation: pop .35s var(--spring) both;
 }
 
@@ -720,15 +720,16 @@ img, svg, canvas { max-width: 100%; display: block; }
     width: 0;
     height: 14px;
     opacity: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d0d03' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6b866' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
     transition: width .25s var(--spring), opacity .2s;
+    /* tick colour is set in the svg above */
 }
 
 .checkbox-btn:has(input:checked) {
-    color: #1d0d03;
+    color: var(--gold);
     font-weight: 600;
-    border-color: transparent;
-    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    border-color: var(--gold);
+    background: var(--gold-soft);
 }
 
 .checkbox-btn:has(input:checked)::before { width: 14px; opacity: 1; }
@@ -782,9 +783,10 @@ img, svg, canvas { max-width: 100%; display: block; }
 
 #sendOrderBtn,
 #newOrderBtn {
-    color: #1d0d03;
-    background: linear-gradient(135deg, var(--ember-2), var(--ember));
-    box-shadow: 0 16px 40px -14px rgba(255, 106, 43, .85), inset 0 1px 0 rgba(255, 255, 255, .35);
+    color: var(--btn-text);
+    background: var(--btn-fill);
+    border: 1px solid rgba(255, 170, 110, .55);
+    box-shadow: 0 16px 40px -14px rgba(255, 106, 43, .8), inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 
 #addOrderBtn:active,
@@ -920,9 +922,10 @@ img, svg, canvas { max-width: 100%; display: block; }
     margin: 0 auto 14px;
     border-radius: 50%;
     background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d0a08' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 40px no-repeat,
-        linear-gradient(135deg, #8ff0c0, var(--ok));
-    box-shadow: 0 0 0 10px rgba(99, 214, 159, .12), 0 20px 50px -10px rgba(99, 214, 159, .6);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238ff0c0' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 40px no-repeat,
+        #0f2a1d;
+    border: 2px solid var(--ok);
+    box-shadow: 0 0 0 10px rgba(99, 214, 159, .10), 0 20px 50px -10px rgba(99, 214, 159, .5);
     animation: pop .6s .1s var(--spring) both;
 }
 
@@ -1075,13 +1078,13 @@ img, svg, canvas { max-width: 100%; display: block; }
     font: inherit;
     font-size: 1.02rem;
     font-weight: 700;
-    color: #1d0d03;
-    border: 0;
+    color: var(--btn-text);
+    border: 1px solid rgba(255, 170, 110, .55);
     border-radius: 15px;
     padding: 14px 22px;
     cursor: pointer;
-    background: linear-gradient(135deg, var(--ember-2), var(--ember));
-    box-shadow: 0 10px 26px -10px rgba(255, 106, 43, .9), inset 0 1px 0 rgba(255, 255, 255, .35);
+    background: var(--btn-fill);
+    box-shadow: 0 10px 26px -10px rgba(255, 106, 43, .9), inset 0 1px 0 rgba(255, 255, 255, .18);
     transition: transform .2s var(--spring);
 }
 
