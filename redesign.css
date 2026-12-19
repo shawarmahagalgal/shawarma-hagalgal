@@ -998,10 +998,10 @@ img, svg, canvas { max-width: 100%; display: block; }
    PHONE WIDGET
    ========================================================= */
 .phone-widget {
-    position: fixed;
+    position: absolute; /* top corner of the page, never covers the order buttons */
     z-index: 50;
     left: 16px;
-    bottom: calc(16px + var(--dock-h) + env(safe-area-inset-bottom));
+    top: calc(16px + env(safe-area-inset-top));
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1015,7 +1015,7 @@ img, svg, canvas { max-width: 100%; display: block; }
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .7);
     cursor: pointer;
-    transition: bottom .3s var(--ease), background .2s;
+    transition: background .2s;
 }
 
 .phone-icon { font-size: 1.2rem; line-height: 1; }
