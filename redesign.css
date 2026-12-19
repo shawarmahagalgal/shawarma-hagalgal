@@ -1166,3 +1166,112 @@ html.js .reveal.in { opacity: 1; transform: none; }
 /* keep "₪" next to the total on the "order sent" page */
 #preview-page form > p:has(#previewTotal) { justify-content: flex-start; align-items: baseline; gap: 4px; color: var(--gold); }
 #preview-page form > p:has(#previewTotal) strong { margin-inline-end: auto; color: var(--muted); }
+
+
+/* =========================================================
+   PHOTO CARDS – תמונות אמיתיות בכרטיסים
+   effects.js מוסיף .has-photo רק אם קובץ התמונה קיים ב-assets/menu.
+   בלי תמונה – הכרטיס נשאר עם האיור.
+   ========================================================= */
+.multi-color-radio-btn.has-photo {
+    justify-content: flex-end;
+    min-height: 168px;
+    padding: 0;
+    overflow: hidden;
+    border-color: rgba(255, 236, 214, .18);
+    background: #000;
+    isolation: isolate;
+}
+#sidesOptions .multi-color-radio-btn.has-photo,
+#drinksOptions .multi-color-radio-btn.has-photo { min-height: 150px; }
+
+.multi-color-radio-btn.has-photo .dish-art { display: none; }
+
+.multi-color-radio-btn.has-photo::before { /* the photo */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--photo) center / cover no-repeat;
+    transition: transform .6s var(--ease), filter .4s;
+    filter: saturate(1.05) brightness(.92);
+}
+.multi-color-radio-btn.has-photo > span:last-child { /* name + price over the photo */
+    position: relative;
+    width: 100%;
+    padding: 34px 10px 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .8);
+    background: linear-gradient(to top, rgba(8, 6, 4, .92) 0%, rgba(8, 6, 4, .55) 55%, transparent 100%);
+}
+.multi-color-radio-btn.has-photo:hover::before { transform: scale(1.05); }
+.multi-color-radio-btn.has-photo:has(input:checked)::before { transform: scale(1.08); filter: saturate(1.15) brightness(1); }
+.multi-color-radio-btn.has-photo:has(input:checked) {
+    border-color: var(--ember-2);
+    box-shadow: 0 0 0 2px var(--ember-2) inset, 0 18px 40px -16px rgba(255, 106, 43, .9);
+    background: #000;
+}
+.multi-color-radio-btn.has-photo:has(input:checked)::after { z-index: 2; }
+.multi-color-radio-btn.has-photo:has(input:disabled)::before {
+    content: "";
+    inset: 0;
+    padding: 0;
+    border-radius: 0;
+    background: var(--photo) center / cover no-repeat;
+    filter: grayscale(1) brightness(.45);
+}
+.multi-color-radio-btn.has-photo:has(input:disabled) > span:last-child::before {
+    content: "אזל · ";
+}
+
+/* main dish banner with a photo */
+.checkbox-btn2.has-photo {
+    min-height: 120px;
+    align-items: flex-end;
+    background:
+        linear-gradient(to left, rgba(10, 7, 5, .05), rgba(10, 7, 5, .78) 75%),
+        var(--photo) center / cover no-repeat;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .8);
+}
+.checkbox-btn2.has-photo::before { display: none; }
+.checkbox-btn2.has-photo::after { align-self: center; background-color: rgba(0, 0, 0, .45); }
+
+/* hero photo (optional) */
+.hero.has-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    background: var(--photo) center / cover no-repeat;
+    opacity: .38;
+    filter: saturate(1.1) blur(1px);
+    -webkit-mask: linear-gradient(to bottom, #000 30%, transparent 95%);
+            mask: linear-gradient(to bottom, #000 30%, transparent 95%);
+}
+
+/* ---------- topping colour dots ---------- */
+.checkbox-btn { padding-inline-start: 12px; }
+.checkbox-btn > span::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-inline-end: 7px;
+    border-radius: 50%;
+    vertical-align: 1px;
+    background: var(--dot, var(--gold));
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, .35), 0 0 10px var(--dot, transparent);
+}
+.checkbox-btn:has(input[value="חומוס"])            { --dot: #d9b98a; }
+.checkbox-btn:has(input[value="חריף"])             { --dot: #e0452b; }
+.checkbox-btn:has(input[value="חריף מאוד"])        { --dot: #b3140c; }
+.checkbox-btn:has(input[value="עגבניה ומלפפון"])   { --dot: conic-gradient(#e2402e 0 50%, #5fb043 0); }
+.checkbox-btn:has(input[value="כרוב סגול במיונז"]) { --dot: #8e3b8f; }
+.checkbox-btn:has(input[value="כרוב לבן"])         { --dot: #e9edd7; }
+.checkbox-btn:has(input[value="בצל סומק"])         { --dot: #b0384f; }
+.checkbox-btn:has(input[value="מלפפון חמוץ"])      { --dot: #7d9a2e; }
+.checkbox-btn:has(input[value="פטרוזיליה"])        { --dot: #3f9a3a; }
+.checkbox-btn:has(input[value="טחינה"])            { --dot: #efe2c4; }
+.checkbox-btn:has(input[value="עמבה"])             { --dot: #f2a81d; }

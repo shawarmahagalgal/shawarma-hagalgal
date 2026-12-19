@@ -24,6 +24,24 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const $ = (id) => document.getElementById(id);
 
+    /* ---------- menu photos: shown only when the file exists in assets/menu ---------- */
+    const PHOTOS = {
+        "בפיתה": "pita", "טורטיות": "tortilla", "בלאפה": "lafa", "חמגשית": "tray",
+        "ציפס": "fries", "פוטטוס": "potatoes", "קולה": "cola", "זירו": "zero"
+    };
+    function usePhoto(el, name) {
+        if (!el) return;
+        const url = "assets/menu/" + name + ".webp";
+        const img = new Image();
+        img.onload = () => { el.style.setProperty("--photo", 'url("' + url + '")'); el.classList.add("has-photo"); };
+        img.src = url;
+    }
+    document.querySelectorAll(".multi-color-radio-btn input[type=radio]").forEach((input) => {
+        if (PHOTOS[input.value]) usePhoto(input.closest("label"), PHOTOS[input.value]);
+    });
+    usePhoto(document.querySelector("label:has(#ShawarmaCheckBox)"), "shawarma");
+    usePhoto(document.querySelector(".hero"), "hero");
+
     /* ---------- scroll reveal ---------- */
     const reveals = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window && !reduceMotion) {
