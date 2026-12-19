@@ -6,6 +6,21 @@
 (function () {
     "use strict";
     document.documentElement.classList.add("js");
+
+    /* --- תצוגה מקדימה של כיווני עיצוב (זמני): ?theme=street / ?theme=luxe --- */
+    const themeName = new URLSearchParams(location.search).get("theme");
+    if (themeName === "street" || themeName === "luxe") {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = "themes/theme-" + themeName + ".css";
+        document.head.appendChild(link);
+        if (themeName === "luxe") {
+            const f = document.createElement("link");
+            f.rel = "stylesheet";
+            f.href = "https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700&display=swap";
+            document.head.appendChild(f);
+        }
+    }
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const $ = (id) => document.getElementById(id);
 
