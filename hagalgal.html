@@ -262,6 +262,11 @@
 
             <p><strong>משלוח:</strong> <span id="shippingFeePreview">0</span></p>
             <p><strong>סכום כולל:</strong> ₪<span id="previewTotal"></span></p>
+            <!-- כפתור תשלום בביט: מופיע רק אם נבחר Bit (מופעל ע"י effects.js). לשינוי הקישור - להחליף את ה-href -->
+            <a id="bitPayBtn" class="bit-pay" href="https://www.bitpay.co.il/app/me/3A8720C9-2070-45F2-9A53-4FE792151B82" target="_blank" rel="noopener" hidden>
+                <span>לתשלום ב-Bit</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M3 12h18"/></svg>
+            </a>
             <button id="newOrderBtn" type="button">הזמנה חדשה</button>
         </form>
     </div>

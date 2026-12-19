@@ -944,6 +944,36 @@ img, svg, canvas { max-width: 100%; display: block; }
 
 #newOrderBtn { margin-top: 18px; }
 
+/* pay-with-Bit button (shown only when Bit was chosen) */
+.bit-pay {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #e9fffd;
+    background: linear-gradient(135deg, #0f6b6a, #0a4547);
+    border: 1px solid rgba(110, 235, 225, .55);
+    box-shadow: 0 16px 40px -14px rgba(40, 200, 190, .55), inset 0 1px 0 rgba(255, 255, 255, .15);
+    animation: rise .5s .25s var(--ease) both;
+    transition: transform .2s var(--spring);
+}
+.bit-pay[hidden] { display: none; }
+.bit-pay svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bit-pay:active { transform: scale(.97); }
+.bit-pay:not([hidden]) + #newOrderBtn {
+    color: var(--text);
+    background: rgba(255, 236, 214, .08);
+    border: 1px solid var(--line-strong);
+    box-shadow: none;
+    margin-top: 10px;
+}
+
 /* =========================================================
    CLOSED PAGE
    ========================================================= */
@@ -1132,3 +1162,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
     html.js .reveal { opacity: 1; transform: none; }
     .embers { display: none; }
 }
+
+/* keep "₪" next to the total on the "order sent" page */
+#preview-page form > p:has(#previewTotal) { justify-content: flex-start; align-items: baseline; gap: 4px; color: var(--gold); }
+#preview-page form > p:has(#previewTotal) strong { margin-inline-end: auto; color: var(--muted); }

@@ -175,6 +175,10 @@
         new MutationObserver(() => {
             if (!celebrated && isShown(preview)) {
                 celebrated = true;
+                // "pay with Bit" button – only when the customer chose Bit
+                const bitBtn = $("bitPayBtn");
+                const method = ($("paymentMethodPreview") || {}).textContent || "";
+                if (bitBtn && method.trim().startsWith("Bit")) bitBtn.hidden = false;
                 preview.scrollIntoView({ behavior: "auto", block: "start" });
                 if (!reduceMotion && typeof window.confetti === "function") {
                     const colors = ["#e6b866", "#ffa043", "#ff6a2b", "#ffffff"];
