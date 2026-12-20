@@ -1,1487 +1,40 @@
 <!DOCTYPE html>
-<html lang="he">
+<html lang="he" dir="rtl">
 <head>
-
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-<style>
-
-
-  /* === OVERLAY אנטריקוט === */
-   /* #entrecote-overlay {
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(180deg, #1a0505, #0b0b0b);
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    transform: translateY(-100%);
-    animation: slideInFromTop 1s ease-out forwards;
-  }
-
-  #entrecote-overlay.exit {
-    animation: slideOutToBottom 0.9s ease-in forwards;
-  }
-
-  .overlay-content {
-    text-align: center;
-    color: white;
-    padding: 24px;
-    max-width: 420px;
-  }
-
-.overlay-logo {
-  display: block;
-  margin: 0 auto 18px auto; 
-  height: 110px;
-
-  background: white;
-  padding: 0px;
-  border-radius: 50%;
-
-  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-}
-
-
-   .badge {
-    display: inline-block;
-    background: #ffb703;
-    color: #000;
-    padding: 6px 18px;
-    border-radius: 999px;
-    font-weight: bold;
-    margin-bottom: 18px;
-  }
-
-  #entrecote-overlay h1 {
-    font-size: clamp(30px, 8vw, 46px);
-    color: #ffb703;
-    margin-bottom: 8px;
-  }
-
-  #entrecote-overlay h2 {
-    font-size: clamp(18px, 5vw, 26px);
-    margin-bottom: 16px;
-  }
-
-  #entrecote-overlay p {
-    font-size: 17px;
-    line-height: 1.6;
-    margin-bottom: 32px;
-  }
-
-  #enter-site {
-    background: linear-gradient(135deg, #ffb703, #ff8c00);
-    color: #000;
-    border: none;
-    border-radius: 40px;
-    padding: 14px 36px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-
-  @keyframes slideInFromTop {
-    from { transform: translateY(-100%); }
-    to { transform: translateY(0); }
-  }
-
-  @keyframes slideOutToBottom {
-    from { transform: translateY(0); opacity: 1; }
-    to { transform: translateY(100%); opacity: 0; }
-  }  */
-
-    /* ===== Entrecote Intro Screen ===== */
-
- /* #entrecote-overlay {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 99999;
-    background: linear-gradient(180deg, #1a0505, #0b0b0b);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    overflow-y: auto;
-    padding: 20px;
-    box-sizing: border-box;
-    animation: slideInFromTop 1s ease-out;
-}
-
-#entrecote-overlay .overlay-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    max-width: 500px;
-    width: 100%;
-    color: white;
-}
-
-#entrecote-overlay .overlay-logo {
-    width: 150px;
-    height: auto;
-    max-width: 45%;
-    margin-bottom: 20px;
-    border-radius: 50%;
-}
-
-#entrecote-overlay .badge {
-    background: #b8860b;
-    color: white;
-    padding: 8px 20px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 18px;
-}
-
-#entrecote-overlay h1 {
-    font-size: clamp(32px, 8vw, 52px);
-    color: #e6b65c;
-    margin: 10px 0;
-    font-weight: 900;
-}
-
-#entrecote-overlay .subtitle {
-    font-size: 22px;
-    color: white;
-    margin: 10px 0 20px;
-}
-
-#entrecote-overlay .description {
-    font-size: 18px;
-    line-height: 1.6;
-    color: #ddd;
-    margin-bottom: 30px;
-}
-
-#entrecote-overlay #enter-site {
-    background: linear-gradient(135deg, #c99736, #8b5e16);
-    color: white;
-    border: none;
-    border-radius: 40px;
-    padding: 16px 35px;
-    font-size: 21px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-    box-shadow: 0 5px 20px rgba(201, 151, 54, 0.3);
-}
-
-#entrecote-overlay #enter-site:hover {
-    transform: scale(1.06);
-    box-shadow: 0 8px 25px rgba(201, 151, 54, 0.5);
-}
-
-#entrecote-overlay.exit {
-    animation: slideOutToBottom 0.9s ease-in forwards;
-    pointer-events: none;
-}
-
-@keyframes slideInFromTop {
-    from {
-        transform: translateY(-100%);
-    }
-    to {
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideOutToBottom {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(100%);
-    }
-}
-
-@media (max-width: 480px) {
-    #entrecote-overlay .overlay-logo {
-        width: 120px;
-    }
-
-    #entrecote-overlay .subtitle {
-        font-size: 19px;
-    }
-
-    #entrecote-overlay .description {
-        font-size: 16px;
-    }
-} */
-
-
-
-  .phone-widget {
-  position: fixed;
-  top: 5px;
-  right: 20px;
-  background: #25d366;
-  color: white;
-  border-radius: 50px;
-  padding: 12px 12px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  transition: all 0.3s ease;  
-
-  z-index: 9998;
-}
-
-.phone-icon {
-  font-size: 22px;
-}
-
-.phone-text {
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: max-width 0.3s ease;
-}
-
-.phone-widget.open .phone-text {
-  max-width: 220px;
-}
-
-.phone-widget a {
-  color: white;
-  text-decoration: underline;
-}
-
-
-
-
-/* #promoOverlay.hidden {
-    display: none;
-}
-
-#promoOverlay {
-    position: fixed;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background: rgba(0,0,0,0.2);
-    z-index: 9997;
-    pointer-events:none; 
-}
-
-#promoOverlay.active {
-    pointer-events: all; 
-}
-
-.promoBox {
-    background: #fff8e7;
-    border-radius: 15px;
-    padding: 25px 35px;
-    max-width: 320px;
-    text-align:center;
-    box-shadow:0 12px 25px rgba(0,0,0,0.2);
-    transform: translateY(-50px);
-    opacity:0;
-    transition: transform 0.6s ease, opacity 0.6s ease;
-}
-
-#promoOverlay.active .promoBox {
-    transform: translateY(0);
-    opacity:1;
-}
-
-.promoSmall {
-    font-size: 12px;
-    color: #555;
-    margin-top: 8px;
-}
-
-#understoodBtn {
-    margin-top: 18px;
-    padding: 10px 20px;
-    background: #ffd39f;
-    border:none;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-    transition: background 0.3s ease;
-}
-#understoodBtn:hover { background:#ffc070; } */
-
-
-
-  
-
-
-
-
-.deal-pop {
-  color: #1a3dda;
-  font-weight: bold;
-  animation: popIn 2s ease-out;
-}
-
-.deal-pop span {
-  color: #e53935;
-  margin-right: 4px;
-}
-
-@keyframes popIn {
-  0% {
-    transform: scale(0.9);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.05);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-
-
-  @keyframes fadeIn {
-    to {
-      opacity: 1;
-    }
-  }
-</style>
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <!-- The page has its own dark design. This tells phone browsers in dark mode (e.g. Samsung Internet) not to darken it again. -->
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0d0a08">
     <title>הזמנת שווארמה</title>
+    <link rel="icon" href="assets/logo.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* ===== Design tokens: night mode, colors from the logo (navy + gold) ===== */
-        :root {
-            color-scheme: dark;
-            --ink-0: #070912;
-            --ink-1: #0c1020;
-            --ink-2: #131830;
-            --glass: rgba(19, 24, 46, 0.74);
-            --line: rgba(255, 255, 255, 0.09);
-            --line-strong: rgba(255, 255, 255, 0.16);
-            --text: #eef0f7;
-            --muted: #9aa2ba;
-            --gold-1: #f7dc9f;
-            --gold: #dcaa5e;
-            --gold-2: #a8712f;
-            --green: #34d987;
-            /* Buttons use dark fills with light text and borders: phone dark modes darken light fills, so none are used. */
-            --btn-gold-bg: #2b2316;
-            --btn-gold-bg-hover: #3a2f1c;
-            --btn-green-bg: #0f2a1d;
-            --btn-green-bg-hover: #153a28;
-            --green-1: #86f2bd;
-            --red: #ff6170;
-            --shadow: 0 30px 70px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Same look when the phone is in dark mode (some browsers check for this rule before darkening a page). */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                color-scheme: dark;
-            }
-        }
-
-        html {
-            background: var(--ink-0);
-        }
-
-        body {
-            font-family: 'Rubik', 'Heebo', Arial, sans-serif;
-            margin: 0;
-            padding: 96px 14px 48px;
-            min-height: 100vh;
-            box-sizing: border-box;
-            direction: rtl;
-            color: var(--text);
-            background:
-                radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 22px 22px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Slowly drifting warm glow behind everything */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: -30%;
-            z-index: -1;
-            pointer-events: none;
-            background:
-                radial-gradient(38% 30% at 50% 22%, rgba(220, 170, 94, 0.26), transparent 70%),
-                radial-gradient(30% 26% at 85% 70%, rgba(255, 120, 60, 0.12), transparent 70%),
-                radial-gradient(34% 30% at 12% 80%, rgba(86, 104, 230, 0.16), transparent 70%);
-            animation: drift 22s ease-in-out infinite alternate;
-        }
-
-        @keyframes drift {
-            from { transform: translate3d(0, 0, 0) rotate(0deg); }
-            to { transform: translate3d(-4%, 3%, 0) rotate(8deg); }
-        }
-
-        ::selection {
-            background: rgba(220, 170, 94, 0.35);
-        }
-
-        /* ===== Cards: order page and confirmation page ===== */
-        .container {
-            position: relative;
-            max-width: 540px;
-            margin: 0 auto;
-            padding: 0 22px 26px;
-            box-sizing: border-box;
-            background: var(--glass);
-            -webkit-backdrop-filter: blur(20px) saturate(140%);
-            backdrop-filter: blur(20px) saturate(140%);
-            border: 1px solid var(--line);
-            border-radius: 30px;
-            box-shadow: var(--shadow);
-            animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-        }
-
-        @keyframes rise {
-            from { opacity: 0; transform: translateY(18px); }
-            to { opacity: 1; transform: none; }
-        }
-
-        /* "The wheel": a gold ring that turns slowly around the logo */
-        #order-page::before,
-        #preview-page::before,
-        #closed-page::after {
-            content: "";
-            position: absolute;
-            top: -68px;
-            left: 50%;
-            width: 136px;
-            height: 136px;
-            margin-left: -68px;
-            border-radius: 50%;
-            box-sizing: border-box;
-            border: 3px solid rgba(247, 220, 159, 0.22);
-            border-top-color: var(--gold-1);
-            border-left-color: var(--gold-1);
-            filter: drop-shadow(0 0 10px rgba(220, 170, 94, 0.55));
-            animation: spin 9s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        #logo {
-            position: relative;
-            z-index: 1;
-            display: block;
-            width: 116px;
-            height: 116px;
-            max-width: none;
-            margin: -58px auto 16px;
-            border-radius: 50%;
-            background: #fff;
-            object-fit: cover;
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 40px rgba(220, 170, 94, 0.25);
-        }
-
-        #orderForm {
-            margin-top: 0;
-        }
-
-        .container h2 {
-            margin: 0 0 24px;
-            font-size: 30px;
-            font-weight: 800;
-            letter-spacing: -0.3px;
-            text-align: center;
-            color: #fff8ec;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 8px;
-        }
-
-        /* Empty labels are only spacers in the markup. */
-        label:empty {
-            display: none;
-        }
-
-        .container p {
-            margin: 10px 0;
-            font-size: 16px;
-        }
-
-        /* Section titles: "how will you pay?", "what would you like?" */
-        #orderForm > p {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin: 28px 0 12px;
-            font-size: 17px;
-            color: var(--gold-1);
-        }
-
-        #orderForm > p::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(270deg, var(--line-strong), transparent);
-        }
-
-        /* ===== Text fields ===== */
-        #order-page input[type="text"],
-        #order-page input[type="tel"] {
-            display: block;
-            width: 100%;
-            box-sizing: border-box;
-            margin: 0 0 12px;
-            padding: 15px 16px;
-            font-family: inherit;
-            font-size: 16px;
-            color: var(--text);
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--line-strong);
-            border-radius: 16px;
-            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-        }
-
-        #order-page input[type="text"]:focus,
-        #order-page input[type="tel"]:focus {
-            outline: none;
-            background: rgba(255, 255, 255, 0.08);
-            border-color: var(--gold);
-            box-shadow: 0 0 0 4px rgba(220, 170, 94, 0.18);
-        }
-
-        #order-page input::placeholder {
-            color: var(--muted);
-        }
-
-        #order-page input[readonly] {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        /* Delivery: a switch and the address field */
-        label:has(#shipping) {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 12px;
-            margin: 4px 0 8px;
-            padding: 14px 16px;
-            font-size: 16px;
-            font-weight: 600;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            cursor: pointer;
-        }
-
-        #shipping {
-            -webkit-appearance: none;
-            appearance: none;
-            position: relative;
-            flex: none;
-            width: 50px;
-            height: 30px;
-            margin: 0;
-            box-sizing: border-box;
-            border: 1.5px solid rgba(255, 255, 255, 0.4);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            cursor: pointer;
-            transition: background-color 0.25s, border-color 0.25s;
-        }
-
-        #shipping::before {
-            content: "";
-            position: absolute;
-            top: 3px;
-            right: 3px;
-            width: 21px;
-            height: 21px;
-            box-sizing: border-box;
-            border: 10.5px solid #e4e7f0;
-            border-radius: 50%;
-            transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), border-color 0.25s;
-        }
-
-        #shipping:checked {
-            background: rgba(220, 170, 94, 0.18);
-            border-color: var(--gold-1);
-        }
-
-        #shipping:checked::before {
-            border-color: var(--gold-1);
-            transform: translateX(-20px);
-        }
-
-        #shipping:focus-visible {
-            outline: 2px solid var(--gold);
-            outline-offset: 3px;
-        }
-
-        #order-page #addressTextBox {
-            flex-basis: 100%;
-            margin: 2px 0 0;
-            font-weight: 400;
-        }
-
-        /* ===== Choices ===== */
-        .radio-btn input[type="radio"],
-        .checkbox-btn input[type="checkbox"],
-        .checkbox-btn2 input[type="checkbox"],
-        .multi-color-radio-btn input[type="radio"] {
-            display: none;
-        }
-
-        .radio-btn,
-        .checkbox-btn,
-        .multi-color-radio-btn {
-            display: inline-block;
-            margin: 4px;
-            padding: 11px 16px;
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text);
-            text-align: center;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--line-strong);
-            border-radius: 999px;
-            cursor: pointer;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.12s, box-shadow 0.2s;
-        }
-
-        .radio-btn:hover,
-        .checkbox-btn:hover,
-        .multi-color-radio-btn:hover {
-            border-color: rgba(220, 170, 94, 0.55);
-        }
-
-        .radio-btn:active,
-        .checkbox-btn:active,
-        .multi-color-radio-btn:active,
-        .checkbox-btn2:active {
-            transform: scale(0.97);
-        }
-
-        /* Selected: browsers without :has() still get gold text. */
-        .radio-btn input:checked + span,
-        .checkbox-btn input:checked + span,
-        .multi-color-radio-btn input:checked + span,
-        .checkbox-btn2 input:checked + span {
-            color: var(--gold-1);
-        }
-
-        /* Payment: one segmented control */
-        #paymentMethod {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin: 0 0 6px;
-            padding: 6px;
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-        }
-
-        #paymentMethod .radio-btn {
-            margin: 0;
-            padding: 12px 6px;
-            font-size: 16px;
-            font-weight: 600;
-            background: transparent;
-            border-color: transparent;
-            border-radius: 13px;
-        }
-
-        #paymentMethod .radio-btn:has(input:checked) {
-            background: rgba(220, 170, 94, 0.16);
-            border-color: var(--gold-1);
-            box-shadow: 0 0 18px rgba(220, 170, 94, 0.2);
-        }
-
-        #paymentMethod .radio-btn:has(input:checked) > span {
-            color: var(--gold-1);
-        }
-
-        /* Category tiles: shawarma, sides, drinks */
-        .checkbox-btn2 {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            position: relative;
-            margin: 12px 0;
-            padding: 12px 14px 12px 60px;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text);
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-            border: 1px solid var(--line-strong);
-            border-radius: 20px;
-            cursor: pointer;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s, transform 0.12s;
-        }
-
-        .checkbox-btn2::before {
-            content: "🍽️";
-            display: grid;
-            place-items: center;
-            flex: none;
-            width: 48px;
-            height: 48px;
-            font-size: 26px;
-            background: rgba(255, 255, 255, 0.06);
-            border-radius: 15px;
-        }
-
-        .checkbox-btn2:has(#ShawarmaCheckBox)::before { content: "🥙"; }
-        .checkbox-btn2:has(#sidesCheckBox)::before { content: "🍟"; }
-        .checkbox-btn2:has(#drinksCheckBox)::before { content: "🥤"; }
-
-        .checkbox-btn2::after {
-            content: "+";
-            position: absolute;
-            left: 16px;
-            top: 50%;
-            width: 30px;
-            height: 30px;
-            margin-top: -15px;
-            line-height: 30px;
-            font-size: 20px;
-            font-weight: 600;
-            text-align: center;
-            color: var(--gold-1);
-            border: 1px solid rgba(220, 170, 94, 0.5);
-            border-radius: 50%;
-            transition: background-color 0.2s, color 0.2s, transform 0.3s;
-        }
-
-        .checkbox-btn2:hover {
-            border-color: rgba(220, 170, 94, 0.55);
-        }
-
-        .checkbox-btn2:has(input:checked) {
-            border-color: var(--gold);
-            background: linear-gradient(160deg, rgba(220, 170, 94, 0.2), rgba(220, 170, 94, 0.05));
-            box-shadow: 0 0 0 1px rgba(220, 170, 94, 0.35), 0 10px 30px rgba(220, 170, 94, 0.16);
-        }
-
-        .checkbox-btn2:has(input:checked) > span {
-            color: var(--text);
-        }
-
-        .checkbox-btn2:has(input:checked)::after {
-            content: "✓";
-            font-size: 16px;
-            color: var(--gold-1);
-            background: rgba(220, 170, 94, 0.18);
-            border-color: var(--gold-1);
-            transform: rotate(360deg);
-        }
-
-        /* The choices that open under a category */
-        #wrappingOptions,
-        #orderOptions,
-        #sidesOptions,
-        #drinksOptions {
-            margin: -4px 0 14px;
-            padding: 10px;
-            background: rgba(0, 0, 0, 0.22);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-        }
-
-        /* When the page opens a group, lay it out as a grid and let it slide in. */
-        #wrappingOptions[style*="block"],
-        #sidesOptions[style*="block"],
-        #drinksOptions[style*="block"] {
-            display: grid !important;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            animation: open 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        #orderOptions[style*="block"] {
-            animation: open 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        @keyframes open {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: none; }
-        }
-
-        #wrappingOptions .multi-color-radio-btn,
-        #sidesOptions .multi-color-radio-btn,
-        #drinksOptions .multi-color-radio-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0;
-            min-height: 54px;
-            padding: 10px 10px;
-            line-height: 1.3;
-            border-radius: 15px;
-        }
-
-        .multi-color-radio-btn span {
-            color: inherit;
-        }
-
-        .multi-color-radio-btn:has(input:checked),
-        .checkbox-btn:has(input:checked) {
-            color: var(--gold-1);
-            background: rgba(220, 170, 94, 0.16);
-            border-color: var(--gold);
-            box-shadow: 0 0 0 1px rgba(220, 170, 94, 0.3), 0 6px 20px rgba(220, 170, 94, 0.18);
-        }
-
-        .multi-color-radio-btn:has(input:checked) > span,
-        .checkbox-btn:has(input:checked) > span {
-            color: var(--gold-1);
-        }
-
-        .checkbox-btn:has(input:checked) > span::before {
-            content: "✓ ";
-        }
-
-        /* Out of stock (the page dims these itself) */
-        .multi-color-radio-btn:has(input:disabled) {
-            cursor: not-allowed;
-            border-style: dashed;
-            text-decoration: line-through;
-        }
-
-        .radio-group,
-        .checkbox-group {
-            margin: 0 0 10px;
-        }
-
-        /* Dish price */
-        #orderForm > p:has(#price) {
-            justify-content: space-between;
-            margin: 22px 0 6px;
-            padding: 16px 20px;
-            font-size: 17px;
-            color: var(--muted);
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-        }
-
-        #orderForm > p:has(#price)::after {
-            display: none;
-        }
-
-        #orderForm > p:has(#price) strong {
-            font-weight: 500;
-        }
-
-        #price,
-        #overallPrice {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--gold-1);
-        }
-
-        #price::after,
-        #overallPrice::after,
-        #shippingFee::after {
-            content: " ₪";
-            font-size: 0.7em;
-        }
-
-        /* ===== Buttons ===== */
-        #order-page button,
-        #preview-page button {
-            position: relative;
-            display: block;
-            width: 100%;
-            margin-top: 14px;
-            padding: 17px 18px;
-            overflow: hidden;
-            font-family: inherit;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--gold-1);
-            background: var(--btn-gold-bg);
-            border: 1.5px solid var(--gold-1);
-            border-radius: 18px;
-            cursor: pointer;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(220, 170, 94, 0.18);
-            -webkit-tap-highlight-color: transparent;
-            transition: transform 0.15s, box-shadow 0.2s, background-color 0.2s;
-        }
-
-        /* A light sweep across the big buttons */
-        #order-page button::after,
-        #preview-page button::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: -60%;
-            width: 40%;
-            background: linear-gradient(100deg, transparent, rgba(247, 220, 159, 0.16), transparent);
-            transform: skewX(-20deg);
-            animation: sweep 3.6s ease-in-out infinite;
-        }
-
-        @keyframes sweep {
-            0%, 60% { left: -60%; }
-            100% { left: 130%; }
-        }
-
-        #order-page button:hover,
-        #preview-page button:hover {
-            background-color: var(--btn-gold-bg-hover);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(220, 170, 94, 0.28);
-        }
-
-        #order-page button:active,
-        #preview-page button:active {
-            transform: scale(0.98);
-        }
-
-        #order-page .send-button {
-            color: var(--green-1);
-            background: var(--btn-green-bg);
-            border-color: var(--green-1);
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 24px rgba(52, 217, 135, 0.18);
-        }
-
-        #order-page .send-button:hover {
-            background-color: var(--btn-green-bg-hover);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(52, 217, 135, 0.28);
-        }
-
-        /* ===== Order summary ===== */
-        .order-review {
-            margin-top: 28px;
-            padding: 20px 16px 16px;
-            background: rgba(0, 0, 0, 0.25);
-            border: 1px solid var(--line-strong);
-            border-radius: 22px;
-            animation: open 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        .order-review h3 {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin: 0 0 14px;
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .order-review h3::before {
-            content: "🧾";
-            font-size: 20px;
-        }
-
-        .order-review > p {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            color: var(--muted);
-        }
-
-        .order-review > p strong {
-            font-weight: 500;
-        }
-
-        .order-review > p > span {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        .order-review > p:last-of-type {
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px dashed var(--line-strong);
-        }
-
-        /* One dish in the summary, with its remove button */
-        .order-content {
-            position: relative;
-            display: block;
-            padding: 14px 16px 14px 90px;
-            font-size: 15px;
-            line-height: 1.7;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-        }
-
-        .order-text {
-            display: block;
-            max-width: none;
-            word-wrap: break-word;
-        }
-
-        .order-text strong {
-            color: var(--gold-1);
-        }
-
-        #order-page .order-button {
-            position: absolute;
-            left: 12px;
-            top: 12px;
-            width: auto;
-            height: auto;
-            margin: 0;
-            padding: 8px 14px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #ff9aa3;
-            background: rgba(255, 97, 112, 0.12);
-            border: 1px solid rgba(255, 97, 112, 0.35);
-            border-radius: 11px;
-            box-shadow: none;
-        }
-
-        #order-page .order-button::after {
-            display: none;
-        }
-
-        #order-page .order-button:hover {
-            color: #fff;
-            background: var(--red);
-            box-shadow: none;
-        }
-
-        /* ===== Confirmation page ===== */
-        #preview-page h2 {
-            color: #fff;
-            background: none;
-        }
-
-        #preview-page h2::before {
-            content: "✓";
-            display: grid;
-            place-items: center;
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 14px;
-            font-size: 34px;
-            font-weight: 800;
-            box-sizing: border-box;
-            color: var(--green-1);
-            -webkit-text-fill-color: var(--green-1);
-            background: var(--btn-green-bg);
-            border: 2px solid var(--green-1);
-            border-radius: 50%;
-            box-shadow: 0 0 0 8px rgba(52, 217, 135, 0.1), 0 0 30px rgba(52, 217, 135, 0.25);
-            animation: pop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-        }
-
-        @keyframes pop {
-            from { transform: scale(0.3); opacity: 0; }
-            to { transform: none; opacity: 1; }
-        }
-
-        #preview-page form > p {
-            margin: 0;
-            padding: 12px 2px;
-            line-height: 1.6;
-            border-bottom: 1px solid var(--line);
-        }
-
-        #preview-page form > p > strong {
-            margin-left: 6px;
-            font-weight: 500;
-            color: var(--muted);
-        }
-
-        /* The address row is empty for pickup orders. */
-        #preview-page form > p:has(#shippingAddressPreview:empty) {
-            display: none;
-        }
-
-        /* The page colors the payment note blue; gold reads better here. */
-        #paymentMethodPreview {
-            color: var(--gold-1) !important;
-        }
-
-        #previewOrders {
-            margin: 14px 0;
-        }
-
-        #previewOrders .order-text {
-            padding: 14px 16px;
-            font-size: 15px;
-            line-height: 1.7;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-        }
-
-        #preview-page form > p:last-of-type {
-            padding-top: 16px;
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--gold-1);
-            border-bottom: none;
-        }
-
-        /* ===== Closed page ===== */
-        .background-container {
-            position: relative;
-            max-width: 540px;
-            min-height: 0;
-            margin: 0 auto;
-            padding: 0 22px 34px;
-            box-sizing: border-box;
-            text-align: center;
-            color: var(--text);
-            background: var(--glass);
-            -webkit-backdrop-filter: blur(20px);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--line);
-            border-radius: 30px;
-            box-shadow: var(--shadow);
-            overflow: visible;
-            animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-        }
-
-        .background-container::before {
-            content: "";
-            position: relative;
-            z-index: 1;
-            display: block;
-            width: 116px;
-            height: 116px;
-            margin: -58px auto 22px;
-            border-radius: 50%;
-            background: #fff url('logo.jpg') center / cover no-repeat;
-            box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 40px rgba(220, 170, 94, 0.25);
-            opacity: 1;
-        }
-
-        #closed-page h2 {
-            margin: 0 0 16px;
-            font-size: 34px;
-            font-weight: 800;
-            color: #fff8ec;
-        }
-
-        #closed-page h3 {
-            margin: 6px 0;
-            font-size: 17px;
-            font-weight: 500;
-            color: var(--muted);
-        }
-
-        #closed-page h2 + h3 {
-            display: inline-block;
-            margin: 0 0 6px;
-            padding: 10px 18px;
-            color: var(--gold-1);
-            background: rgba(220, 170, 94, 0.12);
-            border: 1px solid rgba(220, 170, 94, 0.35);
-            border-radius: 999px;
-        }
-
-        /* ===== Phone button ===== */
-        .phone-widget {
-            top: 14px;
-            right: 14px;
-            padding: 10px 12px;
-            font-size: 15px;
-            color: var(--text);
-            background: rgba(19, 24, 46, 0.8);
-            -webkit-backdrop-filter: blur(14px);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(220, 170, 94, 0.4);
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-        }
-
-        .phone-icon {
-            font-size: 18px;
-        }
-
-        .phone-widget a {
-            color: var(--gold-1);
-        }
-
-        @media (max-width: 420px) {
-            body {
-                padding: 92px 10px 40px;
-            }
-
-            .container,
-            .background-container {
-                padding-right: 16px;
-                padding-left: 16px;
-                border-radius: 26px;
-            }
-
-            .container h2 {
-                font-size: 26px;
-            }
-
-            .checkbox-btn2 {
-                font-size: 17px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            body::before,
-            .container,
-            .background-container,
-            #order-page::before,
-            #preview-page::before,
-            #closed-page::after,
-            #order-page button::after,
-            #preview-page button::after,
-            #preview-page h2::before,
-            .order-review,
-            #wrappingOptions,
-            #orderOptions,
-            #sidesOptions,
-            #drinksOptions {
-                animation: none !important;
-            }
-        }
-
-        /* =====================================
-   SHAWARMA HAGALGAL - 2ND ANNIVERSARY
-===================================== */
-
-.celebration-screen,
-.entrecote-screen {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    height: 100dvh;
-    z-index: 100000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    direction: rtl;
-    box-sizing: border-box;
-    padding: 25px;
-    overflow-y: auto;
-    font-family: Arial, sans-serif;
-}
-
-.celebration-screen {
-    background:
-        radial-gradient(ellipse at center, #461313 0%, #210909 50%, #080808 100%);
-    color: white;
-    animation: anniversaryEnter 1s ease-out;
-}
-
-.celebration-content,
-.entrecote-content {
-    width: 100%;
-    max-width: 550px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    z-index: 2;
-}
-
-.anniversary-logo {
-    width: clamp(105px, 25vw, 165px);
-    height: auto;
-    border-radius: 50%;
-    margin-bottom: 22px;
-    box-shadow: 0 0 35px rgba(255, 190, 70, 0.25);
-}
-
-.anniversary-badge {
-    color: #17100a;
-    background: linear-gradient(135deg, #ffe6a0, #c99736);
-    padding: 9px 24px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 18px;
-    letter-spacing: 1px;
-}
-
-.celebration-screen h1 {
-    color: #f5c76a;
-    font-size: clamp(36px, 8vw, 65px);
-    font-weight: 900;
-    margin: 5px 0 15px;
-    text-shadow: 0 0 25px rgba(255, 190, 70, 0.3);
-}
-
-.celebration-screen h2 {
-    color: white;
-    font-size: clamp(18px, 4vw, 25px);
-    margin: 0 0 15px;
-}
-
-.celebration-description {
-    color: #e8d8c4;
-    font-size: clamp(15px, 3vw, 19px);
-    line-height: 1.8;
-    margin-bottom: 30px;
-}
-
-.anniversary-button,
-.entrecote-button {
-    border: none;
-    border-radius: 50px;
-    padding: 17px 38px;
-    font-size: clamp(17px, 4vw, 21px);
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-    width: auto;
-    min-width: 210px;
-    margin-top: 10px;
-}
-
-.anniversary-button {
-    color: #1b1005;
-    background: linear-gradient(135deg, #ffe6a0, #c99736, #f5c76a);
-    box-shadow: 0 5px 30px rgba(255, 190, 70, 0.3);
-}
-
-.anniversary-button:hover,
-.entrecote-button:hover {
-    transform: scale(1.06);
-}
-
-/* =====================================
-   ENTRECO TE SCREEN
-===================================== */
-
-.entrecote-screen {
-    background:
-        radial-gradient(ellipse at center, #401010 0%, #190707 55%, #050505 100%);
-    color: white;
-    z-index: 100001;
-    transform: translateY(100%);
-    visibility: hidden;
-}
-
-.entrecote-screen.show {
-    visibility: visible;
-    animation: entrecoteEnter 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.entrecote-screen.exit {
-    animation: entrecoteExit 0.75s ease-in forwards;
-    pointer-events: none;
-}
-
-.entrecote-logo {
-    width: clamp(110px, 25vw, 160px);
-    height: auto;
-    border-radius: 50%;
-    margin-bottom: 20px;
-}
-
-.entrecote-badge {
-    background: linear-gradient(135deg, #c99736, #8b5e16);
-    color: white;
-    padding: 9px 22px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.entrecote-screen h1 {
-    font-size: clamp(35px, 8vw, 60px);
-    color: #e6b65c;
-    font-weight: 900;
-    margin: 10px 0;
-}
-
-.entrecote-subtitle {
-    font-size: clamp(19px, 4vw, 26px);
-    margin: 10px 0 20px;
-}
-
-.entrecote-description {
-    color: #ddd;
-    font-size: clamp(16px, 3vw, 20px);
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-.entrecote-button {
-    color: white;
-    background: linear-gradient(135deg, #d5a447, #8b5e16);
-    box-shadow: 0 5px 25px rgba(201, 151, 54, 0.35);
-}
-
-@keyframes anniversaryEnter {
-    from {
-        transform: scale(1.04);
-    }
-    to {
-        transform: scale(1);
-    }
-}
-
-@keyframes entrecoteEnter {
-    from {
-        transform: translateY(100%);
-    }
-    to {
-        transform: translateY(0);
-    }
-}
-
-@keyframes entrecoteExit {
-    from {
-        transform: translateY(0);
-    }
-    to {
-        transform: translateY(100%);
-    }
-}
-
-@media (max-width: 480px) {
-    .celebration-screen,
-    .entrecote-screen {
-        padding: 18px;
-    }
-
-    .celebration-description,
-    .entrecote-description {
-        line-height: 1.65;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .celebration-screen,
-    .entrecote-screen {
-        animation-duration: 0.01ms;
-    }
-}
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="redesign.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+    <!-- העיצוב הקודם נשמר בקובץ legacy/original-styles.css -->
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===== HERO (Redesign 2026) ===== -->
+<header class="hero" id="top">
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+        <div class="hero-logo-wrap">
+            <span class="hero-ring" aria-hidden="true"></span>
+            <img src="assets/logo.webp" class="hero-logo" alt="שווארמה הגלגל" width="240" height="240" fetchpriority="high">
+        </div>
+        <p class="hero-kicker">שווארמה הגלגל</p>
+        <h1 class="hero-title">ברוכים הבאים <span class="ht-accent">לגלגל!</span></h1>
+        <p class="hero-sub">כל יום ראשון · <span dir="ltr">18:00–21:00</span></p>
+        <a href="#order-area" class="hero-cta"><span>להזמנה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+</header>
+
+<main id="order-area">
 
 <!-- Entrecote Intro Screen -->
     <!--
@@ -1526,6 +79,8 @@
 
         <form id="orderForm">
             <h2>ברוכים הבאים לגלגל!</h2>
+            <section class="step reveal">
+            <div class="step-head"><span class="step-num">1</span><h3>הפרטים שלכם</h3></div>
 
             <input type="text" id="name" name="name" placeholder="שם ושם משפחה" maxlength="25" required dir="rtl">
 
@@ -1539,7 +94,10 @@
     
             </label>
 
-            <p><strong>איך תשלמו?</strong></p>
+            </section>
+
+            <section class="step reveal">
+            <div class="step-head"><span class="step-num">2</span><h3>איך תשלמו?</h3></div>
 
             <div id="paymentMethod" class="radio-group">
                 <label class="radio-btn">
@@ -1554,7 +112,10 @@
             </div>
 
 
-            <p><strong>מה תרצו להזמין?</strong></p>
+            </section>
+
+            <section class="step reveal">
+            <div class="step-head"><span class="step-num">3</span><h3>מה תרצו להזמין?</h3></div>
             <!--
              <h5 class="deal-pop">
                שימו לב- הגירוס מגיע עם תוספות אחרות מפיתות ואין צורך לסמן מה לשים בפנים
@@ -1564,22 +125,22 @@
               
 
             <label class="checkbox-btn2">
-                <input type="checkbox" id="ShawarmaCheckBox" name="Shawarma"><span> שווארמה ספיישל אנטריקוט </span>
+                <input type="checkbox" id="ShawarmaCheckBox" name="Shawarma"><span> שווארמה ספיישל עגל </span>
             </label>
 
             <div id="wrappingOptions" class="radio-group" style="display: none;">
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="wrappingOption" value="בפיתה" data-price="44"> <span>בפיתה (44₪)</span>
+                    <input type="radio" name="wrappingOption" value="בפיתה" data-price="39"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 40a24 24 0 0 1 48 0z"/><path d="M14 40c4-9 10-14 18-14s14 5 18 14"/><path d="M22 33l3 3M31 29l1 4M40 33l-3 3"/></svg></span> <span>בפיתה (39₪)</span>
                 </label>
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="wrappingOption" value="טורטיות" data-price="35">
+                    <input type="radio" name="wrappingOption" value="טורטיות" data-price="35"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 42c6-14 14-20 22-20s16 6 22 20z"/><path d="M14 46c6-14 14-20 22-20s16 6 22 20z"/><path d="M20 34h4M30 30h4M40 34h4"/></svg></span>
                     <span>חדש!!! זוג טורטיות צרובות (35₪)</span>
                 </label>
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="wrappingOption" value="בלאפה" data-price="54"> <span>בלאפה(54₪) </span>
+                    <input type="radio" name="wrappingOption" value="בלאפה" data-price="49"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="20" rx="10"/><path d="M20 22v20M44 22c-4 4-4 16 0 20"/><path d="M28 28h8M28 36h10"/></svg></span> <span>בלאפה (49₪)</span>
                 </label>
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="wrappingOption" value="חמגשית" data-price="49"> <span> (49₪) בחמגשית</span>
+                    <input type="radio" name="wrappingOption" value="חמגשית" data-price="47"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 28h48l-6 18H14z"/><path d="M12 28c2-6 8-9 20-9s18 3 20 9"/><path d="M22 36h20"/></svg></span> <span>בחמגשית (47₪)</span>
                 </label>
             </div>
 
@@ -1629,10 +190,10 @@
 
             <div id="sidesOptions" class="radio-group" style="display: none;">
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="sideOption" value="ציפס" data-price="10"> <span>צ'יפס (10₪)</span>
+                    <input type="radio" name="sideOption" value="ציפס" data-price="10"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 30h28l-4 24H22z"/><path d="M22 30l-2-18M28 30l-1-20M34 30l1-21M40 30l3-17"/></svg></span> <span>צ'יפס (10₪)</span>
                 </label>
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="sideOption" value="פוטטוס" data-price="12"> <span>פוטטוס (12₪)</span>
+                    <input type="radio" name="sideOption" value="פוטטוס" data-price="12"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 30h28l-4 24H22z"/><path d="M22 30c0-6 4-8 6-14M30 30c0-8 6-10 6-16M38 30c1-6 5-8 6-12"/></svg></span> <span>פוטטוס (12₪)</span>
                 </label>
             </div>
 
@@ -1643,10 +204,10 @@
             
             <div id="drinksOptions" class="radio-group" style="display: none;">
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="drinkOption" value="קולה" data-price="5"> <span>פחית קולה (5₪)</span>
+                    <input type="radio" name="drinkOption" value="קולה" data-price="5"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="20" y="12" width="24" height="42" rx="5"/><path d="M20 20h24M20 46h24M28 8h8"/><path d="M27 30l5 6 5-6"/></svg></span> <span>פחית קולה (5₪)</span>
                 </label>
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="drinkOption" value="זירו" data-price="5"> <span>פחית זירו (5₪)</span>
+                    <input type="radio" name="drinkOption" value="זירו" data-price="5"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="20" y="12" width="24" height="42" rx="5"/><path d="M20 20h24M20 46h24M28 8h8"/><path d="M27 30l5 6 5-6"/></svg></span> <span>פחית זירו (5₪)</span>
                 </label>
                 <!-- <label class="multi-color-radio-btn">
                     <input type="radio" name="drinkOption" value="ספרייט" data-price="3"> <span>כוס ענבים 330מ"ל (לא זמין במשלוח) (3₪)</span>
@@ -1665,6 +226,10 @@
                 </label>   -->
             </div>
 
+            </section>
+
+            <section class="step step-final reveal">
+            <div class="step-head"><span class="step-num">4</span><h3>הערות וסיכום מנה</h3></div>
             <label></label>
             <input type="text" id="dishComments" name="dishComments" placeholder="הערות/שם לזיהוי מנה" maxlength="60" required dir="rtl">
             <label></label>
@@ -1672,6 +237,7 @@
             <p><strong> מחיר מנה:</strong> <span id="price">0</span></p>
 
             <button id="addOrderBtn" type="button">הוסף לסיכום הזמנה</button>
+            </section>
         </form>
 
         <div id="orderReviewSection" class="order-review" style="display: none;">
@@ -1696,15 +262,21 @@
 
             <p><strong>משלוח:</strong> <span id="shippingFeePreview">0</span></p>
             <p><strong>סכום כולל:</strong> ₪<span id="previewTotal"></span></p>
+            <!-- כפתור תשלום בביט: מופיע רק אם נבחר Bit (מופעל ע"י effects.js). לשינוי הקישור - להחליף את ה-href -->
+            <a id="bitPayBtn" class="bit-pay" href="https://www.bitpay.co.il/app/me/3A8720C9-2070-45F2-9A53-4FE792151B82" target="_blank" rel="noopener" hidden>
+                <span>לתשלום ב-Bit</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M3 12h18"/></svg>
+            </a>
             <button id="newOrderBtn" type="button">הזמנה חדשה</button>
         </form>
     </div>
     
     <div class="background-container" id="closed-page" style="display: none;">
         <h2>הדוכן סגור</h2>
-        <h3>שעות פתיחה: ימי ראשון, 17:00-21:00</h3>
+        <h3>שעות פתיחה: ימי ראשון, 18:00-21:00</h3>
         <h3>(או עד סוף הגלגל)</h3>
     </div>
+</main>
 
         <!-- <div id="entrecote-overlay">
   <div class="overlay-content">
@@ -1726,7 +298,10 @@
       </div>
       </div> -->
 
-    <!-- ANNIVERSARY SCREEN -->
+    <!-- ===== מסכי פתיחה (חוגגים שנתיים / גלגל אנטריקוט) - כבויים כרגע =====
+    לשימוש חוזר: להסיר את ההערה מהבלוק הזה ומהסקריפט שלו בתחתית הקובץ,
+    ולהחזיר את ה-CSS שלהם מהקובץ legacy/original-styles.css
+    == ANNIVERSARY SCREEN ==
 
 <div id="anniversaryScreen" class="celebration-screen">
 
@@ -1761,7 +336,7 @@
 </div>
 
 
-<!-- ENTRECO TE SCREEN -->
+== ENTRECOTE SCREEN ==
 
 <div id="entrecoteScreen" class="entrecote-screen">
 
@@ -1796,6 +371,8 @@
 </div>
 
 
+
+    ===== סוף מסכי פתיחה ===== -->
 
       <div class="phone-widget" onclick="togglePhone()">
   <span class="phone-icon">📞</span>
@@ -1836,7 +413,8 @@ function togglePhone() {
 }
 </script>
 
-    <script>
+    <!-- ===== סקריפט מסכי הפתיחה - כבוי כרגע =====
+<script>
 
 /* =====================================
    ANNIVERSARY + ENTRECO TE CONTROLLER
@@ -1941,6 +519,7 @@ function launchConfetti() {
 });
 
 </script>
+===== סוף סקריפט מסכי הפתיחה ===== -->
 
 
     
@@ -1986,5 +565,15 @@ if (understoodBtn) {
 
 
 
+
+<!-- ===== פס הזמנה קבוע (Redesign 2026) - מפעיל את הכפתורים הקיימים בלבד ===== -->
+<div class="dock" id="dock" hidden>
+    <div class="dock-info">
+        <span class="dock-label" id="dockLabel">מחיר מנה</span>
+        <span class="dock-price">₪<b id="dockPrice">0</b></span>
+    </div>
+    <button type="button" class="dock-btn" id="dockBtn">הוסף לסיכום</button>
+</div>
+<script src="effects.js" defer></script>
 </body>
 </html>
