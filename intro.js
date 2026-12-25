@@ -166,91 +166,10 @@
     const embers = [];
     for (let i = 0; i < (small ? 30 : 55); i++) embers.push({ x: rand(0, w), y: rand(h * 0.6, h), v: rand(0.4, 1.4), r: rand(0.8, 2.4), life: rand(0, 1) });
 
-    /* WebGL fire: noise-driven flames, rendered at reduced resolution */
-    const glCanvas = intro.querySelector(".intro-fire");
-    let gl = null, glProg = null, uRes = null, uT = null;
-    if (glCanvas) {
-        try { gl = glCanvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false }); } catch (e) { gl = null; }
-    }
-    if (gl) {
-        const vs = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-        const fs = [
-            "precision mediump float;uniform vec2 res;uniform float t;",
-            "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
-            "float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);",
-            "return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}",
-            "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<6;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}",
-            "void main(){vec2 uv=gl_FragCoord.xy/res;float asp=res.x/res.y;",
-            "vec2 q=vec2(uv.x*asp*2.2,uv.y*2.4);",
-            "float d=fbm(q*1.6+vec2(0.,-t*.9));",                       // slow distortion field
-            "vec2 w=q+vec2(d*.55-.27,0.);",
-            "float n=fbm(w*vec2(1.9,.85)+vec2(0.,-t*2.1));",
-            "float n2=fbm(w*vec2(4.2,2.6)+vec2(t*.4,-t*3.4));",
-            "float f=(n*.8+n2*.42)-uv.y*1.8+.1;",
-            "f=clamp(f*1.55,0.,1.);",
-            "vec3 c=mix(vec3(.25,.02,0.),vec3(.85,.12,.01),smoothstep(.05,.35,f));",
-            "c=mix(c,vec3(1.,.42,.04),smoothstep(.3,.6,f));",
-            "c=mix(c,vec3(1.,.70,.22),smoothstep(.55,.86,f));",
-            "c=mix(c,vec3(1.,.9,.62),smoothstep(.9,1.,f));",
-            "float a=smoothstep(.02,.3,f)*(.55+.45*smoothstep(.0,.25,uv.y+.05));",
-            "gl_FragColor=vec4(c*a,a);}"
-        ].join("\n");
-        const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
-        const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
-        if (v && f) {
-            glProg = gl.createProgram(); gl.attachShader(glProg, v); gl.attachShader(glProg, f); gl.linkProgram(glProg);
-            if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) glProg = null;
-        }
-        if (glProg) {
-            gl.useProgram(glProg);
-            const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-            const loc = gl.getAttribLocation(glProg, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-            uRes = gl.getUniformLocation(glProg, "res"); uT = gl.getUniformLocation(glProg, "t");
-        } else { gl = null; }
-    }
-    function glFire(time) {
-        const scale = small ? 0.5 : 0.6;
-        const cw = Math.max(1, Math.round(glCanvas.clientWidth * scale)), ch = Math.max(1, Math.round(glCanvas.clientHeight * scale));
-        if (glCanvas.width !== cw || glCanvas.height !== ch) { glCanvas.width = cw; glCanvas.height = ch; }
-        gl.viewport(0, 0, cw, ch);
-        gl.uniform2f(uRes, cw, ch); gl.uniform1f(uT, time);
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
+    /* the flames themselves are a looping video (assets/intro/fire.mp4) behind the steaks;
+       the canvas only adds rising sparks on top */
+    function fire(time) { sparks(time); }
 
-    // the fire is drawn small and scaled up, which gives soft, glowing flames cheaply
-    const fc = document.createElement("canvas");
-    const fctx = fc.getContext("2d");
-    function fire(time) {
-        if (gl) { glFire(time); sparks(time); return; }
-        const Q = 4;
-        if (fc.width !== Math.ceil(w / Q) || fc.height !== Math.ceil(h / Q)) { fc.width = Math.ceil(w / Q); fc.height = Math.ceil(h / Q); }
-        fctx.setTransform(1 / Q, 0, 0, 1 / Q, 0, 0);
-        fctx.clearRect(0, 0, w, h);
-        flames(fctx, time);
-        ctx.save();
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(fc, 0, 0, fc.width, fc.height, 0, 0, w, h);
-        ctx.restore();
-        sparks(time);
-    }
-    function flames(ctx, time) {
-        const base = h + 6;
-        for (let layer = 0; layer < 3; layer++) {
-            const height = [h * 0.2, h * 0.14, h * 0.08][layer];
-            const col = [["rgba(255,70,20,.55)", "rgba(255,70,20,0)"], ["rgba(255,140,40,.7)", "rgba(255,140,40,0)"], ["rgba(255,220,120,.85)", "rgba(255,220,120,0)"]][layer];
-            const grd = ctx.createLinearGradient(0, base - height * 1.6, 0, base);
-            grd.addColorStop(0, col[1]); grd.addColorStop(1, col[0]);
-            ctx.fillStyle = grd;
-            ctx.beginPath();
-            ctx.moveTo(0, base);
-            for (let x = 0; x <= w + 10; x += 10) {
-                const n = Math.sin(x * 0.03 + time * (2.2 + layer)) * 0.5 + Math.sin(x * 0.071 - time * (3.1 + layer)) * 0.35 + Math.sin(x * 0.013 + time) * 0.4;
-                ctx.lineTo(x, base - height * (1 + n * 0.75));
-            }
-            ctx.lineTo(w, base); ctx.closePath(); ctx.fill();
-        }
-    }
     function sparks(time) {
         ctx.globalCompositeOperation = "lighter";
         for (const e of embers) {
@@ -285,6 +204,8 @@
         raf = requestAnimationFrame(frame);
     }
 
+    const fireVideo = intro.querySelector(".intro-fire");
+    if (reduceMotion && fireVideo && fireVideo.pause) { fireVideo.removeAttribute("autoplay"); fireVideo.pause(); }
     if (reduceMotion) {
         for (const s of steaks) s.y = rand(0, h);
         frame(performance.now()); running = false; cancelAnimationFrame(raf);
