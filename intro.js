@@ -206,7 +206,7 @@
     }
 
     const fireVideo = intro.querySelector(".intro-fire");
-    if (reduceMotion && fireVideo && fireVideo.pause) { fireVideo.removeAttribute("autoplay"); fireVideo.pause(); }
+    
 
     /* If the phone blocks video autoplay (battery saver, data saver):
        1) try again on the first touch / scroll,
@@ -241,6 +241,10 @@
         img.src = "assets/intro/fire-frames.jpg";
     }
     if (fireVideo && !reduceMotion) {
+        // the video is downloaded only when the intro is actually shown
+        fireVideo.muted = true;
+        fireVideo.src = fireVideo.dataset.src;
+        fireVideo.preload = "auto";
         tryPlay();
         ["touchstart", "pointerdown", "scroll", "wheel"].forEach((ev) =>
             intro.addEventListener(ev, tryPlay, { once: true, passive: true }));
