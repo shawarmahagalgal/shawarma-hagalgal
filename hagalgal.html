@@ -23,11 +23,12 @@
      לכיבוי: למחוק את הבלוק הזה ואת השורות של intro.css ו-intro.js (או לשים אותם בהערה). -->
 <div id="entrecoteIntro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
     <canvas class="intro-canvas" aria-hidden="true"></canvas>
+    <canvas class="intro-fire" aria-hidden="true"></canvas>
     <div class="intro-content">
         <img src="assets/logo.webp" class="intro-logo" alt="" width="92" height="92">
         <p class="intro-kicker">מיוחד ליום ראשון</p>
         <h2 id="introTitle" class="intro-title"><span class="it-small">גלגל</span><span class="it-big">אנטריקוט</span></h2>
-        <p class="intro-sub">שווארמה ספיישל אנטריקוט · <span dir="ltr">18:00–21:00</span></p>
+        <p class="intro-sub">החל מ-18:00 ועד סוף הגלגל</p>
         <button type="button" id="introGo" class="intro-btn">יאללה לאנטריקוט!</button>
     </div>
 </div>
@@ -44,7 +45,7 @@
         </div>
         <p class="hero-kicker">שווארמה הגלגל</p>
         <h1 class="hero-title">ברוכים הבאים <span class="ht-accent">לגלגל!</span></h1>
-        <p class="hero-sub">כל יום ראשון · <span dir="ltr">18:00–21:00</span></p>
+        <p class="hero-sub">כל יום ראשון · החל מ-18:00 ועד סוף הגלגל</p>
         <a href="#order-area" class="hero-cta"><span>להזמנה</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
 </header>
@@ -140,22 +141,22 @@
               
 
             <label class="checkbox-btn2">
-                <input type="checkbox" id="ShawarmaCheckBox" name="Shawarma"><span> שווארמה ספיישל עגל </span>
+                <input type="checkbox" id="ShawarmaCheckBox" name="Shawarma"><span> שווארמה ספיישל אנטריקוט </span>
             </label>
 
             <div id="wrappingOptions" class="radio-group" style="display: none;">
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="wrappingOption" value="בפיתה" data-price="39"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 40a24 24 0 0 1 48 0z"/><path d="M14 40c4-9 10-14 18-14s14 5 18 14"/><path d="M22 33l3 3M31 29l1 4M40 33l-3 3"/></svg></span> <span>בפיתה (39₪)</span>
+                    <input type="radio" name="wrappingOption" value="בפיתה" data-price="44"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 40a24 24 0 0 1 48 0z"/><path d="M14 40c4-9 10-14 18-14s14 5 18 14"/><path d="M22 33l3 3M31 29l1 4M40 33l-3 3"/></svg></span> <span>בפיתה (44₪)</span>
                 </label>
                 <label class="multi-color-radio-btn">
                     <input type="radio" name="wrappingOption" value="טורטיות" data-price="35"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 42c6-14 14-20 22-20s16 6 22 20z"/><path d="M14 46c6-14 14-20 22-20s16 6 22 20z"/><path d="M20 34h4M30 30h4M40 34h4"/></svg></span>
                     <span>חדש!!! זוג טורטיות צרובות (35₪)</span>
                 </label>
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="wrappingOption" value="בלאפה" data-price="49"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="20" rx="10"/><path d="M20 22v20M44 22c-4 4-4 16 0 20"/><path d="M28 28h8M28 36h10"/></svg></span> <span>בלאפה (49₪)</span>
+                    <input type="radio" name="wrappingOption" value="בלאפה" data-price="54"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="20" rx="10"/><path d="M20 22v20M44 22c-4 4-4 16 0 20"/><path d="M28 28h8M28 36h10"/></svg></span> <span>בלאפה (54₪)</span>
                 </label>
                 <label class="multi-color-radio-btn">
-                    <input type="radio" name="wrappingOption" value="חמגשית" data-price="47"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 28h48l-6 18H14z"/><path d="M12 28c2-6 8-9 20-9s18 3 20 9"/><path d="M22 36h20"/></svg></span> <span>בחמגשית (47₪)</span>
+                    <input type="radio" name="wrappingOption" value="חמגשית" data-price="49"><span class="dish-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 28h48l-6 18H14z"/><path d="M12 28c2-6 8-9 20-9s18 3 20 9"/><path d="M22 36h20"/></svg></span> <span>בחמגשית (49₪)</span>
                 </label>
             </div>
 
@@ -288,8 +289,8 @@
     
     <div class="background-container" id="closed-page" style="display: none;">
         <h2>הדוכן סגור</h2>
-        <h3>שעות פתיחה: ימי ראשון, 18:00-21:00</h3>
-        <h3>(או עד סוף הגלגל)</h3>
+        <h3>שעות פתיחה: ימי ראשון, החל מ-18:00</h3>
+        <h3>ועד סוף הגלגל</h3>
     </div>
 </main>
 
