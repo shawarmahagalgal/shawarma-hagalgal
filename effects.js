@@ -131,7 +131,7 @@
                 document.body.style.setProperty("--dock-h", "0px");
             } else {
                 dock.hidden = false;
-                requestAnimationFrame(() => dock.classList.add("show"));
+                requestAnimationFrame(() => { if (mode !== "none") dock.classList.add("show"); });
                 document.body.style.setProperty("--dock-h", "84px");
             }
         }
