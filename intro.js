@@ -13,6 +13,7 @@
     if (seen) { intro.remove(); return; }
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let closing = false;
     document.body.classList.add("intro-open");
 
     const canvas = intro.querySelector(".intro-canvas");
@@ -206,6 +207,45 @@
 
     const fireVideo = intro.querySelector(".intro-fire");
     if (reduceMotion && fireVideo && fireVideo.pause) { fireVideo.removeAttribute("autoplay"); fireVideo.pause(); }
+
+    /* If the phone blocks video autoplay (battery saver, data saver):
+       1) try again on the first touch / scroll,
+       2) after ~1.2 s still not playing -> the same fire as a frame sequence on a canvas,
+          which phones do not block. Loaded only when needed. */
+    let spriteRAF = 0;
+    function tryPlay() {
+        if (!fireVideo || !fireVideo.paused) return;
+        const p = fireVideo.play();
+        if (p && p.catch) p.catch(() => {});
+    }
+    function startSpriteFire() {
+        if (!fireVideo || !fireVideo.paused || intro.querySelector(".intro-fire-sprite")) return;
+        const img = new Image();
+        img.onload = () => {
+            if (!fireVideo.paused || closing) return;
+            const COLS = 6, ROWS = 10, FW = 360, FH = 240, FRAMES = 60, FPS = 15;
+            const sc = document.createElement("canvas");
+            sc.className = "intro-fire intro-fire-sprite";
+            sc.setAttribute("aria-hidden", "true");
+            sc.width = FW; sc.height = FH;
+            const sg = sc.getContext("2d");
+            fireVideo.replaceWith(sc);
+            const begin = performance.now();
+            (function step(now) {
+                if (closing) return;
+                const k = Math.floor(((now - begin) / 1000) * FPS) % FRAMES;
+                sg.drawImage(img, (k % COLS) * FW, Math.floor(k / COLS) * FH, FW, FH, 0, 0, FW, FH);
+                spriteRAF = requestAnimationFrame(step);
+            })(begin);
+        };
+        img.src = "assets/intro/fire-frames.jpg";
+    }
+    if (fireVideo && !reduceMotion) {
+        tryPlay();
+        ["touchstart", "pointerdown", "scroll", "wheel"].forEach((ev) =>
+            intro.addEventListener(ev, tryPlay, { once: true, passive: true }));
+        setTimeout(startSpriteFire, 1200);
+    }
     if (reduceMotion) {
         for (const s of steaks) s.y = rand(0, h);
         frame(performance.now()); running = false; cancelAnimationFrame(raf);
@@ -215,7 +255,6 @@
     window.addEventListener("resize", resize, { passive: true });
 
     /* ---------- enter the site ---------- */
-    let closing = false;
     function enter() {
         if (closing) return;
         closing = true;
@@ -224,7 +263,7 @@
         steaks.forEach((s) => { s.vy *= 2.2; });
         intro.classList.add("is-leaving");
         document.body.classList.remove("intro-open");
-        const done = () => { running = false; cancelAnimationFrame(raf); intro.remove(); };
+        const done = () => { running = false; cancelAnimationFrame(raf); cancelAnimationFrame(spriteRAF); intro.remove(); };
         if (reduceMotion) done(); else setTimeout(done, 800);
     }
     const btn = document.getElementById("introGo");
