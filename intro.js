@@ -133,7 +133,7 @@
     const steakImg = new Image();
     steakImg.decoding = "async";
     steakImg.onload = () => {
-        const nearW = small ? 150 : 210, farW = small ? 88 : 120;
+        const nearW = small ? 175 : 240, farW = small ? 100 : 140;
         sprites.length = 0;
         for (const flip of [false, true]) {
             sprites.push({
