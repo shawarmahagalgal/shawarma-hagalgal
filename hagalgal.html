@@ -12,11 +12,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="redesign.css">
+    <link rel="stylesheet" href="intro.css"> <!-- מסך כניסה מיוחד (אנטריקוט) -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <!-- העיצוב הקודם נשמר בקובץ legacy/original-styles.css -->
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+
+<!-- ===== מסך כניסה מיוחד: גלגל אנטריקוט =====
+     לכיבוי: למחוק את הבלוק הזה ואת השורות של intro.css ו-intro.js (או לשים אותם בהערה). -->
+<div id="entrecoteIntro" class="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <canvas class="intro-canvas" aria-hidden="true"></canvas>
+    <div class="intro-content">
+        <img src="assets/logo.webp" class="intro-logo" alt="" width="92" height="92">
+        <p class="intro-kicker">מיוחד ליום ראשון</p>
+        <h2 id="introTitle" class="intro-title"><span class="it-small">גלגל</span><span class="it-big">אנטריקוט</span></h2>
+        <p class="intro-sub">שווארמה ספיישל אנטריקוט · <span dir="ltr">18:00–21:00</span></p>
+        <button type="button" id="introGo" class="intro-btn">יאללה לאנטריקוט!</button>
+    </div>
+</div>
+<!-- ===== סוף מסך כניסה ===== -->
 
 <!-- ===== HERO (Redesign 2026) ===== -->
 <header class="hero" id="top">
@@ -575,5 +590,6 @@ if (understoodBtn) {
     <button type="button" class="dock-btn" id="dockBtn">הוסף לסיכום</button>
 </div>
 <script src="effects.js" defer></script>
+<script src="intro.js" defer></script> <!-- מסך כניסה מיוחד (אנטריקוט) -->
 </body>
 </html>
