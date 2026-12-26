@@ -22,6 +22,20 @@
         reveals.forEach((el) => el.classList.add("in"));
     }
 
+    /* ---------- promo banner: ticks the existing tortilla option and jumps to it ---------- */
+    const promo = $("tortillaPromo");
+    const promoInput = document.querySelector('input[name="wrappingOption"][value="טורטיות"]');
+    if (promo && promoInput) {
+        promo.addEventListener("click", () => {
+            const main = $("ShawarmaCheckBox");
+            if (!main.checked) main.click();                 // opens the dish list, as a customer tap would
+            if (!promoInput.checked && !promoInput.disabled) promoInput.click();
+            const card = promoInput.closest("label");
+            card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+            card.classList.remove("promo-hit"); void card.offsetWidth; card.classList.add("promo-hit");
+        });
+    }
+
     /* ---------- embers in the hero ---------- */
     const canvas = document.querySelector(".embers");
     if (canvas && !reduceMotion) {
