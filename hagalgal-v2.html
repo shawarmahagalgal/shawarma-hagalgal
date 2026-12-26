@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- בכל שינוי ב-CSS/JS לעדכן את המספר אחרי ?v= , כדי שטלפונים לא ישתמשו בקובץ ישן מהזיכרון -->
     <link rel="stylesheet" href="redesign.css?v=20261226">
-    <link rel="stylesheet" href="menu.css?v=2">
+    <link rel="stylesheet" href="menu.css?v=3">
     <link rel="stylesheet" href="intro.css?v=20261226"> <!-- מסך כניסה מיוחד (אנטריקוט) -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <!-- העיצוב הקודם נשמר בקובץ legacy/original-styles.css -->
@@ -50,6 +50,14 @@
 <main id="order-area">
     <!-- התפריט נבנה ב-menu.js מתוך הטופס הקיים (מחירים, מלאי ותוספות) -->
     <div id="order-page" style="display: none;">
+        <!-- הזדהות: פותחת את התפריט. השדות עצמם הם שדות הטופס המקורי -->
+        <form class="idcard" id="idCard" novalidate>
+            <h2>למי ההזמנה?</h2>
+            <input type="text" id="name" name="name" placeholder="שם ושם משפחה" aria-label="שם ושם משפחה" autocomplete="name" maxlength="25" dir="rtl">
+            <input type="tel" id="phone" name="phone" placeholder="מספר נייד" aria-label="מספר נייד" autocomplete="tel-national" inputmode="numeric" maxlength="10" dir="rtl">
+            <button type="submit" class="go"><span>להתחיל להזמין</span></button>
+        </form>
+        <div class="hello" id="hello" hidden><span id="helloText"></span><button type="button" id="helloEdit">שינוי</button></div>
         <nav class="tabs" id="tabs" aria-label="קטגוריות"></nav>
         <div id="menu"></div>
     </div>
@@ -100,12 +108,7 @@
             <h2>ברוכים הבאים לגלגל!</h2>
             <section class="step">
             <div class="step-head"><span class="step-num">1</span><h3>למי ההזמנה?</h3></div>
-
-            <input type="text" id="name" name="name" placeholder="שם ושם משפחה" maxlength="25" required dir="rtl">
-
-            <label></label>
-            <input type="tel" id="phone" name="phone" placeholder="מספר נייד" maxlength="10" required dir="rtl">
-            <label></label>
+            <p class="who"><span id="whoText"></span><button type="button" id="whoEdit">שינוי</button></p>
 
             <label>
                 <input type="checkbox" id="shipping" value="משלוח" data-price="5"> משלוח (₪5)
@@ -275,7 +278,7 @@
 
 <script type="module" src="hagalgal.js"></script>
 <script src="effects.js?v=20261226" defer></script>
-<script src="menu.js?v=2" defer></script>
+<script src="menu.js?v=3" defer></script>
 <script src="intro.js?v=20261226" defer></script>
 </body>
 </html>

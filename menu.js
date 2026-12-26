@@ -85,7 +85,7 @@
         less.addEventListener("click", () => { const at = freshOf(k, d.value); if (at.length) { removeAt(at.pop()); render(); toast(d.name + " הוסר"); tap.focus({ preventScroll: true }); } });
         p.append(i, plus, pill);
         b.append(tap, p);
-        tap.addEventListener("click", () => { const at = freshOf(k, d.value); if (at.length) onAgain(at[at.length - 1]); else onAdd(); });
+        tap.addEventListener("click", () => { if (!known) { askWho(); return; } const at = freshOf(k, d.value); if (at.length) onAgain(at[at.length - 1]); else onAdd(); });
         const mark = () => {
             const c = freshOf(k, d.value).length, off = soldOut(g, d.value) && !c;
             n.textContent = c; pill.hidden = !c; plus.hidden = !!c;
@@ -101,8 +101,14 @@
         s.append(el("h2", "", title), list);
         return s;
     }
+    // צ׳יפס או פוטטוס, קולה או זירו: בחירה באחד מחליפה את השני. לשניהם: קודם הוספה לסיכום
     const quick = (k) => (d) => row(d, k,
-        () => { if (addOne({ top: [], [k]: d.value, fresh: true })) { render(); toast(d.name + " נוסף"); } },
+        () => {
+            const other = cart.findIndex((o) => o.fresh && !o.dish && o[k]);
+            if (!addOne({ top: [], [k]: d.value, fresh: true })) return;
+            if (other >= 0) removeAt(other);
+            render(); toast(other >= 0 ? "הוחלף ל" + d.name : d.name + " נוסף");
+        },
         () => toast("לעוד אחד: קודם הוספה לסיכום"));
     $("menu").append(
         section("dishes", "שווארמה", live(DISHES, G.dish).map((d) => row(d, "dish", () => openDish(d), (at) => openDish(d, at)))),
@@ -123,6 +129,35 @@
         tabs.forEach((t, i) => t.classList.toggle("on", i === cur));
     }
     window.addEventListener("scroll", spy, { passive: true }); spy();
+
+    /* ---------- who is ordering: opens the menu ---------- */
+    var known = false;
+    const nameEl = $("name"), phoneEl = $("phone");
+    function bad(field, msg) {
+        if (field.classList.contains("field-bad")) return;
+        const p = el("p", "field-err", msg); field.classList.add("field-bad"); field.after(p);
+    }
+    function askWho() {      // same rules as the original form
+        const wrong = [];
+        if (!/^[\u0590-\u05FF]+(?:\s+[\u0590-\u05FF]+)+\s*$/.test(nameEl.value)) wrong.push([nameEl, "צריך למלא שם ושם משפחה, בעברית"]);
+        if (!/^[0-9]{10}$/.test(phoneEl.value)) wrong.push([phoneEl, "צריך למלא מספר נייד תקין"]);
+        wrong.forEach((w) => bad(...w));
+        if (wrong.length) { $("idCard").scrollIntoView({ block: "center" }); wrong[0][0].focus({ preventScroll: true }); return; }
+        lock(true); document.activeElement.blur(); window.scrollTo(0, 0);
+    }
+    function lock(ok) {
+        known = ok;
+        $("order-page").classList.toggle("locked", !ok);
+        $("idCard").hidden = ok; $("hello").hidden = !ok;
+        $("helloText").textContent = "היי " + nameEl.value.trim().split(/\s+/)[0] + ", מה בא לך?";
+        $("whoText").textContent = nameEl.value.trim() + " · " + phoneEl.value;
+        $("cartBar").hidden = !ok || !cart.length;
+    }
+    $("idCard").addEventListener("submit", (e) => { e.preventDefault(); askWho(); });
+    const again = () => { lock(false); window.scrollTo(0, 0); nameEl.focus({ preventScroll: true }); };
+    $("helloEdit").addEventListener("click", again);
+    $("whoEdit").addEventListener("click", () => { from = null; close(); setTimeout(again, 60); });
+    lock(false);
 
     function shopState() {
         // במחשב של הבעלים (localhost) רואים את התפריט גם כשהדוכן סגור
@@ -198,7 +233,7 @@
             const s = el("span", "", e.name); s.append(el("b", "", "+₪" + priceOf(G[k], e.value)));
             b.append(i, s);
             b.disabled = soldOut(G[k], e.value) && !sel[k].includes(e.value);
-            b.addEventListener("click", () => { sel[k] = sel[k].includes(e.value) ? sel[k].filter((v) => v !== e.value) : [...sel[k], e.value]; paint(); });
+            b.addEventListener("click", () => { sel[k] = sel[k].includes(e.value) ? [] : [e.value]; paint(); });
             extras.push([b, k, e.value]); return b;
         });
         pick("side", SIDES); pick("drink", DRINKS);
@@ -215,12 +250,10 @@
         go.addEventListener("click", () => {
             if (!o.top.length && !sure) { sure = true; paint(true); return; }   // no toppings: ask once, in place
             o.note = note.value.replace(/[<>]/g, "").trim();
-            // הטופס המקורי מקבל תוספת אחת ופחית אחת למנה. השאר נכנסות כשורה נפרדת
             o.side = sel.side[0] || ""; o.drink = sel.drink[0] || "";
             if (old) removeAt(editing);
             const ok = addOne(o);
-            if (ok) for (const k of ["side", "drink"]) sel[k].slice(1).forEach((v) => addOne({ top: [], [k]: v, fresh: o.fresh }));
-            else if (old) addOne(old);
+            if (!ok && old) addOne(old);
             render();
             if (old && !old.fresh) { show($("cartSheet")); return; }
             close();
@@ -244,7 +277,7 @@
     const nameOf = (o) => (o.dish ? find(DISHES, o.dish) : o.side ? find(SIDES, o.side) : find(DRINKS, o.drink));
     function render() {
         const total = "₪" + $("overallPrice").textContent;
-        $("cartBar").hidden = !cart.length;
+        $("cartBar").hidden = !known || !cart.length;
         marks.forEach((m) => m());
         $("cartGo").textContent = cart.some((o) => o.fresh) ? "הוספה לסיכום ההזמנה" : "לסיכום ההזמנה";
         $("cartCount").textContent = cart.length;
