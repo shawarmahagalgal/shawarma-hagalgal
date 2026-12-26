@@ -1402,3 +1402,5 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 label .field-err { grid-column: 1 / -1; }
 .step { scroll-margin-top: 14px; }
+
+.promo-qty { margin-top: 5px; font-size: 1rem; font-weight: 500; color: var(--text); text-shadow: 0 1px 6px #000; }
