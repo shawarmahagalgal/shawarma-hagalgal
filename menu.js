@@ -8,12 +8,14 @@
     /* ---------- כאן מחליפים את סוג הבשר והטקסטים ---------- */
     // תצוגה מקדימה במחשב: התפריט תמיד פתוח, ושום הזמנה לא נשלחת
     const PREVIEW = location.hostname === "localhost";
-    const MEAT = "אנטריקוט";
+    // סוג הבשר, המחירים ומלאי הטורטיות/חמגשיות מגיעים מאתר הניהול (today.js). עד שהם נטענים: אנטריקוט
+    const MEATS = { entrecote: "אנטריקוט", veal: "עגל", pargit: "פרגית" };
+    let meat = MEATS.entrecote, stock = {};
     const DISHES = [
-        { value: "טורטיות", name: "זוג טורטיות צרובות", desc: "4 חצאי טורטיות", img: "tortilla", tag: "חדש" },
-        { value: "בפיתה",   name: "פיתה",    desc: MEAT + " מהגלגל, עם מה שתבחרו", img: "pita" },
-        { value: "בלאפה",   name: "לאפה",    desc: "לאפה מפנקת, מלאה בבשר", img: "lafa" },
-        { value: "חמגשית",  name: "חמגשית",  desc: MEAT + " וסלטים במגשית", img: "gahelet" }
+        { value: "טורטיות", name: "זוג טורטיות צרובות", desc: () => "4 חצאי טורטיות", img: "tortilla", tag: "חדש" },
+        { value: "בפיתה",   name: "פיתה",    desc: () => meat + " מהגלגל, עם מה שתבחרו", img: "pita" },
+        { value: "בלאפה",   name: "לאפה",    desc: () => "לאפה מפנקת, מלאה בבשר", img: "lafa" },
+        { value: "חמגשית",  name: "חמגשית",  desc: () => meat + " וסלטים במגשית", img: "gahelet" }
     ];
     const SIDES = [
         { value: "ציפס",   name: "צ׳יפס",   img: "fries" },
@@ -34,7 +36,8 @@
     const TOPPINGS = [...document.querySelectorAll('input[name="options"]')].map((i) => i.value);
     const live = (list, g) => list.filter((d) => input(g, d.value));
     const find = (list, v) => list.find((d) => d.value === v);
-    const soldOut = (g, v) => input(g, v).disabled;
+    const soldOut = (g, v) => input(g, v).disabled ||
+        (g === G.dish && stock[v] !== undefined && cart.filter((o) => o.dish === v).length >= stock[v]);
 
     let cart = [];   // mirrors the order list inside hagalgal.js, same order
 
@@ -74,8 +77,9 @@
         const g = G[k], b = el("div", "item"), tap = el("button", "item-tap"); tap.type = "button";
         if (d.tag) tap.append(el("span", "tag", d.tag));
         tap.append(el("span", "item-name", d.name));
-        if (d.desc) tap.append(el("span", "item-desc", d.desc));
-        tap.append(el("span", "item-price", "₪" + priceOf(g, d.value)));
+        const desc = el("span", "item-desc"), price = el("span", "item-price");
+        if (d.desc) tap.append(desc);
+        tap.append(price);
         const p = el("div", "item-pic"), i = new Image();
         i.src = src(d.img); i.alt = ""; i.loading = "lazy"; i.decoding = "async";
         const count = el("span", "count");
@@ -84,6 +88,8 @@
         tap.addEventListener("click", () => { if (!known) { askWho(); return; } onAdd(); });
         const mark = () => {
             const c = cart.filter((o) => o[k] === d.value).length, off = soldOut(g, d.value);
+            if (d.desc) desc.textContent = d.desc();
+            price.textContent = "₪" + priceOf(g, d.value);
             count.textContent = c + " בהזמנה"; count.hidden = !c;
             b.classList.toggle("off", off); tap.disabled = off;
         };
@@ -106,7 +112,17 @@
         section("sides", "מטוגנים", live(SIDES, G.side).map(quick("side"))),
         section("drinks", "שתייה", live(DRINKS, G.drink).map(quick("drink")))
     );
-    $("today").textContent = "היום: גלגל " + MEAT;
+    const showToday = () => { $("today").textContent = "היום: גלגל " + meat; marks.forEach((m) => m()); };
+    showToday();
+    if (window.hagalgalToday) window.hagalgalToday.then((t) => {
+        if (!t) return;
+        meat = MEATS[t.meat] || meat;
+        stock = t.stock;
+        for (const [value, price] of Object.entries(t.prices)) {
+            if (Number.isInteger(price) && price > 0 && input(G.dish, value)) input(G.dish, value).dataset.price = price;
+        }
+        showToday();
+    });
     const tabs = TABS.map(([id, label]) => {
         const b = el("button", "", label); b.type = "button";
         b.addEventListener("click", () => $("sec-" + id).scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }));
@@ -200,7 +216,7 @@
         const head = el("div", "dish-head"), h = el("h2", "", d.name); h.id = "dishTitle";
         head.append(h, el("b", "", "₪" + priceOf(G.dish, d.value)));
         const inner = el("div", "dish-body");
-        inner.append(head, el("p", "dish-desc", d.desc));
+        inner.append(head, el("p", "dish-desc", d.desc()));
 
         const th = el("div", "ask"); const all = el("button", "all", "הכול, בלי חריף"); all.type = "button";
         th.append(el("h3", "", "מה לשים בפנים?"), all);
