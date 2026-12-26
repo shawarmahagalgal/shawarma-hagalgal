@@ -1373,3 +1373,32 @@ html.js .reveal.in { opacity: 1; transform: none; }
     .promo-title { font-size: 3.6rem; }
     .promo-row { margin-top: 22px; justify-content: flex-start; gap: 20px; }
 }
+
+.promo[hidden] { display: none; }
+.promo.is-on { border-color: var(--gold); }
+.promo.is-on .promo-cta { color: var(--gold); background: #17110c; border-color: var(--gold); }
+.promo-note {
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid rgba(230, 184, 102, .45);
+}
+
+/* ---------- missing details ---------- */
+#orderForm input.field-bad,
+#orderForm input[type].field-bad:focus,
+#paymentMethod.field-bad {
+    border-color: #ff7a5c;
+    box-shadow: 0 0 0 3px rgba(255, 100, 70, .2);
+}
+.field-err {
+    margin: -4px 0 0;
+    font-size: .95rem;
+    font-weight: 600;
+    color: #ff9c84;
+}
+label .field-err { grid-column: 1 / -1; }
+.step { scroll-margin-top: 14px; }

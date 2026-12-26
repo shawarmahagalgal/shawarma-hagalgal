@@ -22,18 +22,90 @@
         reveals.forEach((el) => el.classList.add("in"));
     }
 
-    /* ---------- promo banner: ticks the existing tortilla option and jumps to it ---------- */
+    /* ---------- customer details: what is still missing (read only, same rules as hagalgal.js) ---------- */
+    const nameEl = $("name"), phoneEl = $("phone"), shipEl = $("shipping"), addrEl = $("addressTextBox"), payEl = $("paymentMethod");
+    function missingDetails() {
+        const out = [];
+        if (!/^[\u0590-\u05FF]+(?:\s+[\u0590-\u05FF]+)+\s*$/.test(nameEl.value)) out.push([nameEl, "צריך למלא שם ושם משפחה, בעברית"]);
+        if (!/^[0-9]{10}$/.test(phoneEl.value)) out.push([phoneEl, "צריך למלא מספר נייד, 10 ספרות"]);
+        if (shipEl.checked && !addrEl.value) out.push([addrEl, "בחרתם משלוח, צריך למלא כתובת"]);
+        if (!document.querySelector('input[name="paymentOption"]:checked')) out.push([payEl, "צריך לבחור איך משלמים"]);
+        return out;
+    }
+    function goToField(el) {
+        const step = el.closest(".step");
+        step.classList.add("in");
+        if (el !== payEl) el.focus({ preventScroll: true });
+        step.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+    function clearError(el) {
+        el.classList.remove("field-bad");
+        const n = el.nextElementSibling;
+        if (n && n.classList.contains("field-err")) n.remove();
+    }
+    function showError(el, text) {
+        clearError(el);
+        el.classList.add("field-bad");
+        const p = document.createElement("p");
+        p.className = "field-err";
+        p.textContent = text;
+        el.after(p);
+    }
+    [nameEl, phoneEl, addrEl].forEach((el) => el.addEventListener("input", () => clearError(el)));
+    payEl.addEventListener("change", () => clearError(payEl));
+    shipEl.addEventListener("change", () => clearError(addrEl));
+
+    /* send was refused: after the site's own message, mark every missing field and go to the first one */
+    $("sendOrderBtn").addEventListener("click", () => setTimeout(() => {
+        if ($("order-page").style.display === "none" || !parseInt($("overallPrice").textContent, 10)) return;
+        const missing = missingDetails();
+        missing.forEach(([el, text]) => showError(el, text));
+        if (missing.length) goToField(missing[0][0]);
+    }, 0));
+
+    /* ---------- promo banner: ticks the existing tortilla option, then leads to the details first ---------- */
     const promo = $("tortillaPromo");
     const promoInput = document.querySelector('input[name="wrappingOption"][value="טורטיות"]');
+    let promoPending = false; // the add-dish bar waits until the customer has reached the dish step
     if (promo && promoInput) {
+        const cta = promo.querySelector(".promo-cta");
+        const note = document.createElement("p");
+        note.className = "promo-note";
+        note.setAttribute("role", "status");
+        const sync = () => {
+            const on = promoInput.checked;
+            promo.classList.toggle("is-on", on);
+            cta.textContent = on ? "נבחר ✓" : "אני רוצה";
+            if (!on) { note.remove(); promoPending = false; }
+        };
+        document.addEventListener("change", sync);
+        new MutationObserver(sync).observe($("price"), { childList: true, characterData: true, subtree: true });
+
         promo.addEventListener("click", () => {
+            if (promoInput.disabled) return;
             const main = $("ShawarmaCheckBox");
+            const missing = missingDetails();
             if (!main.checked) main.click();                 // opens the dish list, as a customer tap would
-            if (!promoInput.checked && !promoInput.disabled) promoInput.click();
-            const card = promoInput.closest("label");
-            card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-            card.classList.remove("promo-hit"); void card.offsetWidth; card.classList.add("promo-hit");
+            if (!promoInput.checked) promoInput.click();
+            sync();
+            promoPending = missing.length > 0;
+            if (missing.length) {
+                note.textContent = missing[0][0] === payEl
+                    ? "הטורטיות נבחרו ✓ נשאר לבחור תשלום ותוספות"
+                    : "הטורטיות נבחרו ✓ עכשיו ממלאים פרטים וממשיכים לתוספות";
+                missing[0][0].closest(".step").querySelector(".step-head").after(note);
+                goToField(missing[0][0]);
+            } else {
+                const card = promoInput.closest("label");
+                card.closest(".step").classList.add("in");
+                card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+                card.classList.remove("promo-hit"); void card.offsetWidth; card.classList.add("promo-hit");
+            }
         });
+        // sold out: no banner for something that cannot be ordered
+        const stock = () => { promo.hidden = promoInput.disabled; };
+        new MutationObserver(stock).observe(promoInput, { attributes: true, attributeFilter: ["disabled"] });
+        stock();
     }
 
     /* ---------- embers in the hero ---------- */
@@ -126,7 +198,8 @@
         if (!dock) return;
         let next = "none";
         if (isShown(orderPage)) {
-            if (num(price) > 0 && !addBtnVisible) next = "add";
+            if (promoPending && $("orderOptions").getBoundingClientRect().top < window.innerHeight * 0.85) promoPending = false;
+            if (num(price) > 0 && !addBtnVisible && !promoPending) next = "add";
             else if (num(price) === 0 && isShown(review) && review.getBoundingClientRect().top > window.innerHeight) next = "review";
         }
         if (next === "add") {
