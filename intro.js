@@ -12,6 +12,13 @@
     try { seen = sessionStorage.getItem("entrecoteIntroSeen") === "1"; } catch (e) { /* storage blocked */ }
     if (seen) { intro.remove(); return; }
 
+    // the curtain drops only on an entrecote day (chosen in the management site), and only if we know that soon enough
+    const late = new Promise((done) => setTimeout(done, 2500));
+    Promise.race([window.hagalgalToday, late]).then((today) => {
+        if (today && today.meat === "entrecote") { intro.classList.remove("intro-wait"); start(); } else intro.remove();
+    });
+
+    function start() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let closing = false;
     document.body.classList.add("intro-open");
@@ -276,4 +283,5 @@
         setTimeout(() => { try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 1900);
     }
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") enter(); });
+    }
 })();

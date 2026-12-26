@@ -193,3 +193,6 @@ body.intro-open { overflow: hidden; }
     .intro.is-leaving { animation: none; display: none; }
     .intro-logo, .intro-kicker, .intro-title span, .intro-sub, .intro-btn { opacity: 1; animation: none; }
 }
+
+/* until we know what is on the spit today the curtain stays up, out of sight */
+.intro-wait, .intro-wait * { animation: none !important; }
