@@ -74,6 +74,21 @@
     /* ---------- menu ---------- */
     const TABS = [["dishes", "שווארמה"], ["sides", "מטוגנים"], ["drinks", "שתייה"]];
     const marks = [];   // "2 בהזמנה" ליד כל מנה, כולל מה שנבחר "ליד" מנה אחרת
+    // המינוס בתפריט: מוריד את האחרון שנוסף. קודם מה שהוזמן לבד, ואם אין, את מה שנבחר "ליד" מנה (המנה נשארת)
+    function takeOne(k, d) {
+        const last = (test) => cart.reduce((a, o, i) => (test(o) ? i : a), -1);
+        const alone = last((o) => o[k] === d.value && (k === "dish" || !o.dish));
+        if (alone >= 0) removeAt(alone);
+        else {
+            const at = last((o) => o[k] === d.value);
+            if (at < 0) return;
+            const dish = { ...cart[at], [k]: "" };
+            removeAt(at);
+            addOne(dish);
+        }
+        render();
+        toast("הורדנו: " + d.name);
+    }
     function row(d, k, onAdd) {
         const g = G[k], b = el("div", "item"), tap = el("button", "item-tap"); tap.type = "button";
         if (d.tag) tap.append(el("span", "tag", d.tag));
@@ -84,7 +99,9 @@
         const p = el("div", "item-pic"), i = new Image();
         i.src = src(d.img); i.alt = ""; i.loading = "lazy"; i.decoding = "async";
         const count = el("span", "count");
-        p.append(i, count, el("span", "plus", "+"));
+        const less = el("button", "minus", "−"); less.type = "button"; less.setAttribute("aria-label", "הסרת " + d.name);
+        less.addEventListener("click", () => { takeOne(k, d); if (less.hidden) tap.focus({ preventScroll: true }); });
+        p.append(i, count, el("span", "plus", "+"), less);
         b.append(tap, p);
         tap.addEventListener("click", () => { if (!known) { askWho(); return; } onAdd(); });
         const mark = () => {
@@ -92,7 +109,7 @@
             if (d.desc) desc.textContent = d.desc();
             if (i.getAttribute("src") !== src(d.img)) i.src = src(d.img);
             price.textContent = "₪" + priceOf(g, d.value);
-            count.textContent = c + " בהזמנה"; count.hidden = !c;
+            count.textContent = c + " בהזמנה"; count.hidden = less.hidden = !c;
             b.classList.toggle("off", off); tap.disabled = off;
         };
         new MutationObserver(mark).observe(input(g, d.value), { attributes: true, attributeFilter: ["disabled"] });
@@ -341,6 +358,10 @@
             return;
         }
         if (PREVIEW) { toast("הכול תקין. זו תצוגה מקדימה, לא נשלח"); return; }
+        // לחיצה כפולה: שהשנייה לא תיפול על "הזמנה חדשה" בעמוד האישור ותטען את הדף מחדש
+        const done = $("preview-page");
+        done.inert = true;
+        setTimeout(() => { done.inert = false; }, 1000);
         const said = quietly(() => $("sendOrderBtn").click());
         setTimeout(() => {   // effects.js marks missing fields; anything else the site said is shown as is
             if ($("order-page").style.display === "none") { cart = []; $("cartBar").hidden = true; return; }
