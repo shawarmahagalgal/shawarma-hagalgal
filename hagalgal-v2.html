@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- בכל שינוי ב-CSS/JS לעדכן את המספר אחרי ?v= , כדי שטלפונים לא ישתמשו בקובץ ישן מהזיכרון -->
     <link rel="stylesheet" href="redesign.css?v=20261226">
-    <link rel="stylesheet" href="menu.css?v=3">
+    <link rel="stylesheet" href="menu.css?v=4">
     <link rel="stylesheet" href="intro.css?v=20261226"> <!-- מסך כניסה מיוחד (אנטריקוט) -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <!-- העיצוב הקודם נשמר בקובץ legacy/original-styles.css -->
@@ -103,7 +103,6 @@
     <div class="sheet-scroll">
         <div class="cart-head"><h2 id="cartTitle">ההזמנה שלכם</h2><button type="button" class="x" data-close aria-label="סגירה">✕</button></div>
         <div id="cartList"></div>
-        <button type="button" class="more" data-close>+ להוסיף עוד מנה</button>
         <form id="orderForm">
             <h2>ברוכים הבאים לגלגל!</h2>
             <section class="step">
@@ -271,14 +270,18 @@
             <button id="sendOrderBtn" type="button" class="send-button">שלח הזמנות</button>
         </div>
     
-        <div class="sum"><span id="shipLine" hidden>כולל משלוח ₪5</span><span>סה״כ</span><b id="sumTotal"></b></div>
+        <div class="sum" id="sumRow"><span id="shipLine" hidden>כולל משלוח ₪5</span><span>סה״כ</span><b id="sumTotal"></b></div>
     </div>
-    <div class="sheet-foot"><button type="button" class="go" id="sendGo"><span>שליחת הזמנה</span><span id="sendTotal"></span></button></div>
+    <div class="sheet-foot">
+        <div class="foot-list" id="footList">
+            <button type="button" class="more" data-close>+ להוסיף עוד משהו</button>
+            <button type="button" class="go" id="toPay"><span>סיימתי, לתשלום</span><span id="payTotal"></span></button>
+        </div><button type="button" class="go" id="sendGo"><span>שליחת הזמנה</span><span id="sendTotal"></span></button></div>
 </section>
 
 <script type="module" src="hagalgal.js"></script>
 <script src="effects.js?v=20261226" defer></script>
-<script src="menu.js?v=3" defer></script>
+<script src="menu.js?v=4" defer></script>
 <script src="intro.js?v=20261226" defer></script>
 </body>
 </html>

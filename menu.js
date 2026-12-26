@@ -69,10 +69,8 @@
 
     /* ---------- menu ---------- */
     const TABS = [["dishes", "שווארמה"], ["sides", "מטוגנים"], ["drinks", "שתייה"]];
-    // "fresh" = נבחר בתפריט ועוד לא עבר לסיכום. עד אז הפלוס מוחלף ב"1" עם מינוס
-    const marks = [];
-    const freshOf = (k, v) => cart.reduce((a, o, i) => (o.fresh && (k === "dish" ? o.dish === v : !o.dish && o[k] === v) ? [...a, i] : a), []);
-    function row(d, k, onAdd, onAgain) {
+    const marks = [];   // "2 בהזמנה" ליד כל מנה, כולל מה שנבחר "ליד" מנה אחרת
+    function row(d, k, onAdd) {
         const g = G[k], b = el("div", "item"), tap = el("button", "item-tap"); tap.type = "button";
         if (d.tag) tap.append(el("span", "tag", d.tag));
         tap.append(el("span", "item-name", d.name));
@@ -80,16 +78,14 @@
         tap.append(el("span", "item-price", "₪" + priceOf(g, d.value)));
         const p = el("div", "item-pic"), i = new Image();
         i.src = src(d.img); i.alt = ""; i.loading = "lazy"; i.decoding = "async";
-        const plus = el("span", "plus", "+"), pill = el("div", "pill"), n = el("b"), less = el("button", "", "−");
-        less.type = "button"; less.setAttribute("aria-label", "הסרת " + d.name); pill.append(n, less);
-        less.addEventListener("click", () => { const at = freshOf(k, d.value); if (at.length) { removeAt(at.pop()); render(); toast(d.name + " הוסר"); tap.focus({ preventScroll: true }); } });
-        p.append(i, plus, pill);
+        const count = el("span", "count");
+        p.append(i, count, el("span", "plus", "+"));
         b.append(tap, p);
-        tap.addEventListener("click", () => { if (!known) { askWho(); return; } const at = freshOf(k, d.value); if (at.length) onAgain(at[at.length - 1]); else onAdd(); });
+        tap.addEventListener("click", () => { if (!known) { askWho(); return; } onAdd(); });
         const mark = () => {
-            const c = freshOf(k, d.value).length, off = soldOut(g, d.value) && !c;
-            n.textContent = c; pill.hidden = !c; plus.hidden = !!c;
-            b.classList.toggle("has", !!c); b.classList.toggle("off", off); tap.disabled = off;
+            const c = cart.filter((o) => o[k] === d.value).length, off = soldOut(g, d.value);
+            count.textContent = c + " בהזמנה"; count.hidden = !c;
+            b.classList.toggle("off", off); tap.disabled = off;
         };
         new MutationObserver(mark).observe(input(g, d.value), { attributes: true, attributeFilter: ["disabled"] });
         marks.push(mark); mark();
@@ -101,17 +97,12 @@
         s.append(el("h2", "", title), list);
         return s;
     }
-    // צ׳יפס או פוטטוס, קולה או זירו: בחירה באחד מחליפה את השני. לשניהם: קודם הוספה לסיכום
-    const quick = (k) => (d) => row(d, k,
-        () => {
-            const other = cart.findIndex((o) => o.fresh && !o.dish && o[k]);
-            if (!addOne({ top: [], [k]: d.value, fresh: true })) return;
-            if (other >= 0) removeAt(other);
-            render(); toast(other >= 0 ? "הוחלף ל" + d.name : d.name + " נוסף");
-        },
-        () => toast("לעוד אחד: קודם הוספה לסיכום"));
+    // צ׳יפס, פוטטוס ופחיות אפשר להזמין גם לבד: לחיצה אחת, שורה אחת בהזמנה
+    const quick = (k) => (d) => row(d, k, () => {
+        if (addOne({ top: [], [k]: d.value })) { render(); toast(d.name + " בהזמנה"); }
+    });
     $("menu").append(
-        section("dishes", "שווארמה", live(DISHES, G.dish).map((d) => row(d, "dish", () => openDish(d), (at) => openDish(d, at)))),
+        section("dishes", "שווארמה", live(DISHES, G.dish).map((d) => row(d, "dish", () => openDish(d)))),
         section("sides", "מטוגנים", live(SIDES, G.side).map(quick("side"))),
         section("drinks", "שתייה", live(DRINKS, G.drink).map(quick("drink")))
     );
@@ -198,7 +189,7 @@
     /* ---------- one dish ---------- */
     function openDish(d, editing) {
         const old = editing === undefined ? null : cart[editing];
-        const o = old ? { ...old, top: [...old.top] } : { dish: d.value, top: [], side: "", drink: "", note: "", fresh: true };
+        const o = old ? { ...old, top: [...old.top] } : { dish: d.value, top: [], side: "", drink: "", note: "" };
         const sel = { side: o.side ? [o.side] : [], drink: o.drink ? [o.drink] : [] };
         let sure = false;
         const sheet = $("dishSheet"); sheet.replaceChildren();
@@ -255,9 +246,7 @@
             const ok = addOne(o);
             if (!ok && old) addOne(old);
             render();
-            if (old && !old.fresh) { show($("cartSheet")); return; }
-            close();
-            toast(ok ? d.name + (old ? " עודכנה" : " נוספה") : "אזל בינתיים, לא הוספנו");
+            if (ok || old) { showCart(); $("cartList").lastElementChild.scrollIntoView({ block: "nearest" }); } else { close(); toast("אזל בינתיים, לא הוספנו"); }
         });
 
         function paint(asking) {
@@ -265,7 +254,7 @@
             chipEls.forEach((c, i) => { const on = o.top.includes(TOPPINGS[i]); c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
             all.classList.toggle("on", mild.every((t) => o.top.includes(t)));
             extras.forEach(([b, k, v]) => { const on = sel[k].includes(v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-            goText.textContent = sure ? "רק בשר, בלי תוספות?" : old ? "שמירה" : "הוספה";
+            goText.textContent = sure ? "רק בשר, בלי תוספות?" : old ? "שמירה" : "הוספה להזמנה";
             goSum.textContent = "₪" + ["side", "drink"].reduce((a, k) => a + sel[k].reduce((x, v) => x + priceOf(G[k], v), 0), priceOf(G.dish, o.dish));
         }
         paint();
@@ -274,14 +263,17 @@
     }
 
     /* ---------- cart ---------- */
+    // קודם רק הסיכום ושני כפתורים, ואחרי "לתשלום" נפתחים המשלוח והתשלום
+    function pay(on) { $("orderForm").hidden = !on; $("sendGo").hidden = !on; $("footList").hidden = on; $("sumRow").hidden = !on; }
+    function showCart() { pay(false); render(); show($("cartSheet")); }
+    $("toPay").addEventListener("click", () => { pay(true); $("orderForm").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); });
     const nameOf = (o) => (o.dish ? find(DISHES, o.dish) : o.side ? find(SIDES, o.side) : find(DRINKS, o.drink));
     function render() {
         const total = "₪" + $("overallPrice").textContent;
         $("cartBar").hidden = !known || !cart.length;
         marks.forEach((m) => m());
-        $("cartGo").textContent = cart.some((o) => o.fresh) ? "הוספה לסיכום ההזמנה" : "לסיכום ההזמנה";
         $("cartCount").textContent = cart.length;
-        $("cartTotal").textContent = $("sumTotal").textContent = $("sendTotal").textContent = total;
+        $("cartTotal").textContent = $("sumTotal").textContent = $("sendTotal").textContent = $("payTotal").textContent = total;
         $("shipLine").hidden = !$("shipping").checked;
         const list = $("cartList"); list.replaceChildren();
         cart.forEach((o, i) => {
@@ -300,7 +292,7 @@
             list.append(r);
         });
     }
-    $("cartBar").addEventListener("click", () => { cart.forEach((o) => { o.fresh = false; }); render(); show($("cartSheet")); });
+    $("cartBar").addEventListener("click", showCart);
     new MutationObserver(render).observe($("overallPrice"), { childList: true });
     $("orderForm").addEventListener("submit", (e) => e.preventDefault());
 
