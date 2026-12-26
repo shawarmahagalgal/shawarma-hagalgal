@@ -1275,3 +1275,132 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .checkbox-btn:has(input[value="פטרוזיליה"])        { --dot: #3f9a3a; }
 .checkbox-btn:has(input[value="טחינה"])            { --dot: #efe2c4; }
 .checkbox-btn:has(input[value="עמבה"])             { --dot: #f2a81d; }
+
+
+/* =========================================================
+   PROMO BANNER – new dish (tortillas)
+   ========================================================= */
+.promo {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 0;
+    font: inherit;
+    color: var(--text);
+    text-align: start;
+    background: #0b0806;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    isolation: isolate;
+    transition: transform .25s var(--spring), border-color .25s;
+}
+.promo:active { transform: scale(.985); }
+.promo-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 900 / 988;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+}
+.promo:hover .promo-img { transform: scale(1.03); }
+.promo-body {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 16px 10px;
+}
+.promo-tag {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    background: rgba(13, 10, 8, .7);
+}
+.promo-title {
+    margin-top: 8px;
+    font-family: var(--display);
+    font-size: clamp(2.7rem, 13vw, 3.6rem);
+    font-weight: 700;
+    line-height: .9;
+}
+.promo-row {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.promo-price {
+    font-family: var(--display);
+    font-size: 2.7rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: 0 2px 10px #000, 0 0 4px #000;
+}
+.promo-cta {
+    padding: 10px 26px;
+    border-radius: 999px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--btn-text);
+    background: var(--btn-fill);
+    border: 1px solid rgba(255, 170, 110, .55);
+    box-shadow: 0 10px 26px -8px #000;
+}
+/* the row the banner jumped to */
+.promo-hit { animation: promoHit 1.4s ease-out; }
+@keyframes promoHit {
+    0%, 60% { outline: 3px solid var(--gold); outline-offset: 4px; }
+    100%    { outline: 3px solid transparent; outline-offset: 10px; }
+}
+@media (min-width: 720px) {
+    .promo { display: flex; align-items: stretch; }
+    .promo-img {
+        width: 56%;
+        order: 2;
+        -webkit-mask: linear-gradient(to right, #000 78%, transparent);
+                mask: linear-gradient(to right, #000 78%, transparent);
+    }
+    .promo-body { position: static; flex: 1; justify-content: center; padding: 26px; }
+    .promo-title { font-size: 3.6rem; }
+    .promo-row { margin-top: 22px; justify-content: flex-start; gap: 20px; }
+}
+
+.promo[hidden] { display: none; }
+.promo.is-on { border-color: var(--gold); }
+.promo.is-on .promo-cta { color: var(--gold); background: #17110c; border-color: var(--gold); }
+.promo-note {
+    margin: 0;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    background: var(--gold-soft);
+    border: 1px solid rgba(230, 184, 102, .45);
+}
+
+/* ---------- missing details ---------- */
+#orderForm input.field-bad,
+#orderForm input[type].field-bad:focus,
+#paymentMethod.field-bad {
+    border-color: #ff7a5c;
+    box-shadow: 0 0 0 3px rgba(255, 100, 70, .2);
+}
+.field-err {
+    margin: -4px 0 0;
+    font-size: .95rem;
+    font-weight: 600;
+    color: #ff9c84;
+}
+label .field-err { grid-column: 1 / -1; }
+.step { scroll-margin-top: 14px; }
+
+.promo-qty { margin-top: 5px; font-size: 1rem; font-weight: 500; color: var(--text); text-shadow: 0 1px 6px #000; }
