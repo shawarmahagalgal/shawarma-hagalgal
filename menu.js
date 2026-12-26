@@ -33,7 +33,8 @@
     const priceOf = (group, value) => (value ? parseInt(input(group, value).dataset.price, 10) : 0);
     const src = (img) => `assets/menu/${img}.webp`;
     const G = { dish: "wrappingOption", side: "sideOption", drink: "drinkOption" };
-    let TOPPINGS = [...document.querySelectorAll('input[name="options"]')].map((i) => i.value);
+    const ALL_TOPPINGS = [...document.querySelectorAll('input[name="options"]')].map((i) => i.value);
+    let TOPPINGS = ALL_TOPPINGS.filter((v) => v !== "לימון כבוש"), OUT = [];   // OUT = נגמר היום
     const live = (list, g) => list.filter((d) => input(g, d.value));
     const find = (list, v) => list.find((d) => d.value === v);
     const soldOut = (g, v) => input(g, v).disabled ||
@@ -120,7 +121,8 @@
         meat = MEATS[t.meat] || meat;
         stock = t.stock;
         if (t.meat === "pargit") DISHES.find((d) => d.value === "חמגשית").img = "tray-pargit";   // תמונה עם פרגית במגשית
-        TOPPINGS = TOPPINGS.filter((v) => !t.out.includes(v));   // סלט שסומן "אין" לא מוצג
+        OUT = ALL_TOPPINGS.filter((v) => t.out.includes(v));
+        TOPPINGS = ALL_TOPPINGS.filter((v) => !t.out.includes(v) && !t.hidden.includes(v));
         for (const [value, price] of Object.entries(t.prices)) {
             if (Number.isInteger(price) && price > 0 && input(G.dish, value)) input(G.dish, value).dataset.price = price;
         }
@@ -234,7 +236,11 @@
             const has = mild.every((t) => o.top.includes(t)), hot = o.top.filter((t) => HOT.includes(t));
             o.top = has ? hot : [...mild, ...hot]; paint();
         });
-        inner.append(th, chips);
+        // מה שנגמר נשאר ברשימה, מחוק, כדי שלא ייראה כאילו זה כל המבחר
+        OUT.forEach((t) => { const c = el("button", "chip is-out", t); c.type = "button"; c.disabled = true; c.append(el("small", "", "נגמר")); chips.append(c); });
+        inner.append(th);
+        if (OUT.length > 3) inner.append(el("p", "out-note", "חלק מהסלטים נגמרו להיום, סליחה! מה שנשאר מחכה לכם."));
+        inner.append(chips);
 
         const extras = [];
         const pick = (k, list) => live(list, G[k]).forEach((e) => {

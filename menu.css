@@ -99,6 +99,9 @@ body.sheet-open { overflow: hidden; }
 .v2 .all.on { background: var(--gold-soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 9px; }
 .v2 .chip { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line-strong); background: none; }
+.v2 .chip.is-out { display: inline-flex; align-items: center; gap: 8px; border-style: dashed; color: var(--muted); text-decoration: line-through; opacity: .65; cursor: not-allowed; }
+.chip.is-out small { display: inline-block; font-size: .8rem; font-weight: 700; color: #ff9d8a; }
+.out-note { margin: -2px 0 12px; padding: 10px 14px; border-radius: 13px; background: var(--gold-soft); color: var(--gold); font-weight: 600; }
 .v2 .chip.on, .v2 .extra.on { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 600; }
 .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .v2 .extra { display: flex; align-items: center; gap: 11px; padding: 7px; text-align: start; border-radius: 16px; border: 1px solid var(--line-strong); background: none; font-weight: 600; }
