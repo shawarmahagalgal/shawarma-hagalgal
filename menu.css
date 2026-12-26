@@ -59,13 +59,13 @@ body.v2 { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 .plus { position: absolute; left: 8px; bottom: 8px; width: 40px; height: 40px; display: grid; place-items: center; padding-bottom: 3px; border-radius: 50%; font-size: 1.7rem; font-weight: 500; line-height: 1; color: var(--btn-text); background: #b9410f; border: 1px solid #ffaa6e; box-shadow: 0 4px 14px rgba(0, 0, 0, .5); }
 .v2 .minus { position: absolute; z-index: 2; left: 56px; bottom: 8px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0 0 3px; border-radius: 50%; font-size: 1.7rem; font-weight: 500; line-height: 1; color: var(--gold); background: #110d0a; border: 1.5px solid var(--gold); box-shadow: 0 4px 14px rgba(0, 0, 0, .5); }
 .v2 .minus::after { content: ""; position: absolute; inset: -6px -4px; }
-.off .minus { z-index: 3; }
+.off .minus { z-index: 3; left: 8px; }
 .count { position: absolute; right: 8px; top: 8px; padding: 2px 11px; border-radius: 99px; background: #110d0a; border: 1.5px solid var(--gold); color: var(--gold); font-size: .92rem; font-weight: 700; }
 .off .item-tap { cursor: not-allowed; }
 .off .item-pic img { filter: grayscale(1) brightness(.5); }
 .off .item-name, .off .item-price { color: var(--muted); }
 .off .plus { inset: 0; width: auto; height: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 0; }
-.off .plus::after { content: "אזל"; font-size: 1.1rem; font-weight: 700; }
+.off .plus::after { content: "אזל"; font-size: 1.2rem; font-weight: 700; line-height: 1; text-shadow: 0 1px 6px #000; }
 
 /* ---------- bottom cart bar ---------- */
 .v2 .cartbar, .v2 .go { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px; border-radius: 20px; border: 1px solid rgba(255, 170, 110, .55); background: var(--btn-fill); color: var(--btn-text); font-size: 1.12rem; font-weight: 700; }
