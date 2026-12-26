@@ -13,7 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- בכל שינוי ב-CSS/JS לעדכן את המספר אחרי ?v= , כדי שטלפונים לא ישתמשו בקובץ ישן מהזיכרון -->
     <link rel="stylesheet" href="redesign.css?v=20261226">
-    <link rel="stylesheet" href="menu.css?v=1">
+    <link rel="stylesheet" href="menu.css?v=2">
     <link rel="stylesheet" href="intro.css?v=20261226"> <!-- מסך כניסה מיוחד (אנטריקוט) -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
     <!-- העיצוב הקודם נשמר בקובץ legacy/original-styles.css -->
@@ -83,7 +83,7 @@
     </div>
 </main>
 
-<button type="button" class="cartbar" id="cartBar" hidden><span class="cart-n" id="cartCount"></span><span>לסיכום ההזמנה</span><span id="cartTotal"></span></button>
+<button type="button" class="cartbar" id="cartBar" hidden><span class="cart-n" id="cartCount"></span><span id="cartGo">לסיכום ההזמנה</span><span id="cartTotal"></span></button>
 <div class="toast" id="toast" role="status"></div>
 
 <!-- ===== חלון מנה ===== -->
@@ -275,7 +275,7 @@
 
 <script type="module" src="hagalgal.js"></script>
 <script src="effects.js?v=20261226" defer></script>
-<script src="menu.js?v=1" defer></script>
+<script src="menu.js?v=2" defer></script>
 <script src="intro.js?v=20261226" defer></script>
 </body>
 </html>

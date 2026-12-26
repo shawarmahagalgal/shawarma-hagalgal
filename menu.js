@@ -69,21 +69,30 @@
 
     /* ---------- menu ---------- */
     const TABS = [["dishes", "שווארמה"], ["sides", "מטוגנים"], ["drinks", "שתייה"]];
-    function row(d, g, onTap) {
-        const b = el("button", "item"); b.type = "button";
-        const t = el("span", "item-text");
-        if (d.tag) t.append(el("span", "tag", d.tag));
-        t.append(el("span", "item-name", d.name));
-        if (d.desc) t.append(el("span", "item-desc", d.desc));
-        t.append(el("span", "item-price", "₪" + priceOf(g, d.value)));
-        const p = el("span", "item-pic"), i = new Image();
+    // "fresh" = נבחר בתפריט ועוד לא עבר לסיכום. עד אז הפלוס מוחלף ב"1" עם מינוס
+    const marks = [];
+    const freshOf = (k, v) => cart.reduce((a, o, i) => (o.fresh && (k === "dish" ? o.dish === v : !o.dish && o[k] === v) ? [...a, i] : a), []);
+    function row(d, k, onAdd, onAgain) {
+        const g = G[k], b = el("div", "item"), tap = el("button", "item-tap"); tap.type = "button";
+        if (d.tag) tap.append(el("span", "tag", d.tag));
+        tap.append(el("span", "item-name", d.name));
+        if (d.desc) tap.append(el("span", "item-desc", d.desc));
+        tap.append(el("span", "item-price", "₪" + priceOf(g, d.value)));
+        const p = el("div", "item-pic"), i = new Image();
         i.src = src(d.img); i.alt = ""; i.loading = "lazy"; i.decoding = "async";
-        p.append(i, el("span", "plus", "+"));
-        b.append(t, p);
-        b.addEventListener("click", onTap);
-        const stock = () => { const off = soldOut(g, d.value); b.disabled = off; b.classList.toggle("off", off); };
-        new MutationObserver(stock).observe(input(g, d.value), { attributes: true, attributeFilter: ["disabled"] });
-        stock();
+        const plus = el("span", "plus", "+"), pill = el("div", "pill"), n = el("b"), less = el("button", "", "−");
+        less.type = "button"; less.setAttribute("aria-label", "הסרת " + d.name); pill.append(n, less);
+        less.addEventListener("click", () => { const at = freshOf(k, d.value); if (at.length) { removeAt(at.pop()); render(); toast(d.name + " הוסר"); tap.focus({ preventScroll: true }); } });
+        p.append(i, plus, pill);
+        b.append(tap, p);
+        tap.addEventListener("click", () => { const at = freshOf(k, d.value); if (at.length) onAgain(at[at.length - 1]); else onAdd(); });
+        const mark = () => {
+            const c = freshOf(k, d.value).length, off = soldOut(g, d.value) && !c;
+            n.textContent = c; pill.hidden = !c; plus.hidden = !!c;
+            b.classList.toggle("has", !!c); b.classList.toggle("off", off); tap.disabled = off;
+        };
+        new MutationObserver(mark).observe(input(g, d.value), { attributes: true, attributeFilter: ["disabled"] });
+        marks.push(mark); mark();
         return b;
     }
     function section(id, title, rows) {
@@ -92,11 +101,11 @@
         s.append(el("h2", "", title), list);
         return s;
     }
-    const quick = (k) => (d) => row(d, G[k], () => {
-        if (addOne({ top: [], [k]: d.value })) { render(); toast(d.name + " בהזמנה"); }
-    });
+    const quick = (k) => (d) => row(d, k,
+        () => { if (addOne({ top: [], [k]: d.value, fresh: true })) { render(); toast(d.name + " נוסף"); } },
+        () => toast("לעוד אחד: קודם הוספה לסיכום"));
     $("menu").append(
-        section("dishes", "שווארמה " + MEAT, live(DISHES, G.dish).map((d) => row(d, G.dish, () => openDish(d)))),
+        section("dishes", "שווארמה", live(DISHES, G.dish).map((d) => row(d, "dish", () => openDish(d), (at) => openDish(d, at)))),
         section("sides", "מטוגנים", live(SIDES, G.side).map(quick("side"))),
         section("drinks", "שתייה", live(DRINKS, G.drink).map(quick("drink")))
     );
@@ -154,8 +163,9 @@
     /* ---------- one dish ---------- */
     function openDish(d, editing) {
         const old = editing === undefined ? null : cart[editing];
-        const o = old ? { ...old, top: [...old.top] } : { dish: d.value, top: [], side: "", drink: "", note: "" };
-        let qty = 1, sure = false;
+        const o = old ? { ...old, top: [...old.top] } : { dish: d.value, top: [], side: "", drink: "", note: "", fresh: true };
+        const sel = { side: o.side ? [o.side] : [], drink: o.drink ? [o.drink] : [] };
+        let sure = false;
         const sheet = $("dishSheet"); sheet.replaceChildren();
         const body = el("div", "sheet-scroll");
 
@@ -187,8 +197,8 @@
             const i = new Image(); i.src = src(e.img); i.alt = "";
             const s = el("span", "", e.name); s.append(el("b", "", "+₪" + priceOf(G[k], e.value)));
             b.append(i, s);
-            b.disabled = soldOut(G[k], e.value) && o[k] !== e.value;
-            b.addEventListener("click", () => { o[k] = o[k] === e.value ? "" : e.value; paint(); });
+            b.disabled = soldOut(G[k], e.value) && !sel[k].includes(e.value);
+            b.addEventListener("click", () => { sel[k] = sel[k].includes(e.value) ? sel[k].filter((v) => v !== e.value) : [...sel[k], e.value]; paint(); });
             extras.push([b, k, e.value]); return b;
         });
         pick("side", SIDES); pick("drink", DRINKS);
@@ -200,34 +210,30 @@
         body.append(pic, inner);
 
         const foot = el("div", "sheet-foot");
-        const q = el("div", "qty"), minus = el("button", "", "−"), n = el("span", "", "1"), plus = el("button", "", "+");
-        minus.type = plus.type = "button"; minus.setAttribute("aria-label", "פחות"); plus.setAttribute("aria-label", "עוד");
-        minus.addEventListener("click", () => { qty = Math.max(1, qty - 1); paint(); });
-        plus.addEventListener("click", () => { qty = Math.min(10, qty + 1); paint(); });
-        q.append(minus, n, plus);
         const go = el("button", "go"), goText = el("span"), goSum = el("span"); go.type = "button"; go.append(goText, goSum);
-        if (!old) foot.append(q);
         foot.append(go);
         go.addEventListener("click", () => {
             if (!o.top.length && !sure) { sure = true; paint(true); return; }   // no toppings: ask once, in place
             o.note = note.value.replace(/[<>]/g, "").trim();
+            // הטופס המקורי מקבל תוספת אחת ופחית אחת למנה. השאר נכנסות כשורה נפרדת
+            o.side = sel.side[0] || ""; o.drink = sel.drink[0] || "";
             if (old) removeAt(editing);
-            let done = 0; while (done < qty && addOne(o)) done++;
-            if (old && !done) addOne(old);
-            render(); 
-            if (old) { show($("cartSheet")); return; }
+            const ok = addOne(o);
+            if (ok) for (const k of ["side", "drink"]) sel[k].slice(1).forEach((v) => addOne({ top: [], [k]: v, fresh: o.fresh }));
+            else if (old) addOne(old);
+            render();
+            if (old && !old.fresh) { show($("cartSheet")); return; }
             close();
-            toast(done === qty ? d.name + (qty > 1 ? " ×" + qty : "") + " בהזמנה" : done ? "נשארו רק " + done + ", הוספנו אותן" : "המנה הזאת אזלה");
+            toast(ok ? d.name + (old ? " עודכנה" : " נוספה") : "אזל בינתיים, לא הוספנו");
         });
 
         function paint(asking) {
             if (!asking) sure = false;
             chipEls.forEach((c, i) => { const on = o.top.includes(TOPPINGS[i]); c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
             all.classList.toggle("on", mild.every((t) => o.top.includes(t)));
-            extras.forEach(([b, k, v]) => { b.classList.toggle("on", o[k] === v); b.setAttribute("aria-pressed", o[k] === v); });
-            n.textContent = qty; minus.disabled = qty === 1;
+            extras.forEach(([b, k, v]) => { const on = sel[k].includes(v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
             goText.textContent = sure ? "רק בשר, בלי תוספות?" : old ? "שמירה" : "הוספה";
-            goSum.textContent = "₪" + qty * (priceOf(G.dish, o.dish) + priceOf(G.side, o.side) + priceOf(G.drink, o.drink));
+            goSum.textContent = "₪" + ["side", "drink"].reduce((a, k) => a + sel[k].reduce((x, v) => x + priceOf(G[k], v), 0), priceOf(G.dish, o.dish));
         }
         paint();
         sheet.append(body, foot);
@@ -239,6 +245,8 @@
     function render() {
         const total = "₪" + $("overallPrice").textContent;
         $("cartBar").hidden = !cart.length;
+        marks.forEach((m) => m());
+        $("cartGo").textContent = cart.some((o) => o.fresh) ? "הוספה לסיכום ההזמנה" : "לסיכום ההזמנה";
         $("cartCount").textContent = cart.length;
         $("cartTotal").textContent = $("sumTotal").textContent = $("sendTotal").textContent = total;
         $("shipLine").hidden = !$("shipping").checked;
@@ -259,7 +267,7 @@
             list.append(r);
         });
     }
-    $("cartBar").addEventListener("click", () => { render(); show($("cartSheet")); });
+    $("cartBar").addEventListener("click", () => { cart.forEach((o) => { o.fresh = false; }); render(); show($("cartSheet")); });
     new MutationObserver(render).observe($("overallPrice"), { childList: true });
     $("orderForm").addEventListener("submit", (e) => e.preventDefault());
 
