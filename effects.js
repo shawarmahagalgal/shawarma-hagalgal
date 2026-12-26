@@ -27,7 +27,7 @@
     function missingDetails() {
         const out = [];
         if (!/^[\u0590-\u05FF]+(?:\s+[\u0590-\u05FF]+)+\s*$/.test(nameEl.value)) out.push([nameEl, "צריך למלא שם ושם משפחה, בעברית"]);
-        if (!/^[0-9]{10}$/.test(phoneEl.value)) out.push([phoneEl, "צריך למלא מספר נייד, 10 ספרות"]);
+        if (!/^[0-9]{10}$/.test(phoneEl.value)) out.push([phoneEl, "צריך למלא מספר נייד תקין"]);
         if (shipEl.checked && !addrEl.value) out.push([addrEl, "בחרתם משלוח, צריך למלא כתובת"]);
         if (!document.querySelector('input[name="paymentOption"]:checked')) out.push([payEl, "צריך לבחור איך משלמים"]);
         return out;
