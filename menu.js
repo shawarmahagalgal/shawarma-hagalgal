@@ -33,7 +33,7 @@
     const priceOf = (group, value) => (value ? parseInt(input(group, value).dataset.price, 10) : 0);
     const src = (img) => `assets/menu/${img}.webp`;
     const G = { dish: "wrappingOption", side: "sideOption", drink: "drinkOption" };
-    const TOPPINGS = [...document.querySelectorAll('input[name="options"]')].map((i) => i.value);
+    let TOPPINGS = [...document.querySelectorAll('input[name="options"]')].map((i) => i.value);
     const live = (list, g) => list.filter((d) => input(g, d.value));
     const find = (list, v) => list.find((d) => d.value === v);
     const soldOut = (g, v) => input(g, v).disabled ||
@@ -118,6 +118,7 @@
         if (!t) return;
         meat = MEATS[t.meat] || meat;
         stock = t.stock;
+        TOPPINGS = TOPPINGS.filter((v) => !t.out.includes(v));   // סלט שסומן "אין" לא מוצג
         for (const [value, price] of Object.entries(t.prices)) {
             if (Number.isInteger(price) && price > 0 && input(G.dish, value)) input(G.dish, value).dataset.price = price;
         }
@@ -205,7 +206,7 @@
     /* ---------- one dish ---------- */
     function openDish(d, editing) {
         const old = editing === undefined ? null : cart[editing];
-        const o = old ? { ...old, top: [...old.top] } : { dish: d.value, top: [], side: "", drink: "", note: "" };
+        const o = old ? { ...old, top: old.top.filter((t) => TOPPINGS.includes(t)) } : { dish: d.value, top: [], side: "", drink: "", note: "" };
         const sel = { side: o.side ? [o.side] : [], drink: o.drink ? [o.drink] : [] };
         let sure = false;
         const sheet = $("dishSheet"); sheet.replaceChildren();
