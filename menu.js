@@ -279,9 +279,16 @@
         cart.forEach((o, i) => {
             const d = nameOf(o), r = el("div", "line"), im = new Image(); im.src = src(d.img); im.alt = "";
             const t = el("div", "line-text"); t.append(el("b", "", d.name));
-            const extra = o.dish ? [find(SIDES, o.side), find(DRINKS, o.drink)].filter(Boolean).map((e) => e.name) : [];
+            const extra = o.dish ? [["side", find(SIDES, o.side)], ["drink", find(DRINKS, o.drink)]].filter((e) => e[1]) : [];
             if (o.dish) t.append(el("p", "", o.top.length ? o.top.join(", ") : "רק בשר, בלי תוספות"));
-            if (extra.length) t.append(el("p", "", "ליד: " + extra.join(", ")));
+            if (extra.length) {
+                const w = el("div", "withs");
+                extra.forEach(([k, e]) => {
+                    const c = el("span", "with"), ci = new Image(); ci.src = src(e.img); ci.alt = "";
+                    c.append(ci, el("span", "", "+ " + e.name), el("i", "", "₪" + priceOf(G[k], e.value))); w.append(c);
+                });
+                t.append(w);
+            }
             if (o.note) t.append(el("p", "", "הערה: " + o.note));
             const acts = el("div", "acts");
             if (o.dish) { const e = el("button", "", "עריכה"); e.type = "button"; e.addEventListener("click", () => openDish(d, i)); acts.append(e); }

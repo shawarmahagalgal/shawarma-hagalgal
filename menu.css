@@ -116,6 +116,10 @@ body.sheet-open { overflow: hidden; }
 .line img { width: 70px; height: 70px; border-radius: 14px; object-fit: cover; flex: none; }
 .line-text { flex: 1; min-width: 0; }
 .line-text p { margin: 3px 0 0; font-size: .93rem; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.withs { display: grid; gap: 7px; margin: 10px 0 4px; }
+.with { display: flex; align-items: center; gap: 10px; padding: 5px; padding-inline-end: 12px; border-radius: 13px; border: 1px solid var(--gold); background: var(--gold-soft); font-size: 1.05rem; font-weight: 700; }
+.line .with img { width: 42px; height: 42px; border-radius: 9px; }
+.with i { margin-inline-start: auto; font-style: normal; color: var(--gold); }
 .line-price { font-size: 1.1rem; font-weight: 700; }
 .acts { display: flex; gap: 18px; margin-bottom: -8px; }
 .acts button { min-height: 40px; padding: 0; border: 0; background: none; font-size: .95rem; font-weight: 600; color: var(--gold); }
