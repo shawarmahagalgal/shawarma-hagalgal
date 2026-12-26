@@ -304,7 +304,18 @@
     $("orderForm").addEventListener("submit", (e) => e.preventDefault());
 
     $("sendGo").addEventListener("click", () => {
-        if (PREVIEW) { toast("תצוגה מקדימה, ההזמנה לא נשלחה"); return; }
+        // בלי כתובת (אם בחרו משלוח) או בלי שיטת תשלום לא שולחים. הבדיקה המקורית ב-hagalgal.js עדיין רצה אחריה
+        const addr = $("addressTextBox"), payBox = $("paymentMethod"), wrong = [];
+        if ($("shipping").checked && !addr.value.trim()) wrong.push([addr, "בחרתם משלוח, צריך למלא כתובת"]);
+        if (!document.querySelector('input[name="paymentOption"]:checked')) wrong.push([payBox, "צריך לבחור איך משלמים"]);
+        if (wrong.length) {
+            wrong.forEach((w) => bad(...w));
+            const first = wrong[0][0];
+            if (first === addr) addr.focus({ preventScroll: true });
+            first.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" });
+            return;
+        }
+        if (PREVIEW) { toast("הכול תקין. זו תצוגה מקדימה, לא נשלח"); return; }
         const said = quietly(() => $("sendOrderBtn").click());
         setTimeout(() => {   // effects.js marks missing fields; anything else the site said is shown as is
             if ($("order-page").style.display === "none") { cart = []; $("cartBar").hidden = true; return; }
