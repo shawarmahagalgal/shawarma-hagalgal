@@ -89,6 +89,7 @@
         const mark = () => {
             const c = cart.filter((o) => o[k] === d.value).length, off = soldOut(g, d.value);
             if (d.desc) desc.textContent = d.desc();
+            if (i.getAttribute("src") !== src(d.img)) i.src = src(d.img);
             price.textContent = "₪" + priceOf(g, d.value);
             count.textContent = c + " בהזמנה"; count.hidden = !c;
             b.classList.toggle("off", off); tap.disabled = off;
@@ -118,6 +119,7 @@
         if (!t) return;
         meat = MEATS[t.meat] || meat;
         stock = t.stock;
+        if (t.meat === "pargit") DISHES.find((d) => d.value === "חמגשית").img = "tray-pargit";   // תמונה עם פרגית במגשית
         TOPPINGS = TOPPINGS.filter((v) => !t.out.includes(v));   // סלט שסומן "אין" לא מוצג
         for (const [value, price] of Object.entries(t.prices)) {
             if (Number.isInteger(price) && price > 0 && input(G.dish, value)) input(G.dish, value).dataset.price = price;
