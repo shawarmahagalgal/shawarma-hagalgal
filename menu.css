@@ -104,6 +104,10 @@ body.sheet-open { overflow: hidden; }
 .v2 .chip { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line-strong); background: none; }
 .v2 .chip.is-out { display: inline-flex; align-items: center; gap: 8px; border-style: dashed; color: var(--muted); text-decoration: line-through; opacity: .65; cursor: not-allowed; }
 .chip.is-out small { display: inline-block; font-size: .8rem; font-weight: 700; color: #ff9d8a; }
+.out-note[hidden] { display: none; }
+.cart-note { margin: 12px 0; }
+.sec-dishes .out-note { margin: 14px 14px 0; }
+.cart-note button { display: block; min-height: 44px; margin-top: 8px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--gold); color: #1a120b; font: inherit; font-weight: 700; }
 .out-note { margin: -2px 0 12px; padding: 10px 14px; border-radius: 13px; background: var(--gold-soft); color: var(--gold); font-weight: 600; }
 .v2 .chip.on, .v2 .extra.on { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); font-weight: 600; }
 .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
