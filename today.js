@@ -7,7 +7,7 @@ const SOMETIMES = ["לימון כבוש"];
 const count = (n) => (Number.isInteger(n) && n >= 0 ? n : undefined);
 
 // "נגמר הבשר" באתר הניהול: מתעדכן מיד, גם אצל מי שכבר נמצא באתר
-onValue(ref(getDatabase(), "config/spit/out"), (snapshot) => {
+onValue(ref(getDatabase(), "config/menu/spit/out"), (snapshot) => {
     window.hagalgalNoMeat = snapshot.val() === true;
     document.dispatchEvent(new Event("hagalgal:meat"));
 }, (error) => console.error("Error loading the meat status:", error));
