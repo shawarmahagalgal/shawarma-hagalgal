@@ -19,6 +19,11 @@ body.v2 { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 .status[hidden] + .call { margin-inline-start: auto; }
 .call svg { width: 21px; height: 21px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linejoin: round; }
 
+/* ---------- קישור לדף האירועים (events/) ---------- */
+.events-link { max-width: 1048px; width: calc(100% - 32px); margin: 0 auto 10px; min-height: 44px; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line-strong); border-radius: 14px; color: var(--text); text-decoration: none; }
+.events-link b { color: var(--gold); }
+.events-link svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 2; }
+
 .tabs { position: sticky; top: 0; z-index: 20; display: flex; gap: 6px; padding: 0 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .tabs button { padding: 14px 12px 12px; border: 0; background: none; font-weight: 600; font-size: 1.05rem; color: var(--muted); }
 .tabs .on { color: var(--text); box-shadow: inset 0 -3px var(--ember); }
