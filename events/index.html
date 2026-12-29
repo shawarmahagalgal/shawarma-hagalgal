@@ -3,59 +3,94 @@
 <title>שווארמה הגלגל לאירועים</title>
 <meta name="description" content="בופה שווארמה לאירועים פרטיים, עד בית הלקוח. שווארמה הגלגל.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap">
+<meta name="theme-color" content="#140c08">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;700&display=swap">
 <style>
-:root{--gold:#d6a65c;--navy:#181f38;--brown:#6d4a14}
+:root{--bg:#140c08;--cream:#fff1de;--gold:#eab765;--ember:#ff6a2b;--soft:#d9c3a8;--d:Karantina,Rubik,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--navy);color-scheme:light;font:17px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
-section,header,footer{padding:clamp(40px,6vw,80px) max(5vw,18px)}
-.in{max-width:1080px;margin:auto}
-h1{font-size:clamp(38px,7vw,60px);line-height:1.05;margin:0 0 16px;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(28px,4.5vw,40px);line-height:1.1;margin:0 0 20px;font-weight:800}
-h3{font-size:21px;margin:0 0 4px}p{margin:0;max-width:60ch}bdi{white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:12px;background:var(--navy);color:#fff;font-weight:500;text-decoration:none;border:2px solid var(--navy)}
-.btn.o{background:none;color:var(--navy)}
-.btn:hover{opacity:.88}:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--navy)}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--cream);color-scheme:dark;font:18px/1.6 Rubik,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}bdi{white-space:nowrap}
+h1,h2,h3{font-family:var(--d);font-weight:700;line-height:.92}
+h2{font-size:clamp(54px,11vw,104px);text-wrap:balance}
+.in{width:min(1120px,100% - 40px);margin:auto}section{padding:clamp(72px,12vw,140px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.wa{background:linear-gradient(120deg,#e2551a,#ff7a2f);color:#1a0b03;position:relative;overflow:hidden}
+.wa::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 42%,#ffffff80 50%,#0000 58%);transform:translateX(100%);animation:shine 4.5s 2s infinite}
+@keyframes shine{0%{transform:translateX(100%)}22%,100%{transform:translateX(-100%)}}
+.call{border:1.5px solid #ffffff66;background:#140c0866}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.js .r{opacity:0;transform:translateY(38px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}.js .r.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .r{opacity:1;transform:none}}
 </style></head><body>
 <style>
-header{background:var(--gold)}
-header .in{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-header img{width:100%;max-width:440px;height:auto;margin:auto;display:block}
-header p{font-size:20px}
-@media(max-width:640px){header{padding-top:24px}header .in{grid-template-columns:1fr;gap:20px}header img{max-width:250px;order:-1}header .btn{flex:1 1 100%}}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;padding:0}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#140c0859,#140c0800 28%,#140c0800 38%,#140c08e0 68%,var(--bg))}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .in{position:relative;z-index:2;margin:0 auto;padding-bottom:max(34px,env(safe-area-inset-bottom))}
+.logo{position:absolute;z-index:2;top:20px;right:20px;width:84px;height:84px;border-radius:50%}
+.logo::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--ember),#ff6a2b00 40%,var(--gold) 60%,#eab76500 90%,var(--ember));animation:spin 5s linear infinite}
+.logo img{position:relative;width:100%;height:100%;display:block}@keyframes spin{to{transform:rotate(1turn)}}
+h1{font-size:clamp(62px,20.5vw,136px);line-height:.86;white-space:nowrap}
+h1 span{display:block;overflow:hidden;padding-top:.06em}h1 i{display:block;font-style:normal;animation:rise 1s cubic-bezier(.2,.9,.2,1) both}h1 span+span i{animation-delay:.14s;color:var(--gold)}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero p{font-size:20px;max-width:34ch;margin:18px 0 22px;animation:fade .9s .45s both}.cta{display:flex;flex-wrap:wrap;gap:12px;animation:fade .9s .6s both}@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:520px){.cta .btn{flex:1 1 100%}}
+@media(min-width:860px){.hero{align-items:center}.hero video{inset:0 auto 0 0;width:52%}.hero::after{background:linear-gradient(270deg,var(--bg) 48%,#140c0800 78%),linear-gradient(#0000 80%,var(--bg))}.hero .in{padding:0}.hero .in>*{max-width:560px}.logo{width:120px;height:120px;top:32px;right:auto;left:36px}}
 </style>
-<header><div class="in"><div>
-<h1>האירוע שלכם, הגלגל שלנו</h1>
+<header class="hero">
+<video src="wheel.mp4" poster="wheel-poster.webp" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video><canvas aria-hidden="true"></canvas>
+<div class="logo"><img src="logo.webp" width="104" height="104" alt="הלוגו של שווארמה הגלגל"></div>
+<div class="in"><h1><span><i>האירוע שלכם,</i></span><span><i>הגלגל שלנו</i></span></h1>
 <p>בופה שווארמה לאירועים פרטיים, עד בית הלקוח. אתם מארחים, אנחנו דואגים לאוכל.</p>
-<div class="row"><a class="btn" href="https://wa.me/972555531775?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%AA%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2">הצעת מחיר בוואטסאפ</a><a class="btn o" href="tel:+972555531775">חיוג לרותם</a></div>
-</div><img src="logo.webp" width="720" height="720" alt="הלוגו של שווארמה הגלגל"></div></header>
-<style>.about .in{display:grid;grid-template-columns:1fr 1.3fr;gap:16px 40px}.about p{font-size:20px}@media(max-width:640px){.about .in{grid-template-columns:1fr}}</style>
-<section class="about"><div class="in"><h2>הכול בהכנה שלנו</h2>
-<p>אנחנו שווארמה הגלגל. מביאים אליכם גלגל שלם, פלאפל שאנחנו מכינים מאפס וסלטים שהכנו בעצמנו, מחומרי גלם באיכות הגבוהה ביותר.</p></div></section>
-<style>.pics{padding-top:0}.pics .in{display:grid;grid-template-columns:.8fr 1.2fr;grid-template-rows:1.35fr 1fr;gap:12px;height:clamp(420px,62vw,680px)}.pics img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}.pics img:first-child{grid-row:span 2}@media(max-width:640px){.pics .in{height:auto;grid-template:none/1fr}.pics img{height:auto}.pics img:first-child{grid-row:auto;aspect-ratio:1/1.15}}</style>
-<section class="pics"><div class="in"><img src="wheel.webp" loading="lazy" alt="גלגל שווארמה מסתובב מול האש"><img src="salads.webp" loading="lazy" alt="קערות סלטים וחומוס על שולחן הבופה"><img src="fries.webp" loading="lazy" alt="מגשים של ציפס ופוטטו"></div></section>
-<style>.menu{background:var(--navy);color:#fff}.menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:40px}.menu li{padding:18px 0;border-top:1px solid #ffffff40}.menu h3{color:#e9c386}</style>
-<section class="menu"><div class="in"><h2>מה יש בבופה</h2><ul>
-<li><h3>שווארמה מהגלגל</h3>אנטריקוט, עגל או פרגית, לבחירתכם</li>
-<li><h3>פלאפל</h3>בהכנה שלנו, מאפס</li>
-<li><h3>ציפס ופוטטו</h3>חמים מהטיגון</li>
-<li><h3>סלטים וממרחים</h3>לפי הבחירה שלכם, והסלטים בהכנה שלנו</li>
-<li><h3>פיתות</h3>בכמות שמתאימה למספר האורחים</li>
-</ul><p style="margin-top:20px">ההרכב והכמויות נקבעים יחד איתכם בהצעת המחיר.</p></div></section>
-<style>.ev p{font-size:clamp(23px,3.8vw,34px);line-height:1.4;font-weight:500;max-width:none}.ev small{display:block;font-size:17px;font-weight:400;margin-top:12px}</style>
-<section class="ev"><div class="in"><h2>לאילו אירועים</h2>
-<p>ימי הולדת, מסיבות גיוס, בר ובת מצווה, אירועי בריכה ומפגשים משפחתיים.<small>יש לכם אירוע אחר? דברו איתנו.</small></p></div></section>
-<style>.how{background:#f6e6cb}.how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}@media(max-width:640px){.how ol{grid-template-columns:1fr;gap:18px}}</style>
-<section class="how"><div class="in"><h2>איך מזמינים</h2><ol>
-<li><h3>מדברים</h3>מספרים לנו תאריך, מיקום וכמה אורחים.</li>
-<li><h3>מקבלים הצעת מחיר</h3>עם התפריט, הכמויות והמחיר.</li>
-<li><h3>אנחנו מגיעים</h3>עם הגלגל וכל מה שצריך לבופה.</li></ol></div></section>
-<style>footer{background:var(--gold)}.tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}.tel a.n{display:block;color:inherit;font-size:clamp(30px,5vw,42px);font-weight:800;text-decoration:none;line-height:1.3}</style>
-<footer id="contact"><div class="in"><h2>בואו נדבר על האירוע שלכם</h2><div class="tel">
-<div><h3>רותם</h3><a class="n" href="tel:+972555531775"><bdi dir="ltr">055-5531775</bdi></a></div>
-<div><h3>שווארמה הגלגל</h3><a class="n" href="tel:+972552804557"><bdi dir="ltr">055-2804557</bdi></a></div>
-</div></div></footer>
-</body></html>
+<div class="cta"><a class="btn wa" href="https://wa.me/972555531775?text=%D7%94%D7%99%D7%99%20%D7%A8%D7%95%D7%AA%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%90%D7%99%D7%A8%D7%95%D7%A2">הצעת מחיר בוואטסאפ</a><a class="btn call" href="tel:+972555531775">חיוג לרותם</a></div></div></header>
+<style>.tape{background:var(--gold);color:#1b0f06;overflow:hidden;font:700 34px/1 var(--d);padding:13px 0;transform:rotate(-1.4deg) scale(1.03);position:relative;z-index:3}.tape div{display:flex;width:max-content;animation:tape 26s linear infinite}.tape span{padding-inline-end:28px;white-space:nowrap}.tape span::after{content:"✦";font-size:18px;padding-inline-start:28px;vertical-align:middle}@keyframes tape{to{transform:translateX(50%)}}</style>
+<div class="tape" aria-hidden="true"><div id="tape"><span>שווארמה מהגלגל</span><span>פלאפל מאפס</span><span>סלטים בהכנה שלנו</span><span>ציפס חם</span><span>עד בית הלקוח</span></div></div>
+<style>.say p{font:700 clamp(46px,9.4vw,92px)/1 var(--d);text-wrap:balance}.say w{color:var(--cream)}.js .say w{color:#8d7862;transition:color .4s}.js .say w.on{color:var(--cream)}.js .say w.on.g,.say w.g{color:var(--gold)}</style>
+<section class="say"><div class="in"><p id="say">מביאים אליכם גלגל שלם, פלאפל שאנחנו מכינים מאפס וסלטים שהכנו בעצמנו, מחומרי גלם באיכות הגבוהה ביותר.</p></div></section>
+<style>
+.menu{padding-top:0}.menu h2{margin-bottom:32px}.deck li{position:sticky;top:calc(16px + var(--i)*14px);height:min(74svh,620px);border-radius:30px;overflow:hidden;margin-bottom:22px;background:#2a1a10;display:flex;align-items:flex-end;box-shadow:0 -14px 40px #0009}
+.deck :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.deck li:not(.f)::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#140c08f2)}
+.deck div{position:relative;z-index:1;padding:clamp(22px,4vw,44px)}.deck h3{font-size:clamp(58px,10vw,104px)}.deck p{font-size:20px;margin-top:10px;max-width:36ch}
+.f{background:linear-gradient(150deg,#ff8a3c,#d9480f)!important;color:#1d0c03}.f img{inset:auto;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 18px 16px #5a1d0380);animation:bob 4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-16px) rotate(14deg)}}
+</style>
+<section class="menu"><div class="in"><h2 class="r">מה יש בבופה</h2><ul class="deck">
+<li style="--i:0"><img src="wheel.webp" loading="lazy" alt="גלגל שווארמה מול האש"><div><h3>שווארמה מהגלגל</h3><p>אנטריקוט, עגל או פרגית, לבחירתכם.</p></div></li>
+<li style="--i:1"><video data-src="table.mp4" poster="table-poster.webp" muted loop playsinline preload="none" aria-label="שולחן הבופה עם סלטים, פיתות וציפס" tabindex="-1"></video><div><h3>סלטים וממרחים</h3><p>לפי הבחירה שלכם, והסלטים בהכנה שלנו.</p></div></li>
+<li class="f" style="--i:2"><img src="falafel.webp" alt="" style="width:min(56%,270px);aspect-ratio:1;top:6%;left:3%"><img src="falafel.webp" alt="" style="width:min(40%,190px);aspect-ratio:1;top:31%;left:47%;animation-delay:-1.5s;rotate:120deg"><img src="falafel.webp" alt="" style="width:min(30%,140px);aspect-ratio:1;top:5%;right:6%;animation-delay:-3s;rotate:230deg"><div><h3>פלאפל מאפס</h3><p>בהכנה שלנו, ואיתו פיתות בכמות שמתאימה למספר האורחים.</p></div></li>
+<li style="--i:3"><img src="fries.webp" loading="lazy" alt="מגשים של ציפס ופוטטו"><div><h3>ציפס ופוטטו</h3><p>חמים מהטיגון.</p></div></li>
+</ul><p class="r" style="margin-top:34px;color:var(--soft)">ההרכב והכמויות נקבעים יחד איתכם בהצעת המחיר.</p></div></section>
+<style>.ev{background:var(--gold);color:#1b0f06}.ev li{font:700 clamp(50px,12vw,118px)/1 var(--d);border-top:2px solid #1b0f0640;padding:12px 0 8px}.ev ul{margin-top:34px;border-bottom:2px solid #1b0f0640}.js .ev li.r{transform:translateX(70px)}.js .ev li.r.on{transform:none}</style>
+<section class="ev"><div class="in"><h2 class="r">כל סיבה למסיבה</h2><ul><li class="r">ימי הולדת</li><li class="r">מסיבות גיוס</li><li class="r">בר ובת מצווה</li><li class="r">אירועי בריכה</li><li class="r">מפגשים משפחתיים</li></ul><p class="r" style="margin-top:24px;font-size:20px">יש לכם אירוע אחר? דברו איתנו.</p></div></section>
+<style>.how ol{position:relative;margin-top:44px;display:grid;gap:44px;padding-inline-start:44px}.how ol::before,.how ol::after{content:"";position:absolute;top:8px;bottom:8px;right:9px;width:4px;border-radius:4px;background:#4a3322}.how ol::after{background:linear-gradient(var(--ember),var(--gold));transform-origin:top;transform:scaleY(var(--p,1))}.how li{position:relative}.how li::before{content:"";position:absolute;z-index:1;right:-44px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--gold);border:5px solid var(--bg)}.how h3{font-size:clamp(42px,7vw,64px)}.how li p{color:var(--soft);font-size:20px;margin-top:6px}</style>
+<section class="how"><div class="in"><h2 class="r">איך מזמינים</h2><ol id="steps">
+<li class="r"><h3>מדברים</h3><p>מספרים לנו תאריך, מיקום וכמה אורחים.</p></li><li class="r"><h3>מקבלים הצעת מחיר</h3><p>עם התפריט, הכמויות והמחיר.</p></li><li class="r"><h3>אנחנו מגיעים</h3><p>עם הגלגל וכל מה שצריך לבופה.</p></li></ol></div></section>
+<style>footer{background:radial-gradient(120% 90% at 50% 110%,#c8440f,#5b1e08 48%,var(--bg) 82%);padding:clamp(72px,12vw,130px) 0 150px}.tel{display:flex;flex-wrap:wrap;gap:30px 70px;margin:36px 0}.tel span{color:var(--gold);font-weight:500}.tel a{display:block;font:700 clamp(58px,13vw,92px)/1 var(--d);text-decoration:none}
+.bar{position:fixed;z-index:9;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;display:flex;gap:10px;transform:translateY(160%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.2,1),visibility .45s}.bar.on{transform:none;visibility:visible}.bar .btn{flex:1;box-shadow:0 8px 28px #000a}.bar .call{background:#140c08;flex:0 0 34%}@media(min-width:860px){.bar{display:none}footer{padding-bottom:110px}}</style>
+<footer><div class="in"><h2 class="r">בואו נדבר על האירוע שלכם</h2><div class="tel"><div class="r"><span>רותם</span><a href="tel:+972555531775"><bdi dir="ltr">055-5531775</bdi></a></div><div class="r"><span>שווארמה הגלגל</span><a href="tel:+972552804557"><bdi dir="ltr">055-2804557</bdi></a></div></div>
+<a class="btn wa r" id="wa2">הצעת מחיר בוואטסאפ</a></div></footer>
+<div class="bar" id="bar"><a class="btn wa">וואטסאפ</a><a class="btn call" href="tel:+972555531775">חיוג</a></div>
+<script>{
+const $=(s,c=document)=>[...c.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+const wa=$('.hero .wa')[0].href;$('.wa').forEach(a=>a.href=wa);
+const tape=$('#tape')[0];tape.innerHTML=tape.innerHTML.repeat(4);
+const say=$('#say')[0];say.innerHTML=say.textContent.split(' ').map(t=>`<w class="${/מאפס|בעצמנו|גלגל/.test(t)?'g':''}">${t}</w>`).join(' ');
+const words=$('w',say),steps=$('#steps')[0],bar=$('#bar')[0],hero=$('.hero')[0],foot=$('footer')[0],vids=$('video');
+if(calm)vids.forEach(v=>{v.removeAttribute('autoplay');v.pause()});
+else if('IntersectionObserver'in window){
+ root.classList.add('js');
+ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');seen.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$('.r').forEach(e=>seen.observe(e));
+ const play=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.dataset.src){v.src=v.dataset.src;delete v.dataset.src}v.play().catch(()=>{})}else v.pause()}));vids.forEach(v=>play.observe(v));
+ const cv=$('.hero canvas')[0],x=cv.getContext('2d');let W,H,on=false;const size=()=>{W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight};size();addEventListener('resize',size);
+ const mk=()=>({x:Math.random()*W,y:H+Math.random()*H*.5,r:.8+Math.random()*2,v:.5+Math.random()*1.5,s:Math.random()*9}),em=Array.from({length:46},()=>{const e=mk();e.y=Math.random()*H;return e});
+ const draw=t=>{if(!on)return;x.clearRect(0,0,W,H);em.forEach((e,i)=>{e.y-=e.v;e.x+=Math.sin(t/700+e.s)*.5;if(e.y<-9)em[i]=mk();x.globalAlpha=Math.max(0,Math.min(1,e.y/H*1.3))*(.6+.4*Math.sin(t/140+e.s));x.fillStyle=e.r>1.8?'#ffb15a':'#ff6a2b';x.beginPath();x.arc(e.x,e.y,e.r,0,7);x.fill()});requestAnimationFrame(draw)};
+ const fire=new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on&&!w)requestAnimationFrame(draw)});fire.observe(hero);
+}
+let q=false;const go=()=>{q=false;const h=innerHeight,k=root.classList.contains('js');
+ if(k){const a=say.getBoundingClientRect(),n=(h*.82-a.top)/(a.height+h*.22)*words.length;words.forEach((w,i)=>w.classList.toggle('on',i<n));const b=steps.getBoundingClientRect();steps.style.setProperty('--p',Math.max(0,Math.min(1,(h*.7-b.top)/b.height)))}
+ bar.classList.toggle('on',hero.getBoundingClientRect().bottom<h*.35&&foot.getBoundingClientRect().top>h*.75)};
+addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(go)}},{passive:true});addEventListener('resize',go);go();
+}</script></body></html>
