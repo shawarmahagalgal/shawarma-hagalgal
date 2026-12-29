@@ -10,7 +10,7 @@
     const PREVIEW = location.hostname === "localhost";
     // סוג הבשר, המחירים ומלאי הטורטיות/חמגשיות מגיעים מאתר הניהול (today.js). עד שהם נטענים: אנטריקוט
     const MEATS = { entrecote: "אנטריקוט", veal: "עגל", pargit: "פרגית" };
-    let meat = MEATS.entrecote, stock = {};
+    let meat = MEATS.entrecote, stock = {}, noMeat = false;   // noMeat = לחצו "נגמר הבשר" בניהול
     const DISHES = [
         { value: "טורטיות", name: "זוג טורטיות צרובות", desc: () => "4 חצאי טורטיות", img: "tortilla", tag: "חדש" },
         { value: "בפיתה",   name: "פיתה",    desc: () => meat + " מהגלגל, עם מה שתבחרו", img: "pita" },
@@ -37,7 +37,7 @@
     let TOPPINGS = ALL_TOPPINGS.filter((v) => v !== "לימון כבוש"), OUT = [];   // OUT = נגמר היום
     const live = (list, g) => list.filter((d) => input(g, d.value));
     const find = (list, v) => list.find((d) => d.value === v);
-    const soldOut = (g, v) => input(g, v).disabled ||
+    const soldOut = (g, v) => input(g, v).disabled || (g === G.dish && noMeat) ||
         (g === G.dish && stock[v] !== undefined && cart.filter((o) => o.dish === v).length >= stock[v]);
 
     let cart = [];   // mirrors the order list inside hagalgal.js, same order
@@ -51,8 +51,8 @@
         return said;
     }
     const lines = () => document.querySelectorAll("#orderReviewList .order-button");
-    function addOne(o) {
-        if ((o.dish && soldOut(G.dish, o.dish)) || (o.side && soldOut(G.side, o.side)) || (o.drink && soldOut(G.drink, o.drink))) return false;
+    function addOne(o, had) {       // had = המנה כבר הייתה בהזמנה, רק משנים או מחזירים אותה
+        if ((o.dish && !(had && noMeat) && soldOut(G.dish, o.dish)) || (o.side && soldOut(G.side, o.side)) || (o.drink && soldOut(G.drink, o.drink))) return false;
         document.querySelectorAll('#orderForm input[name="options"], #orderForm input[name="wrappingOption"], #orderForm input[name="sideOption"], #orderForm input[name="drinkOption"]')
             .forEach((i) => { i.checked = false; });
         $("ShawarmaCheckBox").checked = !!o.dish;
@@ -84,7 +84,7 @@
             if (at < 0) return;
             const dish = { ...cart[at], [k]: "" };
             removeAt(at);
-            addOne(dish);
+            addOne(dish, true);
         }
         render();
         toast("הורדנו: " + d.name);
@@ -131,6 +131,18 @@
         section("sides", "מטוגנים", live(SIDES, G.side).map(quick("side"))),
         section("drinks", "שתייה", live(DRINKS, G.drink).map(quick("drink")))
     );
+    // נגמר הבשר: המנות נחסמות, ומי שכבר בחר מנה מתבקש להסיר אותה לפני השליחה
+    const meatNote = el("p", "out-note", "הבשר נגמר להיום, סליחה! צ׳יפס, פוטטוס ושתייה עדיין אפשר להזמין.");
+    $("sec-dishes").querySelector("h2").after(meatNote);
+    const cartNote = el("div", "out-note cart-note"), dropDishes = el("button", "", "הסרת המנות"); dropDishes.type = "button";
+    cartNote.append(el("span", "", "הבשר נגמר ממש עכשיו, סליחה! כדי לשלוח את השאר צריך להסיר את המנות עם הבשר."), dropDishes);
+    $("cartList").before(cartNote);
+    const stuck = () => noMeat && cart.some((o) => o.dish);
+    dropDishes.addEventListener("click", () => {
+        for (let i = cart.length - 1; i >= 0; i--) if (cart[i].dish) removeAt(i);
+        render(); if (!cart.length) close();
+    });
+    function meatChanged() { noMeat = window.hagalgalNoMeat === true; meatNote.hidden = !noMeat; render(); }
     const showToday = () => { $("today").textContent = "היום: גלגל " + meat; marks.forEach((m) => m()); };
     showToday();
     if (window.hagalgalToday) window.hagalgalToday.then((t) => {
@@ -285,8 +297,8 @@
             o.note = note.value.replace(/[<>]/g, "").trim();
             o.side = sel.side[0] || ""; o.drink = sel.drink[0] || "";
             if (old) removeAt(editing);
-            const ok = addOne(o);
-            if (!ok && old) addOne(old);
+            const ok = addOne(o, !!old);
+            if (!ok && old) addOne(old, true);
             render();
             if (ok || old) { showCart(); $("cartList").lastElementChild.scrollIntoView({ block: "nearest" }); } else { close(); toast("אזל בינתיים, לא הוספנו"); }
         });
@@ -308,7 +320,8 @@
     // קודם רק הסיכום ושני כפתורים, ואחרי "לתשלום" נפתחים המשלוח והתשלום
     function pay(on) { $("orderForm").hidden = !on; $("sendGo").hidden = !on; $("footList").hidden = on; $("sumRow").hidden = !on; }
     function showCart() { pay(false); render(); show($("cartSheet")); }
-    $("toPay").addEventListener("click", () => { pay(true); $("orderForm").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); });
+    const backToList = () => { pay(false); render(); cartNote.scrollIntoView({ block: "center" }); };
+    $("toPay").addEventListener("click", () => { if (stuck()) { backToList(); return; } pay(true); $("orderForm").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); });
     const nameOf = (o) => (o.dish ? find(DISHES, o.dish) : o.side ? find(SIDES, o.side) : find(DRINKS, o.drink));
     function render() {
         const total = "₪" + $("overallPrice").textContent;
@@ -317,6 +330,7 @@
         $("cartCount").textContent = cart.length;
         $("cartTotal").textContent = $("sumTotal").textContent = $("sendTotal").textContent = $("payTotal").textContent = total;
         $("shipLine").hidden = !$("shipping").checked;
+        cartNote.hidden = !stuck();
         const list = $("cartList"); list.replaceChildren();
         cart.forEach((o, i) => {
             const d = nameOf(o), r = el("div", "line"), im = new Image(); im.src = src(d.img); im.alt = "";
@@ -346,6 +360,7 @@
     $("orderForm").addEventListener("submit", (e) => e.preventDefault());
 
     $("sendGo").addEventListener("click", () => {
+        if (stuck()) { backToList(); return; }
         // בלי כתובת (אם בחרו משלוח) או בלי שיטת תשלום לא שולחים. הבדיקה המקורית ב-hagalgal.js עדיין רצה אחריה
         const addr = $("addressTextBox"), payBox = $("paymentMethod"), wrong = [];
         if ($("shipping").checked && !addr.value.trim()) wrong.push([addr, "בחרתם משלוח, צריך למלא כתובת"]);
@@ -368,6 +383,9 @@
             if (said.length && !document.querySelector(".field-bad")) window.alert(said[0]);
         }, 30);
     });
+
+    document.addEventListener("hagalgal:meat", meatChanged);
+    meatChanged();
 
     let tt;
     function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); }
