@@ -268,7 +268,7 @@
             box.append(im);
             Object.entries(TRAY).forEach(([name, [file, left, top, width, flip]]) => {
                 if (!TOPPINGS.includes(name)) return;
-                const l = new Image(); l.alt = ""; l.src = `assets/tray/${file}.webp`; l.className = "tray-layer" + (flip ? " is-flip" : "");
+                const l = new Image(); l.alt = ""; l.src = `assets/tray/${file}.webp`; l.className = "tray-layer" + (file === "hot" ? " is-hot" : ["hummus", "tahini", "amba"].includes(file) ? " is-sauce" : "") + (flip ? " is-flip" : "");
                 l.style.left = left + "%"; l.style.top = top + "%"; l.style.width = width + "%";
                 layers[name] = l; box.append(l);
             });
@@ -331,19 +331,41 @@
             if (ok || old) { showCart(); $("cartList").lastElementChild.scrollIntoView({ block: "nearest" }); } else { close(); toast("אזל בינתיים, לא הוספנו"); }
         });
 
+        // סלט שנבחר נוחת במגשית, רוטב נמרח, חריף נמזג. מה שהורידו עולה ונעלם. gap = ההפרש בין אחד לשני
+        function fillTray(isOn, gap) {
+            let wave = 0;
+            Object.entries(layers).forEach(([name, l]) => {
+                const on = isOn(name);
+                if (on === l.classList.contains("on")) return;
+                l.style.animationDelay = l.style.transitionDelay = wave++ * gap + "ms";
+                l.classList.toggle("on", on);
+                if (on && !calm) l.parentNode.animate([{ transform: "none" }, { transform: "translateY(3px) scale(.994)" }, { transform: "none" }], { duration: 200, delay: wave * gap + 190 });
+            });
+        }
         function paint(asking) {
             if (!asking) sure = false;
             chipEls.forEach((c, i) => { const on = o.top.includes(TOPPINGS[i]); c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
-            let wave = 0;   // "הכול": הסלטים נכנסים אחד אחרי השני
-            Object.entries(layers).forEach(([name, l]) => {
-                const on = o.top.includes(name), was = l.classList.contains("on");
-                l.style.transitionDelay = on && !was ? wave++ * 70 + "ms" : "0ms";
-                l.classList.toggle("on", on);
-            });
+            fillTray((name) => o.top.includes(name), 90);
             all.classList.toggle("on", mild.every((t) => o.top.includes(t)));
             extras.forEach(([b, k, v]) => { const on = sel[k].includes(v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
             goText.textContent = sure ? "רק בשר, בלי תוספות?" : old ? "שמירה" : "הוספה להזמנה";
             goSum.textContent = "₪" + ["side", "drink"].reduce((a, k) => a + sel[k].reduce((x, v) => x + priceOf(G[k], v), 0), priceOf(G.dish, o.dish));
+        }
+        // נכנסים עם מגשית מלאה, היא מתרוקנת, ואז הלקוח ממלא אותה. בעריכה או בלי אנימציות: ישר מה שנבחר
+        if (!old && !calm) Object.entries(layers).forEach(([name, l]) => { if (!HOT.includes(name)) l.classList.add("on", "is-still"); });
+        const full = Object.values(layers).some((l) => l.classList.contains("on"));
+        if (full) {
+            const real = fillTray;
+            fillTray = () => {};      // עד שהיא מתרוקנת
+            const empty = () => {
+                if (fillTray === real) return;
+                fillTray = real;
+                Object.values(layers).forEach((l) => l.classList.remove("is-still"));
+                fillTray((name) => o.top.includes(name), 60);
+            };
+            setTimeout(empty, 750);
+            chips.addEventListener("pointerdown", empty, { once: true });   // מי שממהר לא מחכה
+            all.addEventListener("pointerdown", empty, { once: true });
         }
         paint();
         sheet.append(body, foot);

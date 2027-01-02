@@ -100,11 +100,29 @@ body.sheet-open { overflow: hidden; }
 .pic.is-tray { position: sticky; top: 0; z-index: 3; height: min(41dvh, 352px); background: #23242a; box-shadow: 0 10px 22px rgba(0, 0, 0, .5); }
 .tray { position: relative; height: 100%; aspect-ratio: 900 / 860; margin: 0 auto; max-width: 100%; }
 .tray-layer { position: absolute; }
-.pic .tray-layer { height: auto; object-fit: fill; opacity: 0; transform: translateY(-16px) scale(1.14); transition: opacity .22s ease-out, transform .34s cubic-bezier(.2, .9, .3, 1.1); }
-.pic .tray-layer.on { opacity: 1; transform: none; }
-.pic .tray-layer.is-flip { transform: scaleX(-1) translateY(-16px) scale(1.14); }
-.pic .tray-layer.is-flip.on { transform: scaleX(-1); }
-@media (prefers-reduced-motion: reduce) { .pic .tray-layer { transition: none; } }
+.pic .tray-layer { height: auto; object-fit: fill; opacity: 0; translate: 0 -34px; scale: 1.12; transition: opacity .26s ease-in, translate .3s ease-in, scale .3s ease-in; }
+.pic .tray-layer.is-flip { transform: scaleX(-1); }
+.pic .tray-layer.on { opacity: 1; translate: 0 0; scale: 1; transition: none; animation: tray-drop .5s both; }
+.pic .tray-layer.is-sauce.on { animation: tray-spread .6s cubic-bezier(.2, .7, .3, 1) both; }
+.pic .tray-layer.is-hot.on { animation: tray-pour .8s linear both; }
+.pic .tray-layer.is-still.on { animation: none; }
+@keyframes tray-drop {
+    0% { opacity: 0; translate: 0 -120px; scale: 1.5; rotate: -9deg; animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+    25% { opacity: 1; }
+    58% { translate: 0 0; scale: 1.1 .88; rotate: 0deg; animation-timing-function: ease-out; }
+    78% { translate: 0 -7px; scale: .97 1.05; }
+    100% { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+}
+@keyframes tray-spread {
+    0% { opacity: 0; clip-path: circle(0% at 50% 50%); rotate: -50deg; }
+    20% { opacity: 1; }
+    100% { opacity: 1; clip-path: circle(75% at 50% 50%); rotate: 0deg; }
+}
+@keyframes tray-pour {
+    from { opacity: 1; clip-path: inset(0 100% 0 0); }
+    to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) { .pic .tray-layer, .pic .tray-layer.on { transition: none; animation: none !important; } }
 .dish-body { padding: 18px 16px 24px; }
 .dish-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .dish-head h2, .dish-head b { margin: 0; font: 700 3rem/.9 var(--display); }

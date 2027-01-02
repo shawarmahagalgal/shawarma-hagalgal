@@ -60,8 +60,11 @@
         dialog.showModal();
         try { await load(); } catch (e) { msg.textContent = "המפה לא נטענה. אפשר להמשיך רק עם הכתובת."; return; }
         if (!map) {
-            map = window.L.map(box, { zoomControl: false, center: HOME, zoom: 16, minZoom: 11, maxZoom: 19 });
-            window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(map);
+            map = window.L.map(box, { zoomControl: false, inertia: false, center: HOME, zoom: 16, minZoom: 11, maxZoom: 19 });
+            let seen = false;
+            const tiles = window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(map);
+            tiles.on("tileload", () => { if (!seen) { seen = true; msg.textContent = ""; } });
+            tiles.on("tileerror", () => { if (!seen) msg.textContent = "תמונת המפה לא נטענה. אפשר להשתמש ב״המיקום שלי עכשיו״, או להמשיך רק עם הכתובת."; });
             map.attributionControl.setPrefix(false);
             window.L.control.zoom({ position: "topleft" }).addTo(map);
         }
