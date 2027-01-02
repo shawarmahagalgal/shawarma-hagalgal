@@ -27,6 +27,21 @@
     ];
     const HOT = ["חריף", "חריף מאוד"];   // "הכול" לא כולל חריף
 
+    // החמגשית שמתמלאת: תמונה של מגשית עם הבשר, ומעליה שכבה לכל סלט. [קובץ, שמאל%, למעלה%, רוחב%, היפוך]
+    const TRAY = {
+        "פטרוזיליה": ["parsley", 9.33, 11.86, 20.78],
+        "בצל סומק": ["onion", 26.22, 12.33, 21.67],
+        "עגבניה ומלפפון": ["tomato", 43.56, 10.81, 22.33],
+        "כרוב לבן": ["white", 9.22, 32.21, 21.67],
+        "כרוב סגול במיונז": ["purple", 27.0, 33.6, 22.22],
+        "מלפפון חמוץ": ["pickle", 46.11, 34.77, 18.67],
+        "חומוס": ["hummus", 69.0, 11.63, 21.0],
+        "טחינה": ["tahini", 69.22, 28.26, 20.67],
+        "עמבה": ["amba", 69.22, 41.98, 21.11],
+        "חריף": ["hot", 13.11, 64.53, 71.89],
+        "חריף מאוד": ["hot", 13.11, 67.73, 71.89, true]
+    };
+
     const $ = (id) => document.getElementById(id);
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
     const input = (group, value) => document.querySelector(`input[name="${group}"][value="${value}"]`);
@@ -245,7 +260,20 @@
         const sheet = $("dishSheet"); sheet.replaceChildren();
         const body = el("div", "sheet-scroll");
 
-        const pic = el("div", "pic"), im = new Image(); im.src = src(d.img); im.alt = ""; pic.append(im);
+        const pic = el("div", "pic"), im = new Image(); im.alt = "";
+        const layers = {};
+        if (d.value === "חמגשית") {
+            const box = el("div", "tray"); pic.classList.add("is-tray");
+            im.src = `assets/tray/${meat === MEATS.pargit ? "pargit" : "beef"}.webp`;
+            box.append(im);
+            Object.entries(TRAY).forEach(([name, [file, left, top, width, flip]]) => {
+                if (!TOPPINGS.includes(name)) return;
+                const l = new Image(); l.alt = ""; l.src = `assets/tray/${file}.webp`; l.className = "tray-layer" + (flip ? " is-flip" : "");
+                l.style.left = left + "%"; l.style.top = top + "%"; l.style.width = width + "%";
+                layers[name] = l; box.append(l);
+            });
+            pic.append(box);
+        } else { im.src = src(d.img); pic.append(im); }
         const x = el("button", "x", "✕"); x.type = "button"; x.dataset.close = ""; x.setAttribute("aria-label", "סגירה"); pic.append(x);
         const head = el("div", "dish-head"), h = el("h2", "", d.name); h.id = "dishTitle";
         head.append(h, el("b", "", "₪" + priceOf(G.dish, d.value)));
@@ -306,6 +334,12 @@
         function paint(asking) {
             if (!asking) sure = false;
             chipEls.forEach((c, i) => { const on = o.top.includes(TOPPINGS[i]); c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+            let wave = 0;   // "הכול": הסלטים נכנסים אחד אחרי השני
+            Object.entries(layers).forEach(([name, l]) => {
+                const on = o.top.includes(name), was = l.classList.contains("on");
+                l.style.transitionDelay = on && !was ? wave++ * 70 + "ms" : "0ms";
+                l.classList.toggle("on", on);
+            });
             all.classList.toggle("on", mild.every((t) => o.top.includes(t)));
             extras.forEach(([b, k, v]) => { const on = sel[k].includes(v); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
             goText.textContent = sure ? "רק בשר, בלי תוספות?" : old ? "שמירה" : "הוספה להזמנה";

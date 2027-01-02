@@ -96,6 +96,15 @@ body.sheet-open { overflow: hidden; }
 .pic { position: relative; height: min(33dvh, 300px); }
 .pic img { width: 100%; height: 100%; object-fit: cover; }
 .pic .x { position: absolute; top: 14px; left: 14px; }
+/* החמגשית שמתמלאת: נשארת למעלה בזמן שבוחרים סלטים */
+.pic.is-tray { position: sticky; top: 0; z-index: 3; height: min(41dvh, 352px); background: #23242a; box-shadow: 0 10px 22px rgba(0, 0, 0, .5); }
+.tray { position: relative; height: 100%; aspect-ratio: 900 / 860; margin: 0 auto; max-width: 100%; }
+.tray-layer { position: absolute; }
+.pic .tray-layer { height: auto; object-fit: fill; opacity: 0; transform: translateY(-16px) scale(1.14); transition: opacity .22s ease-out, transform .34s cubic-bezier(.2, .9, .3, 1.1); }
+.pic .tray-layer.on { opacity: 1; transform: none; }
+.pic .tray-layer.is-flip { transform: scaleX(-1) translateY(-16px) scale(1.14); }
+.pic .tray-layer.is-flip.on { transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { .pic .tray-layer { transition: none; } }
 .dish-body { padding: 18px 16px 24px; }
 .dish-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .dish-head h2, .dish-head b { margin: 0; font: 700 3rem/.9 var(--display); }
@@ -162,3 +171,24 @@ body.sheet-open { overflow: hidden; }
     .sheet, #cartSheet { bottom: auto; top: 4dvh; height: auto; max-height: 92dvh; border-radius: 26px; }
 }
 @media (max-width: 350px) { .item-pic { width: 122px; height: 116px; } .item-name { font-size: 2.1rem; } }
+
+/* ---------- נעיצת מיקום למשלוח ---------- */
+.pin-row { display: flex; gap: 8px; margin: 10px 0 0; }
+.pin-row[hidden], .pin-drop[hidden] { display: none; }
+.v2 .pin-open, .v2 .pin-drop, .v2 .pin-here { min-height: 48px; padding: 0 16px; border: 1px solid var(--gold); border-radius: 14px; background: none; color: var(--gold); font: inherit; font-weight: 600; }
+.v2 .pin-open { flex: 1; }
+.v2 .pin-open.on { background: var(--gold-soft); }
+.v2 .pin-drop { border-color: var(--line-strong); color: var(--text); }
+.pin-dialog { width: 100%; height: 100%; max-width: 620px; max-height: 100%; margin: auto; padding: 0; border: 0; background: #15100d; color: var(--text); }
+.pin-dialog[open] { display: flex; flex-direction: column; }
+.pin-dialog::backdrop { background: rgba(0, 0, 0, .7); }
+.pin-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; font-size: 1.1rem; }
+.pin-stage { position: relative; flex: 1; min-height: 0; }
+.pin-map { position: absolute; inset: 0; background: #2a2522; direction: ltr; }
+.pin-mark { position: absolute; z-index: 1000; left: 50%; top: 50%; width: 40px; transform: translate(-50%, -100%); pointer-events: none; filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .5)); }
+.pin-mark svg { display: block; }
+.pin-msg { margin: 0; padding: 10px 16px 0; color: var(--gold); font-weight: 600; }
+.pin-msg:empty { display: none; }
+.pin-acts { display: flex; gap: 10px; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); }
+.v2 .pin-acts .go { justify-content: center; }
+.v2 .pin-acts .go:disabled { opacity: .5; }

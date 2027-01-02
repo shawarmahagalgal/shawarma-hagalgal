@@ -316,6 +316,7 @@ document.addEventListener('DOMContentLoaded', loadOrdersPage);
             }
             orders.forEach((order, index) => {
                 order.address = address;
+                if (address && window.hagalgalPin) order.location = window.hagalgalPin;   // הנקודה שהלקוח נעץ במפה (pin.js)
                 order.name = name;
                 order.phone = phone;
                 order.paymentMethod = paymentMethod;
